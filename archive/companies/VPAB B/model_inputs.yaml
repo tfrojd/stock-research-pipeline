@@ -1,0 +1,73 @@
+# Veteranpoolen scenario model inputs (src/models/scenario.py), pipeline full run v1.
+# Scenario inputs are Claude's estimates (ASSUMPTION), not company forecasts. Company facts used:
+#   net sales FY2025 654,632 kkr and Q1-Q3 2026 565,374 kkr; EBIT 72,470 and 62,148 kkr (VPAB-Q3-2026 p12);
+#   20,967,974 shares after the 2023/2026 warrant exercise (VPAB-Q3-2026 p7); 827,921 warrants at
+#   SEK 83.26 to 2030 (p9); dividend SEK 3.20 paid June 2026 (p8); about 15% of activity is ROT services
+#   (VPAB-AR2025 p3).
+meta:
+  sources:
+    - source_id: VPAB-RUN-2026-11-26
+      type: other
+      title: Veteranpoolen pipeline full run v1 (Claude, session), 2026-11-26
+      tag: ASSUMPTION
+ticker: VPAB B
+analysis_date: {value: 2026-11-26, source: VPAB-RUN-2026-11-26}
+price: {value: 53.3, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-24"}
+currency: SEK
+required_return: {value: 0.10, source: VPAB-RUN-2026-11-26, note: "project default, 10% nominal"}
+exit_date: {value: 2028-12-31, source: VPAB-RUN-2026-11-26}
+forecast_year: 2029
+shares_m: {value: 21.0, unit: millions, source: VPAB-Q3-2026, note: "20,967,974 shares (p7); warrants at SEK 83.26 only in the bull case"}
+tax_rate: {value: 0.206, source: VPAB-RUN-2026-11-26, tag: ASSUMPTION, note: "Swedish statutory rate"}
+margin_of_safety: {value: 0.25, source: VPAB-RUN-2026-11-26}
+rounding_step: 0.5
+base_scenario: base
+# Step 7: staff costs are mostly variable (veterans paid per hour) and franchisees take part of each
+# assignment; about 15% of extra net sales reaches EBIT (ASSUMPTION).
+incremental_margin: {value: 0.15, source: VPAB-RUN-2026-11-26, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.11, source: VPAB-Q3-2026, note: "Q1-Q3 2026 operating margin 11.0%, p2"}
+net_debt_m: {value: 0, unit: millions, source: VPAB-AR2025, note: "no interest-bearing debt, AR2025 p3"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.25, source: VPAB-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Political risk: a cut in RUT or ROT, or higher costs for working pensioners, as with the 2026
+      employer-fee change; private demand was already weaker than expected in Q3 2026.
+    net_sales_m: {value: 720, unit: millions, source: VPAB-RUN-2026-11-26, note: "2029, flat from 2026"}
+    ebit_margin: {value: 0.09, source: VPAB-RUN-2026-11-26}
+    net_financial_cost_m: {value: -0.8, unit: millions, source: VPAB-RUN-2026-11-26, note: "interest income"}
+    exit_metric: pe
+    exit_multiple: {value: 11, source: VPAB-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-06-22, amount_per_share: 2.80, tag: ASSUMPTION, source: VPAB-RUN-2026-11-26}
+      - {date: 2028-06-22, amount_per_share: 2.50, tag: ASSUMPTION, source: VPAB-RUN-2026-11-26}
+  - name: base
+    probability: {value: 0.50, source: VPAB-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Business-customer staffing keeps growing and Denmark adds a little; tax rules stay as in 2026 and
+      the margin stays near the 2025-2026 level of 11%.
+    net_sales_m: {value: 880, unit: millions, source: VPAB-RUN-2026-11-26, note: "2029, about 6% a year from 2026"}
+    ebit_margin: {value: 0.11, source: VPAB-RUN-2026-11-26}
+    net_financial_cost_m: {value: -0.8, unit: millions, source: VPAB-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 14, source: VPAB-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-06-22, amount_per_share: 3.40, tag: ASSUMPTION, source: VPAB-RUN-2026-11-26}
+      - {date: 2028-06-22, amount_per_share: 3.60, tag: ASSUMPTION, source: VPAB-RUN-2026-11-26}
+  - name: bull
+    probability: {value: 0.25, source: VPAB-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Growth near the 2025-2026 pace of 10-14% continues, Seniorstyrken scales in Denmark and a growing
+      share of franchise offices reaches profitability (83% in 2025).
+    net_sales_m: {value: 990, unit: millions, source: VPAB-RUN-2026-11-26, note: "2029, about 10% a year"}
+    ebit_margin: {value: 0.12, source: VPAB-RUN-2026-11-26}
+    net_financial_cost_m: {value: -0.8, unit: millions, source: VPAB-RUN-2026-11-26}
+    shares_m: {value: 21.8, unit: millions, source: VPAB-RUN-2026-11-26, note: "warrants at SEK 83.26 exercised"}
+    exit_metric: pe
+    exit_multiple: {value: 16, source: VPAB-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-06-22, amount_per_share: 3.80, tag: ASSUMPTION, source: VPAB-RUN-2026-11-26}
+      - {date: 2028-06-22, amount_per_share: 4.20, tag: ASSUMPTION, source: VPAB-RUN-2026-11-26}

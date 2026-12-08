@@ -1,0 +1,142 @@
+# RUG model inputs (src/models). Every value is Claude's estimate from the manual run
+# (Claude Docs run doc https://claude.ai/artifact/M8jRPp6jQdXW2r1XQwb6TY, run 2026-11-04), transcribed in docs/manual-runs/RUG.md.
+# These are not company-reported facts. Anything the doc does not state is tagged ASSUMPTION.
+meta:
+  sources:
+  - source_id: RUG-RUN
+    type: other
+    title: RUG manual 12-step run (Claude), 2026-11-04
+    url: https://claude.ai/artifact/M8jRPp6jQdXW2r1XQwb6TY
+    extract: docs/manual-runs/RUG.md
+    tag: ESTIMATE
+model: pe
+ticker: RUG
+analysis_date:
+  value: 2026-11-04
+  source: RUG-RUN
+price:
+  value: 70.9
+  source: RUG-RUN
+  unit: SEK
+currency: SEK
+required_return:
+  value: 0.1
+  source: RUG-RUN
+  note: project default, 10% nominal
+exit_date:
+  value: 2028-12-31
+  source: RUG-RUN
+  note: '''End-2028'' exit'
+forecast_year: 2029
+shares_m:
+  value: 21.0
+  source: RUG-RUN
+  unit: millions
+tax_rate:
+  value: 0.21
+  source: RUG-RUN
+margin_of_safety:
+  value: 0.25
+  source: RUG-RUN
+rounding_step: 1.0
+base_scenario: base
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: RUG-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 900
+    source: RUG-RUN
+  ebit_margin:
+    value: 0.08
+    source: RUG-RUN
+  net_financial_cost_m:
+    value: 2
+    source: RUG-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 11
+    source: RUG-RUN
+  cumulative_dividends_per_share:
+    value: 4.0
+    source: RUG-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 2.0
+    tag: ASSUMPTION
+    source: RUG-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 2.0
+    tag: ASSUMPTION
+    source: RUG-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: base
+  probability:
+    value: 0.5
+    source: RUG-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 1150
+    source: RUG-RUN
+  ebit_margin:
+    value: 0.135
+    source: RUG-RUN
+  net_financial_cost_m:
+    value: 2
+    source: RUG-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 14
+    source: RUG-RUN
+  cumulative_dividends_per_share:
+    value: 6.5
+    source: RUG-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 3.25
+    tag: ASSUMPTION
+    source: RUG-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 3.25
+    tag: ASSUMPTION
+    source: RUG-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: bull
+  probability:
+    value: 0.2
+    source: RUG-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 1300
+    source: RUG-RUN
+  ebit_margin:
+    value: 0.16
+    source: RUG-RUN
+  net_financial_cost_m:
+    value: 2
+    source: RUG-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 17
+    source: RUG-RUN
+  cumulative_dividends_per_share:
+    value: 8.0
+    source: RUG-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 4.0
+    tag: ASSUMPTION
+    source: RUG-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 4.0
+    tag: ASSUMPTION
+    source: RUG-RUN
+    note: doc gives the total only; equal May AGM payments

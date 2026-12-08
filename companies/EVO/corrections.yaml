@@ -1,0 +1,13 @@
+# Sourced corrections to Börsdata data for Evolution (applied in memory to the corrected run).
+corrections:
+  - id: EVO-C1
+    type: relabel_currency
+    scope: {from: EUR, to: SEK, report_types: [year, r12, quarter], periods: all}
+    reason: >-
+      Börsdata labels Evolution's report values EUR, but they are SEK: raw V1 finds Börsdata/company
+      ratios of 10.83 SEK per EUR (FY2025) and 11.34 (Q3-2026), identical on basic EPS and on profit
+      attributable to the parent. Evolution reports in EUR (interim report Q3 2026 p8).
+    source_id: EVO-Q3-2026
+    page: 8
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

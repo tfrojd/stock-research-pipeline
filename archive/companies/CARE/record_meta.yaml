@@ -1,0 +1,102 @@
+# Record metadata transcribed from docs/manual-runs/CARE.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: Careium
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+price_date: 2026-11-03
+source:
+  source_id: CARE-RUN
+  type: other
+  title: Careium manual 12-step run doc (Claude Docs), analysis 2026-11-04; model sections transcribed in companies/CARE/model_inputs.yaml
+  url: https://claude.ai/artifact/TAenT7wQ1iVG8NocRD2h3x
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Pass
+  - From the CLAUDE.md record draft; finding not transcribed.
+- - 2
+  - Pass
+  - From the CLAUDE.md record draft; finding not transcribed.
+- - 5
+  - Conditional
+  - From the CLAUDE.md record draft; finding not transcribed.
+- - 9
+  - Stop
+  - 'From the CLAUDE.md record draft: no margin of safety at the run price.'
+margin_of_safety:
+  rationale: 25% margin of safety, as in the run doc and the CLAUDE.md record draft; the doc's full rationale is not transcribed.
+triggers:
+- type: report
+  date: 2027-02-11
+- type: rerun
+  date: 2027-02-11
+claims:
+- text: Dividend schedule (equal May 2027 and May 2028 payments) is an assumption; the doc gives totals only.
+  tag: ASSUMPTION
+  source_ids:
+  - CARE-RUN
+unknowns:
+- text: Step results other than 1, 2, 5 and 9.
+  how_to_find_out: Transcribe the run doc's step-result table.
+decision:
+  question_for_owner: 'Step 9 stopped: model decision price SEK 25.0 vs SEK 28.1 at the run. The rerun is scheduled for the
+    report on 2027-02-11.'
+qualitative_checks:
+- check: Connections
+  confirms: Growth stays near or above 8%
+  contradicts: Growth slows without better pricing
+  source_id: CARE-RUN
+- check: Recurring services
+  confirms: Company separates recurring revenue from project revenue
+  contradicts: Growth depends on installations
+  source_id: CARE-RUN
+- check: UK sales
+  confirms: Holds up after the A2D deadline
+  contradicts: Product and project sales fall sharply
+  source_id: CARE-RUN
+- check: Gross margin
+  confirms: Stays near or above 44–45%
+  contradicts: Falls back toward 42–43%
+  source_id: CARE-RUN
+- check: Operating costs
+  confirms: Scale improves while the platform investment continues
+  contradicts: Margin depends on delayed spending
+  source_id: CARE-RUN
+- check: Cash flow
+  confirms: FCF improves without help from lease receivables
+  contradicts: EBITDA rises but cash lags
+  source_id: CARE-RUN
+- check: Debt
+  confirms: Net debt falls below SEK 170m
+  contradicts: Rises without contract-driven reasons
+  source_id: CARE-RUN
+- check: Contracts
+  confirms: Major wins or renewals are disclosed
+  contradicts: Large tender losses
+  source_id: CARE-RUN
+- check: Dividend
+  confirms: Policy reflects cash generation
+  contradicts: Dividend is paid while debt rises
+  source_id: CARE-RUN
+monitoring_checks:
+- metric: gross margin
+  source_field: gross_income / revenues
+  operator: '>='
+  threshold: 44
+  contradicts_below: 43
+  unit: '%'
+  period: quarter
+  note: 'Step 12: ''near or above 44-45%'' / ''falls back toward 42-43%''; 43 is the upper end of the stated contradiction
+    range, as in the CLAUDE.md draft'
+- metric: net debt
+  source_field: net_debt
+  operator: <
+  threshold: 170
+  unit: SEK m
+  period: quarter
+  note: 'Step 12: ''Net debt falls below SEK 170m''; no numeric contradiction threshold stated'
+monitoring_note: The February 11, 2027 report is the next test. It matters because Q4 2025 was a very weak comparison, so
+  strong growth alone will prove little. Also watch reliability incidents. In this business, trust and service continuity
+  are part of the moat.

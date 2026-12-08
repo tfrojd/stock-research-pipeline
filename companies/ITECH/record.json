@@ -1,0 +1,558 @@
+{
+  "schema_version": "0.7.0",
+  "record_id": "ITECH-2026-12-08",
+  "instrument": {
+    "borsdata_ins_id": 1697,
+    "ticker": "ITECH",
+    "name": "I-Tech",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-08",
+  "data_cutoff": "2026-12-08",
+  "price": {
+    "value": 69.0,
+    "currency": "SEK",
+    "date": "2026-12-04",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "At SEK 63.3 the price is about 15 times LTM earnings with SEK 177m net cash (about SEK 14.8 a share); the triage implied growth is 0.0089 against 19% sales growth in Q3 2026. (Written 2026-12-01, at SEK 63.30 and a 10% required return.)"
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "One product (Selektope) sold to a few large paint makers; drivers are adoption, shipping activity and regulation. The EU non-renewal vote is a known event, not an unassessable binary, because the EU is about 4% of sales."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Patented, approved active substance with about 60% gross margin and few competitors; but nine paint companies dominate the market and regulation decides where it can be sold."
+    },
+    "step4": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Clear reporting on the regulatory process and customers; prepared to challenge the EU decision legally; dividend paid from cash."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Net cash, but customer concentration and regulatory approval are single points of failure."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Base case EPS about SEK 5.4 in 2029 on SEK 260m net sales at a 30% margin."
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Operating leverage about 1.5x; growth in adoption is the main driver."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Operating cash flow SEK 46.0m against net result 44.5m in Q1-Q3 2026; no borrowings."
+    },
+    "step9": {
+      "status": "pass",
+      "date": "2026-12-08",
+      "reason": "Weighted value about SEK 82.78 and decision price SEK 70.50 after a 15% margin, against SEK 69.00."
+    },
+    "step10": {
+      "status": "not_run",
+      "date": "2026-12-08",
+      "reason": "Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities. Its case against: I-Tech has one commercial product, a few large paint makers as customers, and a regulator that has just voted against its active substance. The record treats the EU vote as a 4% sales event, but the paint makers are global and decide formulations centrally. An endocrine-disruption finding could change their product choices without any further ban. The only support for the 4% figure is a web article with no saved text, and the record itself lists sales by region as unknown.\n\nThe base case then extrapolates a rebound year. Net sales fell 6.3% in 2025 and 33% in Q4 2025, so 2026 growth is measured against a weak base. It is also helped by a financially troubled customer whose purchases rebounded 123%, which the record omits. The 2025 decline happened without any regulatory loss, so volumes can drop for ordinary customer reasons.\n\nOn top of this, the base case applies 16 times earnings plus SEK 10 of cash a share, while the market pays about 15 times with all the cash included. The base value therefore needs sustained growth and a higher rating soon after an adverse regulatory decision. The bear case still gives a product losing approvals 12 times earnings and the same cash."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "The year-end report on 2027-02-04 and the formal EU decision are the next tests."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "probability_rationale": "Regulators outside the EU follow the EU non-renewal, or paint makers reduce use of medetomidine to avoid regulatory risk, while shipping demand weakens.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 140.0,
+        "ebit_margin": 0.22,
+        "net_financial_cost_m": -3.0,
+        "cumulative_dividends_per_share": 2.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "exit_multiple_before_cap": 12.0,
+      "exit_multiple_cap": 16.1,
+      "exit_cap_applied": false,
+      "outputs": {
+        "eps": 2.0379333333333336,
+        "value_pv": 38.344998995727565,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "probability_rationale": "The EU decision stays limited to the EU (about 4% of sales); adoption by the large paint makers keeps growing at mid-teens rates as in 2026 (organic growth 15% at CMP, 18% at Jotun, 63% at PPG).",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 260.0,
+        "ebit_margin": 0.3,
+        "net_financial_cost_m": -4.0,
+        "cumulative_dividends_per_share": 3.6
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 16.0,
+      "exit_multiple_before_cap": 16.0,
+      "exit_multiple_cap": 16.1,
+      "exit_cap_applied": false,
+      "outputs": {
+        "eps": 5.1610000000000005,
+        "value_pv": 91.38241153425413,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "More paint makers move to commercial use (seven of nine are active) and new applications (aquaculture) add revenue at higher margins.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 330.0,
+        "ebit_margin": 0.35,
+        "net_financial_cost_m": -4.0,
+        "cumulative_dividends_per_share": 4.3
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 16.1,
+      "exit_multiple_before_cap": 18.0,
+      "exit_multiple_cap": 16.1,
+      "exit_cap_applied": true,
+      "outputs": {
+        "eps": 7.64225,
+        "value_pv": 127.9150696542397,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.06,
+    "weighted_value": 82.77771939669327,
+    "margin_of_safety": {
+      "value": 0.15,
+      "drivers": {
+        "uncertainty": "Moderate to high; regulatory spill-over is hard to judge.",
+        "irreversibility": "Moderate; lost approvals take years to regain.",
+        "information_asymmetry": "Moderate; sales by customer and region are only partly disclosed."
+      },
+      "rationale": "Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 30%."
+    },
+    "decision_price": 70.5,
+    "rounding_step": 0.5,
+    "currency": "SEK",
+    "net_cash_m": 177.216,
+    "net_cash_per_share": 14.768,
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "366c29760bfad6fec137a10111a66d3b128e80f7",
+      "xlsx_path": "companies/ITECH/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 50.0% / current EBIT margin 33.3% (% change in EBIT per 1% change in sales)",
+      "value": 1.5015015015015014,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 50.0% / 30.0%",
+      "value": 1.6666666666666667,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 1.5901060070671378,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 1.4360313315926894,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.01666666666666683,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.012922425416411976,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.033333333333333215,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.02584485083282373,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 82.78)",
+      "value": 81.95248167576622,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.01540036943585077,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 0m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.0,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.0,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [
+    {
+      "variable": "Approval of medetomidine (Selektope) under biocide regulation outside the EU",
+      "type": "regulatory",
+      "treatment": "Covered by the bear case; the EU decision itself is about 4% of sales."
+    }
+  ],
+  "risks": [
+    "EU non-renewal of medetomidine and possible spill-over to other regulators.",
+    "Customer concentration among large marine paint makers.",
+    "Shipping and newbuilding cycle.",
+    "USD/SEK exchange rate."
+  ],
+  "facts": [
+    {
+      "name": "net_sales",
+      "value": 160156.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "ITECH-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "operating_result",
+      "value": 53311.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "ITECH-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "net_result",
+      "value": 44465.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "ITECH-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "net_sales_growth_pct",
+      "value": 19.0,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "ITECH-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "cash",
+      "value": 177216.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "ITECH-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "operating_cash_flow",
+      "value": 46048.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "ITECH-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "shares",
+      "value": 11997777.0,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "ITECH-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "dividend_per_share",
+      "value": 1.25,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "ITECH-YE2025",
+      "page": 2
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "operating margin",
+      "source_field": "operating_income / revenues",
+      "operator": ">=",
+      "threshold": 27.0,
+      "contradicts_below": 22.0,
+      "unit": "%",
+      "period": "r12",
+      "status": "open",
+      "note": "Q3 2026 operating margin was 27%."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Regulation outside the EU",
+      "confirms": "No other regulator moves against medetomidine",
+      "contradicts": "Another major regulator restricts it",
+      "status": "open",
+      "source_id": "WEB-BORSVARLDEN-ITECH"
+    },
+    {
+      "check": "Customer adoption",
+      "confirms": "Paint makers keep growing Selektope volumes after the EU vote",
+      "contradicts": "A large paint maker reduces use",
+      "status": "open",
+      "source_id": "ITECH-Q3-2026"
+    },
+    {
+      "check": "Growth",
+      "confirms": "Sales growth above 10% in 2027",
+      "contradicts": "Sales fall",
+      "status": "open",
+      "source_id": "ITECH-Q3-2026"
+    }
+  ],
+  "monitoring_note": "The year-end report on 2027-02-04 is the first after the EU vote; watch customer volumes and any regulatory spill-over.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-04"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-04"
+    },
+    {
+      "type": "news"
+    },
+    {
+      "type": "price_below",
+      "value": 70.5,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, I-Tech, close 2026-12-04 (snapshot 2026-12-08)",
+      "retrieved": "2026-12-08",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "ITECH-RUN-2026-12-01",
+      "type": "other",
+      "title": "I-Tech pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/ITECH/model_inputs.yaml",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "ITECH-YE2025",
+      "type": "company_pdf",
+      "title": "I-Tech AB (publ) Year-end report 2025",
+      "url": "https://storage.mfn.se/2da14c01-f4b5-4b8c-9e1e-71188678920f/i-tech-year-end-report-2025.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "d9c9dc31e7644d77c2a134043ddbd77559f956ddb635645f75338e150058e805",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "ITECH-Q3-2026",
+      "type": "company_pdf",
+      "title": "I-Tech AB (publ) Interim report Q3 2026",
+      "url": "https://storage.mfn.se/962742b3-cf68-44e8-ae7d-5380e6f99e2c/i-tech-interim-report-q3-2026.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "e776dbdecc5162158bb9944ad1cf9dad477434f4c7108490513a78e6736651fa",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-BORSVARLDEN-ITECH",
+      "type": "web",
+      "title": "Börsvärlden (Finwire): I-tech: EU votes for non-renewal of Selektope - ABG",
+      "url": "https://borsvarlden.com/artiklar/i-tech-eu-votes-for-non-renewal-of-selektope-abg",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "RERUN-2026-12-08",
+      "type": "other",
+      "title": "I-Tech rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 69 at the 2026-12-04 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "The European Commission's December 2025 draft proposed not to renew the approval of medetomidine; member states voted by written procedure between 7 and 21 October 2026.",
+      "tag": "FACT",
+      "source_ids": [
+        "ITECH-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "EU member states voted for the proposal not to renew; a transition of about 180 days is expected, the EU is about 4% of I-Tech's sales, and about 95% of the global fleet can continue to use Selektope.",
+      "tag": "FACT",
+      "source_ids": [
+        "WEB-BORSVARLDEN-ITECH"
+      ]
+    },
+    {
+      "text": "Year-to-date 2026 organic sales growth was 15% with CMP, 18% with Jotun and 63% with PPG.",
+      "tag": "FACT",
+      "source_ids": [
+        "ITECH-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "The EU finding of endocrine-disrupting properties may influence regulators and paint makers elsewhere.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "WEB-BORSVARLDEN-ITECH"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, multiples and dividends are Claude's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "ITECH-RUN-2026-12-01"
+      ]
+    },
+    {
+      "text": "Net cash of SEK 14.77 a share is added to each scenario's present value: cash 177.2m less debt 0.0m and cash owed to others 0.0m (SEK, 2026-09-30).",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "ITECH-Q3-2026"
+      ]
+    },
+    {
+      "text": "No exit P/E above 16.1 is used. The current P/E is 16.1, and the median of its own history is 22.4.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below the cap.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "RERUN-2026-12-08"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Formal date of the EU decision and whether I-Tech's legal challenge proceeds.",
+      "how_to_find_out": "EU Official Journal; I-Tech press releases."
+    },
+    {
+      "text": "Sales by customer and region.",
+      "how_to_find_out": "Annual report; ask investor relations."
+    }
+  ],
+  "validation": {
+    "status": "warn",
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "The price of SEK 69.00 on 2026-12-04 is at or below the decision price of SEK 70.50. Read the red team's challenges, then decide what further checks I-Tech needs before the report on 2027-02-04."
+  }
+}

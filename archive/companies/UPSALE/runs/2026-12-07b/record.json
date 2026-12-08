@@ -1,0 +1,1017 @@
+{
+  "schema_version": "0.6.0",
+  "record_id": "UPSALE-2026-12-07",
+  "instrument": {
+    "borsdata_ins_id": 1790,
+    "ticker": "UPSALE",
+    "name": "Upsales",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-07",
+  "data_cutoff": "2026-12-07",
+  "price": {
+    "value": 25.4,
+    "currency": "SEK",
+    "date": "2026-12-04",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "The latest close is in the company input, not in the reports. The input gives a current trailing P/E of 15.7 against a trailing median of 26.0 and a next-year median of 35.6, so the stock trades well below its own history. The earnings base changed: Aira was distributed in May 2026 and Q3 margins are flattered by timing and one-off income. The price could be wrong either way, so the record continues. (UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p2)"
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Earnings move with the ARR line and with cost timing. ARR rose MSEK 0.6 in the quarter, and personnel costs were KSEK -48,412 for Jan-Sep 2026 against KSEK -51,443 a year earlier. Operating leverage is high on a cost base with a large personnel line; the CEO attributes Q3 margins to vacation timing and MSEK 1.6 of one-off partnership income. The drivers are observable from the reports, so there is no binary stop. (UPSALE-Q3-2026 p1, UPSALE-Q3-2026 p7, UPSALE-Q3-2026 p2)"
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Returns on capital look high in the printed figures: total equity is KSEK 16,967 and net cash is MSEK 36.4 at 30 September 2026. The moat evidence is mostly company statements, such as a strong LTV/CAC ratio and an AI-native product. The CEO links slow growth to a slow market, many no-decisions and strong competition. Durability depends on ARR growth, which was 4.7% over twelve months. Conditional, not a stop. (UPSALE-Q3-2026 p8, UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p3, UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p1)"
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "The year-end letter expected revenue growth to accelerate through 2026, but Q3 ARR growth was 4.7% over twelve months. A new CEO from 31 July 2026 will switch the primary earnings metric to EBITDAC for 2027, a metric the pack does not define. Q3 excludes Aira while the prior comparatives include it. Warrant transfer deadlines for the CEO were extended during a closed period. Reported figures reconcile internally; the forecast gap and the metric switch need watching. (UPSALE-YE2025 p3, UPSALE-Q3-2026 p1, UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p6)"
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "No borrowings line is printed, and the CEO describes the company as debt free. Cash is MSEK 36.4 and non-current lease liabilities are KSEK 1,332. Prepaid and accrued income is KSEK 61,345, and changes in current liabilities were KSEK -17,101 for Jan-Sep 2026, so an unwind of prepayments would draw on cash. Customer and product concentration and churn are not printed. One risk needs watching: the prepaid-income unwind. No single event is shown to permanently impair the equity. (UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p8, UPSALE-Q3-2026 p10)"
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Each scenario uses five inputs: sales growth from the FY2025 base, EBIT margin, net financial cost, exit P/E on next-year EPS and dividend growth. The starting points are the printed FY2025 EBIT margin of 18.6% and ARR growth of 4.7% over twelve months; the Q3 EBIT margin of 38.7% is flagged as timing-affected. Margins and growth are ASSUMPTIONS and no private facts are inferred. Probabilities are judgments tied to scenario drivers. (UPSALE-YE2025 p12, UPSALE-Q3-2026 p1, UPSALE-Q3-2026 p11, UPSALE-Q3-2026 p2)"
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Incremental margin is an ASSUMPTION at 0.5. The printed FY2025 figures show EBIT rising faster than net sales: operating income went from KSEK 22,913 to KSEK 28,223 while net sales went from KSEK 144,769 to KSEK 152,031. That supports a high incremental margin on a largely fixed cost base. The model computes the option-style measures; the exit multiple and the EBIT margin are likely the most sensitive inputs because the exit is on next-year EPS. (UPSALE-YE2025 p8)"
+    },
+    "step8": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Cash from operations for Jan-Sep 2026 was KSEK 23,681 against net income of KSEK 21,413. Income tax paid was KSEK -4,458 against income tax of KSEK -6,753. Capitalised development costs of KSEK 7,023 in Jan-Sep 2026 sit inside operating income, and were KSEK 17,057 in FY2025. Dividend paid is KSEK -17,229 in the cash flow but KSEK -23,144 in the equity statement, and the pack does not explain the gap. Conditional until the gap and the Aira accounting are checked. (UPSALE-Q3-2026 p10, UPSALE-Q3-2026 p7, UPSALE-Q3-2026 p9, UPSALE-YE2025 p8)"
+    },
+    "step9": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Weighted value SEK 34.95 and decision price SEK 29.70 after a 15% margin, against SEK 25.40."
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Red team complete (separate call, fresh context): The base and bull rest on exit net sales set against a FY2025 base consolidated with Aira, a subsidiary distributed in May 2026 whose size is not printed. ARR, the cleanest recurring measure, grew 4.7% over twelve months and rose only 0.6 MSEK in Q3, a quarter the CEO calls the slowest. FY2025 ARR growth of 7.8% followed 1.0% in FY2024 and a strong Q4, so the slowdown may be a return to trend rather than a break. Reported profit is flattered by vacation timing, 1.6 MSEK of one-off income and capitalised development costs booked inside operating income. Cash was roughly flat over nine months despite positive operating cash flow, because dividends and capitalised spending absorbed it, while accrued expenses and prepaid income of KSEK 61,345 sit above cash. The FY2025 dividend was cut to 0.75 from 1.50, and the CEO changed on 31 July 2026. Headcount fell to 48 from 69, but that comparison crosses the Aira perimeter. Against the base: its ARR assumption is the recent rate, its sales inputs are not reconciled to ARR or an ex-Aira base, and its exit multiple of 18 on next-year EPS is compared with a trailing 15.7 on a different basis.",
+      "model": "claude-haiku-5-5"
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Checks and triggers are listed under monitoring."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.35,
+      "probability_rationale": "Bear: ARR keeps adding little after a quarter with MSEK 0.6 added, the slow market persists, the Q3 margin does not repeat and the subscription share stays lower. Sales growth is near flat, EBIT margin falls below the FY2025 level, financing cost is slightly higher, the exit multiple is below today's trailing multiple and dividends keep shrinking. Probability: Four drivers point to slower ARR growth: a small quarterly ARR addition, a slow market, a Q3 margin the CEO says will not repeat and a lower subscription share. Bear is kept below base because these are a few quarters of evidence rather than a settled trend. Drivers: ARR addition slowed (more likely, UPSALE-Q3-2026 p1); Slow market in key segments (more likely, UPSALE-Q3-2026 p2); Q3 margin flagged as high (more likely, UPSALE-Q3-2026 p2); Lower subscription share (more likely, UPSALE-Q3-2026 p11). Exit P/E 12, below its own range of 27.1 to 41.9: Exit at 12 is below current_trailing of 15.7 because flat ARR and lower margins would leave the stock priced under today's multiple. It is also below the next_year p25 of 27.1, and the next_year median of 35.6 is not assumed to return.",
+      "horizon_years": 2.0670773442847366,
+      "inputs": {
+        "net_sales_m": 158.2,
+        "ebit_margin": 0.15,
+        "net_financial_cost_m": 0.32,
+        "cumulative_dividends_per_share": 1.29
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 1.1038796796009114,
+        "value_pv": 15.126388651410004,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "probability_rationale": "Base: churn stays low, cost control continues, some direct-sales and marketing headcount is added and ARR growth stays near its recent rate. Sales growth is modest, EBIT margin sits above the FY2025 level but below the Q3 margin, financing cost is close to nil and the exit multiple is above today's trailing multiple, for a stated reason. Probability: Churn, cost control and added sales headcount point to a middle path. The drivers do not show a clear break in either direction, so base is the largest single scenario, though not a clear majority. Drivers: Churn kept low (more likely, UPSALE-YE2025 p3); Sales headcount added (more likely, UPSALE-Q3-2026 p3); Cost discipline continues (more likely, UPSALE-Q3-2026 p2). Exit P/E 18, below its own range of 27.1 to 41.9: Exit at 18 is above current_trailing of 15.7 on a re-rating reason: ARR growth near its recent rate and margins above the FY2025 level. It remains below the next_year p25 of 27.1 and far below the median of 35.6, which the base case does not assume.",
+      "horizon_years": 2.0670773442847366,
+      "inputs": {
+        "net_sales_m": 184.8,
+        "ebit_margin": 0.22,
+        "net_financial_cost_m": 0.18,
+        "cumulative_dividends_per_share": 1.57
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 18.0,
+      "outputs": {
+        "eps": 1.9086131529913075,
+        "value_pv": 34.1018486077873,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "Bull: management's acceleration claim is realised, the LTV/CAC evidence supports organic sales investment, AI supports growth and the vertical solutions roll out from Q4 into 2027. Sales growth is above recent ARR growth, EBIT margin is above the base case, financing cost is nil and the exit multiple sits just under the lower historical quartile without a return to the historical median. Probability: Bull needs the year-end acceleration claim to be realised, supported by the strong LTV/CAC claim and the Q4 vertical releases. These are company statements and metrics; the reports' ARR evidence is weaker, so bull is set below base and bear. Drivers: Acceleration claimed (more likely, UPSALE-YE2025 p3); Strong LTV/CAC (more likely, UPSALE-Q3-2026 p3); Vertical releases in Q4 (more likely, UPSALE-Q3-2026 p3); AI growth claim (more likely, UPSALE-Q3-2026 p2). Exit P/E 26, below its own range of 27.1 to 41.9: Exit at 26 assumes faster ARR growth and a margin above the base case. It sits just under the next_year p25 of 27.1 and near the trailing median of 26.0; the next_year median of 35.6 is not assumed to return.",
+      "horizon_years": 2.0670773442847366,
+      "inputs": {
+        "net_sales_m": 222.6,
+        "ebit_margin": 0.28,
+        "net_financial_cost_m": 0.0,
+        "cumulative_dividends_per_share": 1.74
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 26.0,
+      "outputs": {
+        "eps": 2.9390265984692707,
+        "value_pv": 71.54830188222371,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.06,
+    "weighted_value": 34.949728277942526,
+    "margin_of_safety": {
+      "value": 0.15,
+      "drivers": {
+        "uncertainty": "Whether the earnings base after the Aira distribution is comparable, whether Q3 margins persist, and whether ARR growth turns up as the year-end report expected.",
+        "irreversibility": "Product headcount cuts and the change of CEO are largely done. Lost ARR from churn is hard to recover quickly, and the small equity base means one weak year matters.",
+        "information_asymmetry": "The Aira effect on comparatives, the EBITDAC definition and the dividend gap cannot be verified from the pack. The company's own investment case page is referred to in the year-end report but is not in the pack."
+      },
+      "rationale": "Flat 15%, the default in config/valuation.yaml."
+    },
+    "decision_price": 29.7,
+    "rounding_step": 0.1,
+    "currency": "SEK",
+    "net_cash_m": 36.371,
+    "net_cash_per_share": 2.1600065326968907,
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "beef20d0ddb1d272b6e59188335348c40186be3a",
+      "xlsx_path": "companies/UPSALE/runs/2026-12-07b/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 50.0% / current EBIT margin 18.6% (% change in EBIT per 1% change in sales)",
+      "value": 2.6939655172413794,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 50.0% / 22.0%",
+      "value": 2.272727272727273,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 3.3185840707964602,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.3344651952461803,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.022828342721612938,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.019848315783005388,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.04565668544322565,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.039696631566010776,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 34.95)",
+      "value": 35.87327794384549,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.01760706110778687,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [
+    {
+      "variable": "EU-US data framework and US CLOUD Act access",
+      "type": "political",
+      "treatment": "Not in any scenario's drivers. The company describes it as a possible tailwind; it is treated as an unmodelled political risk."
+    },
+    {
+      "variable": "Swedish tax treatment of the Aira distribution",
+      "type": "legal",
+      "treatment": "Not modelled. No tax amounts are printed in the pack, so any tax exposure is UNKNOWN."
+    },
+    {
+      "variable": "European procurement shift toward domestic providers",
+      "type": "political",
+      "treatment": "Company view only. Not forced into the base case; no scenario relies on it."
+    }
+  ],
+  "risks": [
+    "ARR growth has slowed to 4.7% over twelve months after a year-end outlook of acceleration; the Q3 quarter added MSEK 0.6 of ARR.",
+    "Reported margins are not comparable across the Aira distribution, and Q3 margins are timing-affected and include one-off income.",
+    "Prepaid and accrued income is printed above cash; a fall in prepayments would reduce cash.",
+    "The switch to EBITDAC as the primary metric for 2027 may make earnings harder to compare with earlier reports.",
+    "Warrant programmes, including a CEO programme of about 2.1% dilution, add to the share count over time.",
+    "Management and product headcount changed in 2026; delivery risk for the Q4 product release and the vertical solutions.",
+    "A slow market in key segments and strong competition, as described by the CEO, could keep ARR growth low.",
+    "Demand for European data-sovereign providers is presented as a tailwind but depends on political decisions."
+  ],
+  "facts": [
+    {
+      "name": "revenues",
+      "value": 152031.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 8
+    },
+    {
+      "name": "operating_income",
+      "value": 28223.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 8
+    },
+    {
+      "name": "profit_to_equity_holders",
+      "value": 22455.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 8
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 1.33,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 8
+    },
+    {
+      "name": "capitalised_development_costs",
+      "value": 17057.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 8
+    },
+    {
+      "name": "operating_cash_flow",
+      "value": 35205.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 11
+    },
+    {
+      "name": "dividend_per_share",
+      "value": 0.75,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "UPSALE-YE2025",
+      "page": 6
+    },
+    {
+      "name": "revenues",
+      "value": 42308.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q3-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "operating_income",
+      "value": 16388.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q3-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "profit_to_equity_holders",
+      "value": 13057.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q3-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 0.78,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "revenues",
+      "value": 124516.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "operating_income",
+      "value": 27890.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "profit_to_equity_holders",
+      "value": 21413.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 1.27,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "capitalised_development_costs",
+      "value": 7023.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "income_tax",
+      "value": -6753.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "operating_cash_flow",
+      "value": 23681.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "income_tax_paid",
+      "value": -4458.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "changes_in_current_liabilities",
+      "value": -17101.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "dividend_paid",
+      "value": -17229.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "dividend_equity_statement",
+      "value": -23144.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "9M-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 9
+    },
+    {
+      "name": "cash",
+      "value": 36371.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 8
+    },
+    {
+      "name": "lease_liabilities_noncurrent",
+      "value": 1332.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 8
+    },
+    {
+      "name": "accrued_expenses_and_prepaid_income",
+      "value": 61345.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 8
+    },
+    {
+      "name": "total_equity",
+      "value": 16967.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 8
+    },
+    {
+      "name": "shares",
+      "value": 16838375.0,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 7
+    },
+    {
+      "name": "arr",
+      "value": 154593.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "ebitda",
+      "value": 19489.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q3-2026",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "employees",
+      "value": 48.0,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "UPSALE-Q3-2026",
+      "page": 4
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "ARR at period end",
+      "source_field": "arr",
+      "operator": ">=",
+      "threshold": 154593.0,
+      "unit": "thousands SEK",
+      "period": "quarter",
+      "status": "open"
+    },
+    {
+      "metric": "Operating income in the quarter",
+      "source_field": "operating_income",
+      "operator": ">=",
+      "threshold": 7399.0,
+      "unit": "thousands SEK",
+      "period": "quarter",
+      "status": "open"
+    },
+    {
+      "metric": "Cash and cash equivalents",
+      "source_field": "cash",
+      "operator": ">=",
+      "threshold": 36371.0,
+      "unit": "thousands SEK",
+      "period": "quarter",
+      "status": "open"
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Net sales growth against ARR growth",
+      "confirms": "Reported net sales growth of 11.5% for nine months",
+      "contradicts": "ARR growth of 4.7% over twelve months",
+      "status": "open"
+    },
+    {
+      "check": "Churn language against ARR additions",
+      "confirms": "Churn rates have continued to decline",
+      "contradicts": "ARR increased by MSEK 0.6 during the quarter",
+      "status": "open"
+    },
+    {
+      "check": "Q3 margin language against run rate",
+      "confirms": "Highest margin ever in a quarter",
+      "contradicts": "Margins in Q3 are higher than what should be expected for other quarters",
+      "status": "open"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-17"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-17"
+    },
+    {
+      "type": "price_below",
+      "value": 29.7,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Upsales, close 2026-12-04",
+      "retrieved": "2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "FULL-RUN-2026-12-07b",
+      "type": "other",
+      "title": "Upsales full run (claude-haiku-5-5, full-run-v2), 2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "BORSDATA-REPORTS",
+      "type": "borsdata_api",
+      "title": "Börsdata fiscal years, Upsales, after corrections",
+      "retrieved": "2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "UPSALE-YE2025",
+      "type": "company_pdf",
+      "title": "Upsales Technology AB (publ) Year-end report Q4 2025",
+      "url": "https://storage.mfn.se/1f08b83d-e487-412e-a32d-f289b1d653f7/year-end-report-q4-2025.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "0a46249239348caed029ac8b97385b3704f37e3a9558ac790ddbacdcd3f89200",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "UPSALE-Q3-2026",
+      "type": "company_pdf",
+      "title": "Upsales Technology AB (publ) Interim report Q3 2026",
+      "url": "https://storage.mfn.se/3f7727f4-d7f7-484a-8f17-fdccb8adc90f/interim-report-q3-2026.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "e2d883adce2497cf65d452c761f9fca1ddf5801cccc32a30e137be86cbd9cc85",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 25.4 at the 2026-12-04 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Q3-2026 net sales were MSEK 42.3 (38.2), up 10.9%, and EBIT was MSEK 16.4 (10.9). These Q3 figures exclude Aira, which was distributed in May 2026.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 4
+    },
+    {
+      "text": "ARR at 30 September 2026 was MSEK 154.6, an increase of 4.7% over the last 12 months, and ARR rose MSEK 0.6 during the quarter.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 1
+    },
+    {
+      "text": "The year-end letter said the conditions for continued acceleration in revenue growth were clearly in place. ARR growth for FY2025 was 7.8%. (UPSALE-YE2025 p3, UPSALE-YE2025 p12)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-YE2025"
+      ],
+      "page": 3
+    },
+    {
+      "text": "Aira was distributed on 22 May 2026 through the Lex ASEA route. Jan-Sep 2026 results include Aira up to 21 May 2026, and prior period comparatives include Aira for the full periods presented. (UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "The CEO letter reports a Q3 EBITDA margin of 46%, the highest in a quarter, and says Q3 margins are higher than expected for other quarters because of vacation timing. Q3 includes MSEK 1.6 of non-recurring partnership income.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "The CEO says management will switch the primary earnings metric to EBITDAC for 2027.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "Johan Kallblad became CEO on 31 July 2026; founder Daniel Wikberg remains on the Board. A CEO warrant programme of up to 348,132 warrants, about 2.1% dilution, was resolved on 22 September 2026. (UPSALE-Q3-2026 p6, UPSALE-Q3-2026 p5)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 6
+    },
+    {
+      "text": "The Board extended the CEO warrant deadlines because the CEO was in a closed period. The warrants are to be transferred at market value no later than 26 October 2026.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 6
+    },
+    {
+      "text": "The board proposed a FY2025 dividend below the prior year's amount, and the CEO wrote that growth should be prioritized over dividends.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-YE2025"
+      ],
+      "page": 4
+    },
+    {
+      "text": "A December 2025 product reorganisation phased out about 14 positions. The company says the process was negotiated with the union and was not driven by cost reduction. (UPSALE-YE2025 p4, UPSALE-YE2025 p6, UPSALE-YE2025 p7)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-YE2025"
+      ],
+      "page": 4
+    },
+    {
+      "text": "Employees at period end were 48, against 69 a year earlier.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 4
+    },
+    {
+      "text": "Net cash at 30 September 2026 was MSEK 36.4 (20.5). Net cash is defined as cash and bank balances minus interest-bearing liabilities, excluding lease liabilities. (UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p16)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 4
+    },
+    {
+      "text": "Accrued expenses and prepaid income were KSEK 61,345 at 30 September 2026, against KSEK 76,421 at 31 December 2025.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 8
+    },
+    {
+      "text": "Prepaid income is printed above cash, so part of the liquidity may be needed to deliver services already billed. Whether any cash is owed to customers or restricted is not printed.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 8
+    },
+    {
+      "text": "Subscription revenue was 92.4% of net sales in Jul-Sep 2026, against 95.9% a year earlier.",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 11
+    },
+    {
+      "text": "Cash flow from operating activities for Jan-Sep 2026 was KSEK 23,681 against net income of KSEK 21,413, and changes in current liabilities were KSEK -17,101. (UPSALE-Q3-2026 p10, UPSALE-Q3-2026 p7)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 10
+    },
+    {
+      "text": "The cash flow statement shows dividend paid of KSEK -17,229 for Jan-Sep 2026, while the equity statement shows KSEK -23,144. The pack does not explain the difference. (UPSALE-Q3-2026 p10, UPSALE-Q3-2026 p9)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 10
+    },
+    {
+      "text": "Capitalised development costs were KSEK 17,057 in FY2025 and KSEK 7,023 in Jan-Sep 2026, shown within operating income. (UPSALE-YE2025 p8, UPSALE-Q3-2026 p7)",
+      "tag": "FACT",
+      "source_ids": [
+        "UPSALE-YE2025",
+        "UPSALE-Q3-2026"
+      ],
+      "page": 8
+    },
+    {
+      "text": "The size of Aira in the comparatives and in 2026 before 21 May is not printed, so the CEO's organic growth statement of 11% cannot be checked from the pack. (UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4)",
+      "tag": "UNKNOWN",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "The Jan-Sep 2026 EBIT margin is not printed. Scenario EBIT margins are ASSUMPTIONS, using the printed FY2025 EBIT margin as context. (UPSALE-Q3-2026 p7, UPSALE-YE2025 p12)",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "UPSALE-Q3-2026",
+        "UPSALE-YE2025"
+      ],
+      "page": 7
+    },
+    {
+      "text": "Net cash from the 2026-09-30 balance sheet is SEK 36.4 million. SEK 2.16 a share is added to each scenario.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "UPSALE-Q3-2026"
+      ]
+    },
+    {
+      "text": "Own P/E history on the next four quarters' EPS, 52 month-ends from 2021-09 to 2025-12: median 35.6, middle half 27.1 to 41.9. The current trailing P/E is 15.7.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BORSDATA-PRICE",
+        "BORSDATA-REPORTS"
+      ]
+    },
+    {
+      "text": "Scenario growth, margins, multiples, dividends and probabilities are the model's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "FULL-RUN-2026-12-07b"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Aira's net sales and EBIT in the 2025 comparatives and in 2026 up to 21 May 2026 are not printed, so organic growth cannot be checked.",
+      "how_to_find_out": "Q2-2026 interim report and the group note on the Aira distribution; neither is in the pack."
+    },
+    {
+      "text": "Quarterly figures for Q1-2026 and Q2-2026 are not in the pack, so a four-quarter history cannot be built from the record.",
+      "how_to_find_out": "Q1 and Q2 2026 interim reports (dates in the financial calendar: 22 April 2026 and 22 July 2026)."
+    },
+    {
+      "text": "Customer concentration, churn rate and customer count are not printed.",
+      "how_to_find_out": "Annual report 2026 (28 April 2027 per the financial calendar) and the year-end report 2026 (17 February 2027)."
+    },
+    {
+      "text": "Whether any cash is restricted or belongs to customers (customer_cash) is not printed.",
+      "how_to_find_out": "Cash and liquidity note in the annual report 2026."
+    },
+    {
+      "text": "No borrowings line is printed in the balance sheet; the current lease liability is not printed separately.",
+      "how_to_find_out": "Year-end report 2026 balance sheet and lease note."
+    },
+    {
+      "text": "EBITDAC is named as the primary earnings metric for 2027 but is not defined in the pack.",
+      "how_to_find_out": "Definitions section of the year-end report 2026 (17 February 2027)."
+    },
+    {
+      "text": "Dividend paid in Jan-Sep 2026 differs between the cash flow statement, the equity statement and the parent company statements.",
+      "how_to_find_out": "Notes on dividends in the annual report 2026 and the annual general meeting resolution of 15 May 2026."
+    },
+    {
+      "text": "Tax treatment and any tax exposure from the Aira distribution under the Lex ASEA route are not printed.",
+      "how_to_find_out": "Tax note in the annual report 2026 and company tax disclosures."
+    },
+    {
+      "text": "Long-term financial goals that the CEO says will be published with the year-end 2026 report are not yet available.",
+      "how_to_find_out": "Year-end report 2026 (17 February 2027)."
+    }
+  ],
+  "validation": {
+    "status": "pass",
+    "failed_checks": []
+  },
+  "red_team": {
+    "model": "claude-haiku-5-5",
+    "fresh_context": true,
+    "strongest_case": "The base and bull rest on exit net sales set against a FY2025 base consolidated with Aira, a subsidiary distributed in May 2026 whose size is not printed. ARR, the cleanest recurring measure, grew 4.7% over twelve months and rose only 0.6 MSEK in Q3, a quarter the CEO calls the slowest. FY2025 ARR growth of 7.8% followed 1.0% in FY2024 and a strong Q4, so the slowdown may be a return to trend rather than a break. Reported profit is flattered by vacation timing, 1.6 MSEK of one-off income and capitalised development costs booked inside operating income. Cash was roughly flat over nine months despite positive operating cash flow, because dividends and capitalised spending absorbed it, while accrued expenses and prepaid income of KSEK 61,345 sit above cash. The FY2025 dividend was cut to 0.75 from 1.50, and the CEO changed on 31 July 2026. Headcount fell to 48 from 69, but that comparison crosses the Aira perimeter. Against the base: its ARR assumption is the recent rate, its sales inputs are not reconciled to ARR or an ex-Aira base, and its exit multiple of 18 on next-year EPS is compared with a trailing 15.7 on a different basis.",
+    "changes_made": "None. The scenarios are as they were before this review.",
+    "backend": "cli",
+    "prompt_version": "red-team-v1",
+    "run_date": "2026-12-07",
+    "challenges": [
+      {
+        "text": "Perimeter: Q3 2026 excludes Aira, distributed in May 2026, while prior comparatives include it. Every scenario's exit net sales (158.2, 184.8, 222.6 MSEK) is set against the FY2025 base of KSEK 152,031, which was consolidated with Aira. Aira's size is not printed, so the 11.5% nine-month and 10.9% Q3 growth figures mix perimeters. The record uses 11.5% as a confirming check without this caveat.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-YE2025"
+        ],
+        "page": 4
+      },
+      {
+        "text": "ARR trend: the record reads 4.7% over twelve months as a slowdown from 7.8% in FY2025. But FY2024 ARR growth was 1.0%, and the 7.8% was lifted by a Q4 that added 5.3 MSEK, called the strongest quarterly contribution in three years. The bear may be closer to the multi-year trend than to a break. The base's 'ARR near its recent rate' does not say whether that means 4.7% or 7.8%.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025"
+        ],
+        "page": 12
+      },
+      {
+        "text": "Bull and base drivers are mostly company statements: the acceleration claim, churn decline, AI growth and LTV/CAC are tagged 'more likely'. The Q3 CEO letter qualifies LTV/CAC: the metrics 'do not prove the linear scalability' of investment, and such investment can take 12 to 18 months to recoup. The Q3 pack prints no churn figure, so the base's 'churn kept low' rests on the year-end letter. The CEO also describes limited ARR growth over the last few years.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-YE2025"
+        ],
+        "page": 3
+      },
+      {
+        "text": "Earnings quality: capitalised development costs sit inside operating income (KSEK 7,128 in FY2024, 17,057 in FY2025, 7,023 in 9M 2026), and the matching outflow sits in investing cash flow. EBIT, the incremental margin in step 7 and trailing EPS behind the 15.7 multiple all depend on capitalisation. The Q3 margin includes vacation timing and 1.6 MSEK of one-off income. The record credits 'cost control' for the improvement, while the December reorganisation is described as 'not driven by cost reduction'. That tension is not flagged.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025",
+          "UPSALE-Q3-2026"
+        ],
+        "page": 8
+      },
+      {
+        "text": "Net cash and prepaid income: cash was KSEK 36,965 at year-end and KSEK 36,371 at Q3 despite operating cash flow of KSEK 23,681, because dividends and capitalised spending absorbed it. Accrued expenses and prepaid income of KSEK 61,345 sit above cash. The valuation still adds 2.16 SEK per share of net cash to every scenario, treating all cash as free, while the pack does not say how much is owed to customers. The cash monitoring check is set at exactly KSEK 36,371, so any decline trips it, even though Q4 2025 cash rose by KSEK 16,470.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026"
+        ],
+        "page": 8
+      },
+      {
+        "text": "Exit basis: the scenario exit P/E is applied to next-year EPS, but the record compares the 12, 18 and 26 exits with the current trailing P/E of 15.7 to describe bear as below today and base as a re-rating. Trailing and next-year multiples are different bases, and the pack prints no current next-year P/E. All three exits sit below the own-history lower quartile of 27.1, so the scenario set never tests the historical range the record itself cites.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BORSDATA-PRICE",
+          "BORSDATA-REPORTS"
+        ]
+      },
+      {
+        "text": "Unverifiable anchors: the 25.4 price, the P/E history (median 35.6, quartiles 27.1 and 41.9, trailing median 26.0, current trailing 15.7) and the Borsdata sources have no saved document in the input (extract null). The full-run source is the model's own earlier run. The central relative-value anchor cannot be checked from the pack.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "BORSDATA-PRICE",
+          "BORSDATA-REPORTS",
+          "FULL-RUN-2026-12-07b"
+        ]
+      },
+      {
+        "text": "Macro flag error: it says 'No tax amounts are printed in the pack', yet income tax is printed (KSEK -6,753 for 9M 2026, KSEK -6,149 for FY2025). Only the Aira-specific tax exposure is absent. Step 4 also says reported figures 'reconcile internally', but dividend paid is KSEK -17,229 in the cash flow statement and KSEK -23,144 in the equity statement, with no explanation.",
+        "tag": "FACT",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-YE2025"
+        ],
+        "page": 7
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "Exit P/E of 12, 18 and 26 applied to next-year EPS, with the base case of 18 presented as a re-rating from the current trailing multiple of 15.7.",
+      "why_weak": "The exit basis is next-year EPS, but the comparison is with a trailing multiple, and the pack prints no current next-year P/E. Every exit value is below the own-history lower quartile of 27.1, so the scenario set never tests the historical range. The record says the exit multiple is likely among the most sensitive inputs but prints no sensitivity for it, and it drives much of the spread between scenarios.",
+      "how_to_test": "Print the current price over next-year EPS on the same definition as the history. Print weighted value at exits on the own-history quartiles and median (27.1, 35.6). Print the exit-multiple sensitivity the record says it expects."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "The record's own drivers lean slower: ARR up 4.7% over twelve months, 0.6 MSEK added in Q3, FY2024 ARR growth of 1.0%, Q3 subscription share of 92.4% against 95.9%, and the FY2025 dividend cut to 0.75 from 1.50. Bull needs exit net sales of 222.6 MSEK, far above printed ARR of 154.6 MSEK, and rests on company claims the Q3 pack qualifies; it also carries the highest cumulative dividends (1.74) although the CEO puts growth ahead of dividends. Base's 'modest' sales path of 184.8 is well above the FY2025 consolidated base. Bear is mild on sales, since 158.2 MSEK sits above that base, but harsh on the exit multiple of 12, so its weight is not clearly right either. Re-weight once sales are rebased ex-Aira."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Year-end report 2026 shows ARR at period end below the Q3 2026 level of 154,593 KSEK, meaning the recurring base shrinks rather than holds.",
+        "where_to_see_it": "Record monitoring_checks (ARR at period end) and UPSALE-Q3-2026 p11."
+      },
+      {
+        "criterion": "Aira's net sales and EBIT in the 2025 comparatives or in 2026 up to 21 May show that the ex-Aira business is materially smaller than the consolidated FY2025 base used by the scenario sales inputs.",
+        "where_to_see_it": "Q2-2026 interim report and group note on the Aira distribution, not in the pack (record unknowns); UPSALE-Q3-2026 p4."
+      },
+      {
+        "criterion": "Operating income in Q4 2026 falls below 7,399 KSEK, the Oct-Dec 2025 level, with the margin gain attributed to one-off or timing items rather than recurring growth.",
+        "where_to_see_it": "UPSALE-YE2025 p8 (Oct-Dec 2025 column) and record monitoring_checks; year-end report 2026 due 17 February 2027."
+      },
+      {
+        "criterion": "Cash falls below KSEK 36,371 while accrued expenses and prepaid income keep falling, or customer cash is disclosed as restricted, making the net cash added to value unavailable.",
+        "where_to_see_it": "UPSALE-Q3-2026 p8 and p10; annual report 2026 cash and liquidity note (not in pack)."
+      }
+    ],
+    "numbers_not_in_input": []
+  },
+  "run_meta": {
+    "models": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "The price of SEK 25.40 on 2026-12-04 is at or below the decision price of SEK 29.70. Read the red team's challenges, then decide what further checks Upsales needs."
+  }
+}

@@ -1,0 +1,68 @@
+# Careium scenario model inputs (src/models/scenario.py).
+# These are Claude's estimates from the manual Careium run (analysis date
+# 2026-11-04), not company-reported facts. The full Careium record comes later.
+# Dividends: the run doc gives totals only (base 1.5, bull 2.3) and says size
+# and timing are unknown. The schedule below is an ASSUMPTION (equal payments
+# at mid-May AGM timing, 2027 and 2028), not tuned to the doc's PVs.
+meta:
+  sources:
+    - source_id: CARE-RUN-2026-11-04
+      type: other
+      title: Careium manual 12-step run (Claude), 2026-11-04
+      url: https://claude.ai/artifact/TAenT7wQ1iVG8NocRD2h3x
+      tag: ASSUMPTION
+ticker: CARE
+analysis_date: {value: 2026-11-04, source: CARE-RUN-2026-11-04}
+price: {value: 28.1, unit: SEK, source: CARE-RUN-2026-11-04, note: "price used in the run"}
+currency: SEK
+required_return: {value: 0.10, source: CARE-RUN-2026-11-04, note: "project default, 10% nominal"}
+exit_date: {value: 2028-12-31, source: CARE-RUN-2026-11-04}
+forecast_year: 2029
+shares_m: {value: 24.7, unit: millions, source: CARE-RUN-2026-11-04}
+tax_rate: {value: 0.22, source: CARE-RUN-2026-11-04}
+margin_of_safety: {value: 0.25, source: CARE-RUN-2026-11-04}
+rounding_step: 0.1
+base_scenario: base
+# Run doc Step 7: "I used a 30% incremental margin" at a 6.5% current EBIT margin.
+incremental_margin: {value: 0.30, source: CARE-RUN-2026-11-04, tag: ASSUMPTION, note: "Step 7, Claude's estimate"}
+current_ebit_margin: {value: 0.065, source: CARE-RUN-2026-11-04, tag: ASSUMPTION, note: "Step 7, Claude's estimate"}
+# Run doc Step 7: "+100 bp on about SEK 190m net debt costs about SEK 0.06 of EPS".
+net_debt_m: {value: 190, unit: millions, source: CARE-RUN-2026-11-04, tag: ASSUMPTION, note: "Step 7, Claude's estimate"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+# Run doc Step 7 vega: "20/55/25 give SEK 37, 40/45/15 give SEK 30" (bear/base/bull).
+vega_cases:
+  - {name: tilt_up, probabilities: [0.20, 0.55, 0.25], source: CARE-RUN-2026-11-04}
+  - {name: tilt_down, probabilities: [0.40, 0.45, 0.15], source: CARE-RUN-2026-11-04}
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.30, source: CARE-RUN-2026-11-04, tag: ASSUMPTION}
+    net_sales_m: {value: 980, unit: millions, source: CARE-RUN-2026-11-04, note: "2029 forecast, SEK m"}
+    ebit_margin: {value: 0.055, source: CARE-RUN-2026-11-04}
+    net_financial_cost_m: {value: 12, unit: millions, source: CARE-RUN-2026-11-04}
+    exit_metric: pe
+    exit_multiple: {value: 12, source: CARE-RUN-2026-11-04}
+    dividends: []
+  - name: base
+    probability: {value: 0.50, source: CARE-RUN-2026-11-04, tag: ASSUMPTION}
+    net_sales_m: {value: 1170, unit: millions, source: CARE-RUN-2026-11-04, note: "2029 forecast, SEK m"}
+    ebit_margin: {value: 0.095, source: CARE-RUN-2026-11-04}
+    net_financial_cost_m: {value: 10, unit: millions, source: CARE-RUN-2026-11-04}
+    exit_metric: pe
+    exit_multiple: {value: 13, source: CARE-RUN-2026-11-04}
+    cumulative_dividends_per_share: {value: 1.5, unit: SEK, source: CARE-RUN-2026-11-04, note: "total from the run doc"}
+    dividends:  # ASSUMPTION: the doc gives only the total; split equally over two May AGM payments
+      - {date: 2027-05-15, amount_per_share: 0.75, tag: ASSUMPTION, source: CARE-RUN-2026-11-04}
+      - {date: 2028-05-15, amount_per_share: 0.75, tag: ASSUMPTION, source: CARE-RUN-2026-11-04}
+  - name: bull
+    probability: {value: 0.20, source: CARE-RUN-2026-11-04, tag: ASSUMPTION}
+    net_sales_m: {value: 1300, unit: millions, source: CARE-RUN-2026-11-04, note: "2029 forecast, SEK m"}
+    ebit_margin: {value: 0.12, source: CARE-RUN-2026-11-04}
+    net_financial_cost_m: {value: 8, unit: millions, source: CARE-RUN-2026-11-04}
+    exit_metric: pe
+    exit_multiple: {value: 15, source: CARE-RUN-2026-11-04}
+    cumulative_dividends_per_share: {value: 2.3, unit: SEK, source: CARE-RUN-2026-11-04, note: "total from the run doc"}
+    dividends:  # ASSUMPTION: the doc gives only the total; split equally over two May AGM payments
+      - {date: 2027-05-15, amount_per_share: 1.15, tag: ASSUMPTION, source: CARE-RUN-2026-11-04}
+      - {date: 2028-05-15, amount_per_share: 1.15, tag: ASSUMPTION, source: CARE-RUN-2026-11-04}

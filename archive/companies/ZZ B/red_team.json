@@ -1,0 +1,124 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "de63f57898f4fe0eddcf8b4ccf38c153c346e7376c2663ffc66c9d10384e81da",
+  "prompt_sha256": "c8f4f2382c734bb939a338020eb65fa5c2a7742b2847c7ebcc1f1677bf9ea947",
+  "numbers_not_in_input": [
+    "207.2"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "ZZ B-2026-11-26",
+    "strongest_case": "Zinzino may be at a margin and growth peak that it did not fully earn. Management says the Q3 2026 gross margin gain came primarily from cheaper raw materials as the US dollar weakened, plus sales mix and normalised distributor remuneration. None of these is shown to be durable. Growth leans on acquired direct-sales networks paid for largely in new shares, and at least one came out of Chapter 11. The record puts October 2026 growth at 1%, with North America up 46% and the Nordics, East Europe, South and West Europe and the Baltics all falling. If those regions keep shrinking, the company must keep adding networks just to stand still, and a lower share price makes each share-paid deal more dilutive. From February 2027 It Works! enters the comparison base and that support for reported growth fades. The base scenario still assumes SEK 4,000m of net sales at a 14% EBIT margin, above the 12.3% operating margin reported for FY2025, a year of 51% growth. Slower sales, a currency reversal and higher distributor pay to stop departures could arrive together. The record treats them mostly as separate risks, yet they share one cause: weakening distributor activity.",
+    "challenges": [
+      {
+        "text": "The bull case is easier than its rationale says. The rationale is that the company 'keeps the Q1-Q3 2026 margin', but the input is 0.165 on net sales while the record's own current EBIT margin is 16.1%. So the bull case needs margin expansion on top of 20% average growth and a 14x multiple. It also cites acquisitions, yet shares_m is null for bull and base alike, while the bear case has an explicit 41.5m. Growth through share-paid deals should carry a higher share count than the base case. The rationale also leans on organic growth in Asia, for which the record contains no revenue fact.",
+        "tag": "FACT",
+        "source_ids": [
+          "ZZ-RUN-2026-11-26"
+        ]
+      },
+      {
+        "text": "The record softens the source on gross margin. It says the 2026 gain came 'partly' from lower raw-material costs as the dollar weakened. The page says the Q3 improvement was 'primarily attributable' to this, combined with geographical sales mix and 'normalised levels of distributor remuneration'. The record leaves out the remuneration effect, which matters because distributor pay may have to rise if networks weaken. The page also explains only Q3 2026, while the claim extends it to the whole year.",
+        "tag": "FACT",
+        "source_ids": [
+          "ZZ-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The unknowns list says the company does not report organic growth, but the year-end report gives a partial route to it. Note 5 states that Zurvita contributed SEK 247,497 thousand of 2025 sales and a result of approximately SEK 16,900 thousand. The record cites this page only for the Chapter 11 history. The figures show that acquired sales were material and earned far less per krona than the 14% EBIT margin in the base case, even allowing for the result possibly being after tax. Similar notes for the other deals should be collected before organic growth is treated as unknowable.",
+        "tag": "FACT",
+        "source_ids": [
+          "ZZ-YE2025"
+        ],
+        "page": 36
+      },
+      {
+        "text": "The record repeats the expectation of more than USD 60m of added 2026 revenue from It Works! without testing it. Q3 2026 revenue for all of North America was SEK 198.5m against 126.2m, and that increase also includes Sanki, other acquired businesses and claimed organic growth. It looks small next to the It Works! expectation alone. Some It Works! revenue falls in Europe, but European regions were weak too. Either the acquired network is running below plan or the older business is shrinking more than reported growth shows. The pipeline should convert and compare the figures.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ZZ-Q3-2026",
+          "ZZ-YE2025"
+        ],
+        "page": 8
+      },
+      {
+        "text": "The case for organic decline rests heavily on one month, and no text from the October report was supplied, so its regional figures cannot be checked here. The Q3 page is more mixed than the record suggests: South and West Europe grew 7% with positive trends in France and Spain, and the existing North American business is said to show organic growth. The same page does support weakness in Eastern Europe, down 14% across all its countries. The October comparison is also against a quarter that grew 45%. The claim of near-zero or negative organic growth is plausible but stated too firmly.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ZZ-Q3-2026",
+          "ZZ-OCT2026",
+          "ZZ-YE2025"
+        ],
+        "page": 8
+      },
+      {
+        "text": "The treatment of cash is incomplete in both directions. The record sets SEK 640m of other current liabilities against SEK 1,019m of cash but omits SEK 289,824 thousand of accrued costs and deferred revenues and SEK 120,321 thousand of accounts payable. Total current liabilities of SEK 1,120,429 thousand exceed cash. On the other side, the scenarios value the company on an earnings multiple plus dividends, with no visible separate credit for surplus cash, although there are no borrowings and equity is SEK 1,218,329 thousand. How much cash is truly free is unresolved and could move value either way.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ZZ-Q3-2026"
+        ],
+        "page": 22
+      },
+      {
+        "text": "The warrant risk is overstated and the share-issue risk understated. The record lists 2.7m outstanding warrants as dilution without exercise prices. The page shows that the three larger and later programmes are struck at SEK 271.60 and SEK 207.2, far above the SEK 109.8 price; only the SEK 56 programmes expiring in May 2027 are in the money. The real dilution is from share-settled deals: SEK 381,940 thousand of new equity in Q1-Q3 2026, with further earn-outs payable in shares. At a lower share price, earn-outs fixed in money would need more shares.",
+        "tag": "FACT",
+        "source_ids": [
+          "ZZ-Q3-2026"
+        ],
+        "page": 19
+      },
+      {
+        "text": "The step 7 gate says the probability mix matters more than any single driver, but the record's own sensitivities do not show this. Moving 10% of probability from the base case to the tails shifts weighted value only from 108.15 to about 110.07, while one point of EBIT margin moves it by about 6.4%. That test splits the shift evenly, so it hides the effect of a one-sided move. Separately, the gates describe base EPS as a 2029 figure, while the horizon is about 2.1 years from November 2026. If the multiple is applied to earnings not yet reported at exit, the record should say so and justify 11x on that basis.",
+        "tag": "FACT",
+        "source_ids": [
+          "ZZ-RUN-2026-11-26"
+        ]
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case assumes a 14% EBIT margin on SEK 4,000m of net sales in the exit year, after the currency tailwind fades and It Works! has entered the comparison base.",
+      "why_weak": "The base case carries the largest probability, and one margin point moves weighted value by about 6.4%. Support comes from a short, favourable period: the reported operating margin was 10.6% in Q1-Q3 2025 and 12.3% in FY2025, against 15.2% in Q1-Q3 2026. Those figures are on total revenue, so they are somewhat higher on net sales, but the gap to the recent level remains. Management credits the Q3 gross margin gain primarily to a weaker dollar. Its own 2026-2028 goal is only an EBITDA margin above 11%. The record does not split the gain into currency, mix, distributor pay and scale, so the lasting part is unknown.",
+      "how_to_test": "Split the gross margin change from 33.5% in FY2025 to 37.4% in Q1-Q3 2026 into currency, mix, distributor remuneration and scale, using annual report notes and questions to investor relations. Then compare Q4 2026 and the first quarters of 2027 with the base margin on one consistent revenue definition, and check whether staff and external costs flex when sales growth slows."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bull",
+        "bear"
+      ],
+      "reasoning": "The bull weight looks generous. It needs at least 20% average growth, a margin above the current 16.1%, a 14x multiple and no visible extra dilution, all at once, when the latest month showed 1% growth and several regions falling. The bear case is poor but not extreme: its 10% EBIT margin is close to the 10.6% reported for Q1-Q3 2025, when sales were growing 54%, so a real contraction could go lower. A severe regulatory ruling is also left outside the scenarios. Some weight should move from bull toward bear. The counter-evidence is real and argues for a modest shift: October is a single month against a strong comparison, base EPS already sits below recent earnings power, there are no borrowings, and surplus cash gets no separate credit."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Group revenue falls year on year for several consecutive months after It Works! enters the comparison base in February 2027, with North America also declining.",
+        "where_to_see_it": "Monthly preliminary sales reports from February 2027 onward, group and North America lines."
+      },
+      {
+        "criterion": "Quarterly EBIT margin drops below the record's 12% contradiction level without a one-off cause that management can quantify.",
+        "where_to_see_it": "Income statement in the Q4 report on 2027-02-25 and later interim reports, using one consistent revenue definition."
+      },
+      {
+        "criterion": "Gross margin returns toward the FY2025 level of 33.5%, showing that the 2026 gain was mainly currency and temporary distributor pay effects.",
+        "where_to_see_it": "Key figures table and the results commentary on gross profit in each interim report."
+      },
+      {
+        "criterion": "Another major distributor organisation leaves, as in Turkey in 2025, and revenue in a large region such as Central Europe or the Nordics falls sharply afterwards.",
+        "where_to_see_it": "Regional commentary in interim reports and the regional table in the monthly sales reports."
+      },
+      {
+        "criterion": "The share count keeps rising through share-paid acquisitions and earn-outs while group sales stay flat or fall, so that earnings per share decline.",
+        "where_to_see_it": "Share capital section, statement of changes in equity and earnings per share in interim reports."
+      },
+      {
+        "criterion": "Goodwill or acquired intangibles are written down, or a regulator or court acts against the sales practices of Zinzino or an acquired network.",
+        "where_to_see_it": "Impairment and acquisition notes in the annual report, company press releases, and US court and FTC records."
+      }
+    ]
+  }
+}

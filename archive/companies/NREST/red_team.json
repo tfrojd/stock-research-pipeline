@@ -1,0 +1,135 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "704f32ba58622357b6967210fd48280d09e64ab73ec82db66e9d4fb3c8b10174",
+  "prompt_sha256": "4f40ad1a27782dfeda9fe177e7246aa31381fe3f17946e527126bc7dfde12203",
+  "numbers_not_in_input": [
+    "16.2",
+    "3.73",
+    "3.71",
+    "22.8",
+    "6.61",
+    "6.89",
+    "13.3",
+    "114.1",
+    "8.9",
+    "9.1",
+    "100.2",
+    "8.4",
+    "3.66",
+    "3.64",
+    "6.75",
+    "6.49",
+    "72.8",
+    "11.8"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "NREST-2026-12-01",
+    "strongest_case": "Operating growth is barely reaching earnings per share, and the valuation assumes it will. In Q2 2026 net sales rose 16.2% with the EBIT margin flat at 9.5%, yet EPS before dilution was 3.73 against 3.71. For January-June, sales rose 22.8% and EPS went only from 6.61 to 6.89. Something between EBIT and EPS is absorbing the growth, and the record does not mention it. The base case turns EBIT into EPS with zero net financial cost and no visible line for minority interests, so EPS of 20.89 probably overstates what reaches the parent's owners. Earnings quality is also weaker than the record suggests. FY2025 profit leaned on one quarter: Q4 2025 had a 13.3% EBIT margin while defence sales rose 114.1%. The company says order timing varies and that municipalities and regions are building emergency stocks, demand that may fade once stocks are full. The January-June 2026 EBIT margin slipped to 8.9% from 9.1%, and R12 cash generation fell to 62.2% from 100.2%. If Q4 2025 was a peak, the base case pairs a margin above FY2024's 8.4% with an EPS conversion that recent reports do not show.",
+    "challenges": [
+      {
+        "text": "The record omits the most important pattern on its own cited page. Q2 2026 EBIT rose to 68 836 from 59 413 TSEK, but EPS after dilution was 3.66 against 3.64. January-June shows the same: EBIT 127 883 against 106 409 TSEK, EPS after dilution 6.75 against 6.49. The average share count hardly changed, so dilution does not explain it. No claim, risk or unknown in the record addresses this gap.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The scenario inputs go from sales and EBIT margin to EPS with only a net financial cost line, set at 0.0 in the base and -2.0 in the bull. There is no driver for minority interests. The company has agreed a conditional purchase of 51 percent of Albisabores, which would add a minority share if completed, and the record never mentions the deal. Base and bull EPS are likely too high; the direction is down. The cause of the existing gap (minorities, financial items or tax) is not in the extracts.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026"
+        ],
+        "page": 1
+      },
+      {
+        "text": "Step 8 passes on cash generation of 62.2% and negative working capital but leaves out the trend. A year earlier R12 cash generation was 100.2%, and working capital was -44 671 TSEK against -5 326 now. FY2025 cash generation also appears as 79.4% in the year-end report but 72.8% in the Q2 report, and year-end working capital as 46 199 and then 28 024 TSEK. The note on page 2 explains only a move of other income into net sales. A pass without explaining this is too generous.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The record contradicts itself on growth. The Q3 claim gives organic growth of 14.0% against 18.7% a year earlier, while the margin-of-safety text says it slowed from 21.9% to 14.0% between Q3 2025 and Q3 2026. Both cannot be the same measure on the same basis. The Q3 source has no saved document, so neither comparison can be checked here. The size of the slowdown is therefore unverified, although it is used to justify the 30% margin.",
+        "tag": "FACT",
+        "source_ids": [
+          "WEB-PLACERA-NREST-Q3"
+        ]
+      },
+      {
+        "text": "The step 1 statement that SEK 261 is about 15 times trailing earnings cannot be reproduced from the cited facts. The only full-year EPS in the record is 15.51, which gives a higher multiple, and January-June 2026 EPS was only slightly above the prior year. The claim depends on a Q3 EPS that is neither listed as a fact nor available as a document. If the true trailing multiple is higher, the base exit multiple of 14.0 is a larger de-rating than it looks and the shares were less cheap at triage.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BORSDATA-PRICE",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The timing of the base case is unclear. Step 6 places base EPS in 2029, but horizon_years is 2.083504449007529 from the analysis date, which ends before 2029 results exist. If 14.0 is applied to forward earnings, it is not comparable with the trailing multiple in step 1. If the exit earnings are for the year the horizon ends, SEK 3.6bn of sales needs faster growth than the 6-8% a year in the rationale. The record should state which year is valued and on what earnings basis.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "The sensitivities use an incremental margin of 20.0%, with no source. The Q2 report points elsewhere: sales rose 16.2% while the EBIT margin stayed at 9.5%, so added sales earned roughly the average margin. Part of the growth was acquired and from new units, which may blur this. Q4 2025 did show strong leverage, but with an unusual defence mix. The stated operating leverage of 2.1x may describe defence order swings rather than the business in general.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "In the other direction, the bear case and the concentration wording may be too harsh. Step 5 says one contract change moves results materially, but page 3 describes defence as several activities: Swedish armed forces restaurants, the Danish Orifo business and the Special Foods Division. No page shows a single dominant contract. The bear case also stacks a 7.5% margin, below FY2024's 8.4%, on sales of 2800 and a multiple of 11.0. Contract sizes are undisclosed, so this severity is assumed, not shown.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 3
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "That EBIT converts to EPS for the parent's owners with no leakage beyond tax and a near-zero net financial cost. This supports base EPS of 20.89 and, through the exit multiple, most of the weighted value of about SEK 244.",
+      "why_weak": "The cited reports show EBIT growth not reaching EPS: Q2 2026 EBIT rose clearly while EPS before dilution was 3.73 against 3.71. The company reports net cash, so ordinary debt interest is not an obvious explanation. Minority interests, lease interest, revaluation of purchase obligations or tax could each be the cause, and the record examines none of them. The error would run through every scenario in the same direction, so probability weights cannot offset it. A further 51 percent acquisition could widen the gap.",
+      "how_to_test": "Read the income statement and notes in the Q2 2026 and year-end 2025 reports. Reconcile EBIT to profit attributable to the parent's owners, line by line, for both years. Separate recurring items such as minorities and lease interest from one-off items. Then add a minority-interest driver to the model, or set the financial cost input to match the recurring gap, and rerun all scenarios."
+    },
+    "probabilities": {
+      "should_change": false,
+      "direction": "none",
+      "scenarios": [],
+      "reasoning": "The faults are in the inputs, not the weights. The EPS conversion problem affects bear, base and bull alike and should be corrected there; moving weight to the bear case would hide it. The bear case is already severe, with a margin below FY2024's 8.4% and a lower multiple, and it carries 0.3 against 0.2 for the bull. Evidence also runs both ways: Q3 2026 organic growth of 14.0% was above Q2's 11.8%, and the base margin of 9.5% is below FY2025's 10.3%, while cash generation and EPS growth have weakened. The record's own test shows that moving 10% from the middle to the tails barely changes the weighted value. Revisit the weights once the EBIT-to-EPS gap is explained and Q4 2026 defence volumes are known."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "EBIT grows for the full year 2026 but EPS stays at or below the FY2025 level of 15.51, with the gap caused by recurring items such as minority interests or lease interest.",
+        "where_to_see_it": "Year-end report on 2027-02-24: key figures table, income statement and the split of profit between parent owners and minorities."
+      },
+      {
+        "criterion": "Defence sales in Q4 2026 fall clearly below the 403 074 TSEK of Q4 2025, and the company attributes it to lower demand or completed stockpiling rather than order timing.",
+        "where_to_see_it": "Customer group table and CEO comment in the year-end report on 2027-02-24."
+      },
+      {
+        "criterion": "The full-year EBIT margin falls back to FY2024's 8.4% or lower. The record's own contradiction level of 8.0 is too lenient, because a return to 8.4% would already break the base case of 9.5%.",
+        "where_to_see_it": "Key figures table in the year-end report and rolling twelve-month figures in later interim reports."
+      },
+      {
+        "criterion": "A major defence catering agreement is lost, taken in-house or renewed at clearly lower prices.",
+        "where_to_see_it": "Company press releases, public procurement records and the defence section of the CEO comment."
+      },
+      {
+        "criterion": "R12 operating cash generation stays at or below 62.2% for further reports while working capital keeps rising, showing that growth now ties up cash.",
+        "where_to_see_it": "Cash flow and capital structure lines in the key figures table of the next year-end and interim reports."
+      }
+    ]
+  }
+}

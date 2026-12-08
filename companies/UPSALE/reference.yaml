@@ -1,0 +1,65 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: UPSALE
+borsdata_ins_id: 1790
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: UPSALE-YE2025
+    type: company_pdf
+    title: Upsales Technology AB (publ) Year-end report Q4 2025
+    url: https://storage.mfn.se/1f08b83d-e487-412e-a32d-f289b1d653f7/year-end-report-q4-2025.pdf
+    retrieved: 2026-11-25
+    sha256: 0a46249239348caed029ac8b97385b3704f37e3a9558ac790ddbacdcd3f89200
+  - source_id: UPSALE-Q3-2026
+    type: company_pdf
+    title: Upsales Technology AB (publ) Interim report Q3 2026
+    url: https://storage.mfn.se/3f7727f4-d7f7-484a-8f17-fdccb8adc90f/interim-report-q3-2026.pdf
+    retrieved: 2026-11-25
+    sha256: e2d883adce2497cf65d452c761f9fca1ddf5801cccc32a30e137be86cbd9cc85
+  - source_id: UPSALE-Q2-2026
+    type: company_pdf
+    title: Upsales Technology AB (publ) Interim report Q2 2026
+    url: https://storage.mfn.se/4883b8ac-7fec-4150-b8e8-04c90578dc3f/interim-report-q2-2026.pdf
+    retrieved: 2026-12-07
+    sha256: 1e3726fb8fac7de6643d3e315e85b00ae8af55eff3301acdfefe9840f7f73745
+  - source_id: UPSALE-AIRA-2026
+    type: company_pdf
+    title: Upsales Technology AB (publ) Information brochure on the distribution of Aira, AGM 2026
+    url: https://www.upsales.com/contentassets/0a23ad209b9e4e7bb922f94224183d23/information-brochure--suggested-distribution-of-shares-in-aira-agm-2026.pdf
+    retrieved: 2026-12-07
+    sha256: f7ac5fe3b720387aa709339c447fa94cb6e501838b705c40db3fa2301fa0b485
+  - source_id: UPSALE-AGM-2026
+    type: company_pdf
+    title: Upsales Technology AB (publ) Report from the annual general meeting on 15 May 2026
+    url: https://storage.mfn.se/7b07ef07-4b58-4335-9098-a4b73fe418c7/report-from-the-annual-general-meeting-of-upsales-technology-ab-on-15-may-2026.pdf
+    retrieved: 2026-12-07
+    sha256: f2f3d50d9799daac0eee7dfcb7e7855f3f8a7547947ed5f74d4503efa600a497
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 1.33, currency: SEK, unit: units, source_id: UPSALE-YE2025, page: 8}
+  - {name: profit_to_equity_holders, period: FY2025, value: 22455, currency: SEK, unit: thousands, source_id: UPSALE-YE2025, page: 8, note: "net income; no non-controlling interest line printed"}
+  - {name: weighted_average_shares, period: FY2025, value: 16838375, basis: basic, currency: null, unit: units, source_id: UPSALE-YE2025, page: 8, note: "average number of shares"}
+  - {name: revenues, period: FY2025, value: 152031, currency: SEK, unit: thousands, source_id: UPSALE-YE2025, page: 8, note: "net sales"}
+  - {name: operating_income, period: FY2025, value: 28223, currency: SEK, unit: thousands, source_id: UPSALE-YE2025, page: 8}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.34, currency: SEK, unit: units, source_id: UPSALE-YE2025, page: 8}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 5762, currency: SEK, unit: thousands, source_id: UPSALE-YE2025, page: 8, note: "net income"}
+  - {name: weighted_average_shares, period: Q4-2025, value: 16838375, basis: basic, currency: null, unit: units, source_id: UPSALE-YE2025, page: 8}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.78, currency: SEK, unit: units, source_id: UPSALE-Q3-2026, page: 7}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 13057, currency: SEK, unit: thousands, source_id: UPSALE-Q3-2026, page: 7, note: "net income"}
+  - {name: weighted_average_shares, period: Q3-2026, value: 16838375, basis: basic, currency: null, unit: units, source_id: UPSALE-Q3-2026, page: 7}
+  - {name: revenues, period: Q3-2026, value: 42308, currency: SEK, unit: thousands, source_id: UPSALE-Q3-2026, page: 7, note: "net sales"}
+  - {name: operating_income, period: Q3-2026, value: 16388, currency: SEK, unit: thousands, source_id: UPSALE-Q3-2026, page: 7}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 36371, currency: SEK, unit: thousands, source_id: UPSALE-Q3-2026, page: 8}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 1332, currency: SEK, unit: thousands, source_id: UPSALE-Q3-2026, page: 8}
+  - {name: operating_income_continuing, period: FY2025, value: 32771, currency: SEK, unit: thousands, source_id: UPSALE-AIRA-2026, page: 16, note: "EBIT, pro forma without Aira, unaudited"}
+  - {name: dividend_per_share, period: FY2025, value: 0, currency: SEK, unit: units, source_id: UPSALE-AGM-2026, page: 1, note: "no cash dividend; the year-end report's proposal of 0.75 was not carried out, and the shares in Aira were distributed instead"}
+# What the reported figures include. Shown to the model and in the record.
+basis_notes:
+  - {text: "Aira was distributed to the shareholders on 22 May 2026. Reported figures include it until 21 May 2026, and all comparative periods include it.", source_id: UPSALE-Q2-2026, page: 3}
+  - {text: "Aira had no revenues in 2025 or in January to March 2026, so FY2025 net sales need no adjustment.", source_id: UPSALE-AIRA-2026, page: 11}
+  - {text: "Without Aira, FY2025 EBIT was KSEK 32,771 against 28,223 reported (pro forma, unaudited).", source_id: UPSALE-AIRA-2026, page: 16}
+  - {text: "Without Aira and the one-off separation costs, Q2 2026 EBIT was KSEK 12,252 against 7,603 reported (pro forma, not reviewed).", source_id: UPSALE-Q2-2026, page: 17}
+  - {text: "The annual general meeting on 15 May 2026 decided that no cash dividend would be paid for 2025. The shares in Aira were distributed instead.", source_id: UPSALE-AGM-2026, page: 1}
+unknowns:
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "no borrowings line printed in the balance sheet"}
+  - {fact: lease_liabilities_current, period: Q3-2026, note: "not printed separately"}

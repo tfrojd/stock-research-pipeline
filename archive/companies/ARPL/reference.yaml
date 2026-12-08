@@ -1,0 +1,46 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+# Profit for the period is wholly attributable to the parent's shareholders (Q3 2026 report p7).
+# The year-end report 2025 found on Cision is a 2-page summary; FY2025 figures are taken from the
+# full-year 2025 column of the Q3 2026 report.
+ticker: ARPL
+borsdata_ins_id: 2147
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: ARPL-YE2025
+    type: company_pdf
+    title: Arla Plast AB Year-end report 2025 (2-page summary)
+    url: https://mb.cision.com/Main/20565/4309683/3941699.pdf
+    retrieved: 2026-11-25
+    sha256: fec1c1edbdc10c05d7c60c2484eb700b957367cf98eebd4d1f7d9a67eda95d65
+  - source_id: ARPL-Q3-2026
+    type: company_pdf
+    title: Arla Plast AB Delårsrapport januari-september 2026
+    url: https://mb.cision.com/Main/20565/4420837/4360709.pdf
+    retrieved: 2026-11-25
+    sha256: 7066f001a9955bb299bb3ef9267cc3dcb6f2f9165b80396da5ab1df8f5387c96
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 4.21, currency: SEK, unit: units, source_id: ARPL-Q3-2026, page: 7, note: "jan-dec 2025 column; year-end summary p1 also 4.21 before dilution"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 88.3, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 7}
+  - {name: revenues, period: FY2025, value: 1433.0, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 7}
+  - {name: operating_income, period: FY2025, value: 115.0, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 7}
+  - {name: cash_and_equivalents, period: FY2025, value: 183.5, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 8, note: "31 Dec 2025 column"}
+  - {name: interest_bearing_debt, period: FY2025, value: 141.8, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 17, note: "credit institutions + leases, 31 Dec 2025"}
+  - {name: net_debt, period: FY2025, value: -41.7, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 17}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.95, currency: SEK, unit: units, source_id: ARPL-YE2025, page: 1, note: "before dilution"}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 19.9, currency: SEK, unit: millions, source_id: ARPL-YE2025, page: 1}
+  - {name: revenues, period: Q4-2025, value: 327.1, currency: SEK, unit: millions, source_id: ARPL-YE2025, page: 1}
+  - {name: operating_income, period: Q4-2025, value: 22.5, currency: SEK, unit: millions, source_id: ARPL-YE2025, page: 1, note: "row is labelled 'Operating margin, SEK million' in the summary table"}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.72, currency: SEK, unit: units, source_id: ARPL-Q3-2026, page: 7}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 15.1, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 7}
+  - {name: revenues, period: Q3-2026, value: 329.1, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 7}
+  - {name: operating_income, period: Q3-2026, value: 18.4, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 7}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 103.0, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 8}
+  - {name: interest_bearing_debt, period: Q3-2026, value: 98.1, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 17, note: "credit institutions 13,7 + 8,1 and leases 59,7 + 16,5 (p8)"}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 59.7, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 8}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 16.5, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 8}
+  - {name: net_debt, period: Q3-2026, value: -4.9, currency: SEK, unit: millions, source_id: ARPL-Q3-2026, page: 17}
+unknowns:
+  - {fact: weighted_average_shares, period: all, note: "not printed in either document"}
+  - {fact: year-end report 2025 full version, period: FY2025, note: "only a 2-page English summary found on the Cision release"}

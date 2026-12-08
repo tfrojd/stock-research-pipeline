@@ -1,0 +1,276 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/SHOT/.
+instrument:
+  name: Scandic Hotels
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 922
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Scandic Hotels, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: SHOT-RUN-2026-12-01
+  type: other
+  title: Scandic pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/SHOT/model_inputs.yaml
+- source_id: SHOT-Q4-2025
+  type: company_pdf
+  title: Scandic Hotels Group AB Interim report for the fourth quarter 2025 (January-December)
+  url: https://mb.cision.com/Main/13379/4309122/3939701.pdf
+  retrieved: 2026-11-25
+  sha256: b84ec44686bb8106be86fbcae7f36fae84bacc641c442ca9011565665ca84d85
+- source_id: SHOT-Q3-2026
+  type: company_pdf
+  title: Scandic Hotels Group AB Delårsrapport januari-september 2026
+  url: https://mb.cision.com/Main/13379/4422203/4364507.pdf
+  retrieved: 2026-11-25
+  sha256: 19cceac6e4f2b0f031707a50cfa2e183e0ffe7182b62c766dcd2ad78a3243f3a
+- source_id: RERUN-2026-12-08
+  type: other
+  title: Scandic Hotels rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - At SEK 106.4 the price is about 17 times LTM EPS excluding IFRS 16 (SEK 6.13); the IFRS figures (FCF yield 25.62 in
+    the screen) overstate cash returns because rent sits in financing. (Written 2026-12-01, at SEK 106.4 and a 10% required
+    return.)
+- - 2
+  - Conditional
+  - Drivers are clear (occupancy, room rates, rent, staff costs) but results depend on the hotel cycle and on integrating
+    Dalata's 57 hotels.
+- - 3
+  - Conditional
+  - 'Largest Nordic hotel operator with a strong brand and distribution, but asset-light on leases: rents are fixed or partly
+    fixed, so operating leverage is high.'
+- - 4
+  - Pass
+  - Reports clear IFRS 16 and non-IFRS 16 figures; dividend about 53% of net profit; the Dalata deal was stepped (management
+    agreement in 2025, purchase in 2026).
+- - 5
+  - Conditional
+  - Lease liabilities of SEK 45bn on the balance sheet and new loans for Dalata; a demand shock with fixed rents hits equity
+    fast.
+- - 6
+  - Pass
+  - Base case EPS about SEK 7.3 in 2029 on SEK 30bn net sales at a 7.5% pre-IFRS 16 EBIT margin.
+- - 7
+  - Conditional
+  - 'Operating leverage about 4.7x: a 1% sales change moves base EPS about 5%; this is the main sensitivity.'
+- - 8
+  - Conditional
+  - Free cash flow SEK 1,004m Jan-Sep 2026 on Scandic's definition; IFRS cash flow excludes rent, so cash quality must be
+    read on the non-IFRS 16 basis.
+- - 9
+  - Stop
+  - Weighted value about SEK 94.51 and decision price SEK 80.00 after a 15% margin, against SEK 109.4.
+  - valuation
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities.
+    Its case against: Scandic goes from net cash (interest-bearing net debt of SEK -648m) to an assumed SEK 5.7bn of net
+    debt to acquire leased hotel operations whose revenue and profit the record lists as unknown. The base case still assumes
+    the combined group earns a 7.5% pre-IFRS 16 EBIT margin on SEK 30bn of sales, against LTM sales of SEK 23,140m. Growth
+    has not reliably reached the bottom line: in 2025 organic growth was 3.9 percent and occupancy rose, yet adjusted EBITDA
+    fell to SEK 2,425m from 2,495m and EPS excluding IFRS 16 fell to 4.93 from 5.23. The LTM base is flattered by a strong
+    summer: Q3 2026 alone gave SEK 828m of the 1,314m LTM net profit excluding IFRS 16. Total equity is SEK 3,742m beneath
+    about SEK 45bn of lease liabilities, measured before Dalata was consolidated. If demand softens while Dalata is being
+    integrated, rents, staff costs and new interest all fall on a thin margin. The bear case understates this, because its
+    margin is milder than the record''s own operating leverage implies. Even the base value of about SEK 95 is below the
+    SEK 106.4 price, so the price already needs more than the base case.'
+- - 12
+  - Set up
+  - The Q4 report on 2027-02-17 shows the first Dalata quarter and the dividend.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 25%.
+  drivers:
+    uncertainty: Moderate; demand is cyclical and Dalata is new.
+    irreversibility: Moderate; long lease commitments cannot be cut quickly.
+    information_asymmetry: Low to moderate; occupancy and RevPAR are reported quarterly.
+macro_binary_flags: []
+risks:
+- Fixed and partly fixed rents (lease liabilities SEK 45bn) make results sensitive to occupancy.
+- Integration of Dalata (57 hotels, about 12,500 rooms) acquired 2026-11-02.
+- New loans for the acquisition after a period of net cash.
+- Economic slowdown in the Nordics, Ireland and the UK.
+facts:
+- name: net_sales_ltm
+  value: 23140
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: net_profit_excl_ifrs16_ltm
+  value: 1314
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: eps_excl_ifrs16_ltm
+  value: 6.13
+  currency: SEK
+  unit: units
+  period: Oct 2025-Sep 2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: eps_ifrs_ltm
+  value: 3.81
+  currency: SEK
+  unit: units
+  period: Oct 2025-Sep 2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: adjusted_ebitda_ltm
+  value: 2744
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: interest_bearing_net_debt
+  value: -648
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: lease_liabilities_noncurrent
+  value: 42163
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: SHOT-Q3-2026
+  page: 21
+- name: rooms
+  value: 68853
+  unit: units
+  period: '2026-09-30'
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: revpar
+  value: 1031
+  currency: SEK
+  unit: units
+  period: Q3-2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: occupancy_pct
+  value: 75.5
+  unit: units
+  period: Q3-2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: free_cash_flow
+  value: 1004
+  currency: SEK
+  unit: millions
+  period: Jan-Sep 2026
+  source_id: SHOT-Q3-2026
+  page: 2
+- name: dividend_per_share
+  value: 2.6
+  currency: SEK
+  unit: units
+  period: FY2025
+  source_id: SHOT-Q4-2025
+  page: 2
+- name: shares
+  value: 215127300
+  unit: units
+  period: Q3-2026
+  source_id: SHOT-Q3-2026
+  page: 20
+claims:
+- text: The price is SEK 109.4 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scandic completed the purchase of Dalata's hotel operations (57 hotels, about 12,500 rooms, pipeline of about 1,600
+    rooms) on 2026-11-02 for about EUR 500m, financed with existing cash and loans.
+  tag: FACT
+  source_ids:
+  - SHOT-Q3-2026
+  page: 2
+- text: Scandic secured a new SEK 7.5bn financing framework in Q3 2026 and agreed a strategic partnership with Hilton after
+    the quarter.
+  tag: FACT
+  source_ids:
+  - SHOT-Q3-2026
+  page: 2
+- text: The rise in rooms at period end to 68,853 from 55,868 mainly reflects taking over operations of Dalata's hotels.
+  tag: FACT
+  source_ids:
+  - SHOT-Q3-2026
+  page: 2
+- text: The net debt after the Dalata purchase is about SEK 5.7bn excluding leases.
+  tag: ASSUMPTION
+  source_ids:
+  - SHOT-RUN-2026-12-01
+- text: Scenario sales, pre-IFRS 16 margins, multiples and dividends are Claude's estimates.
+  tag: ASSUMPTION
+  source_ids:
+  - SHOT-RUN-2026-12-01
+- text: No net cash is added to the value. Net cash of SEK 648m on 2026-09-30 is committed to the Dalata purchase, which
+    is mostly funded with new loans.
+  tag: INFERENCE
+  source_ids:
+  - RERUN-2026-12-08
+- text: No exit P/E above 16.7 is used. The current P/E is 28.7, and the median of its own history is 16.7.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Dalata's revenue and profit contribution and the final acquisition financing.
+  how_to_find_out: Q4 2026 report on 2027-02-17 and the acquisition documents.
+- text: Share of fixed versus turnover-based rents.
+  how_to_find_out: Annual report 2025, lease note.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: RevPAR growth
+  source_field: company report (RevPAR)
+  operator: '>='
+  threshold: 0
+  unit: '%'
+  period: quarter
+  note: Year-on-year RevPAR change from the company report; Börsdata has no RevPAR field.
+qualitative_checks:
+- check: Dalata integration
+  confirms: Dalata hotels reach Scandic margins within two years
+  contradicts: Integration costs or weak Irish and UK demand
+  source_id: SHOT-Q3-2026
+- check: Debt
+  confirms: Interest-bearing net debt / adjusted EBITDA stays below 2x
+  contradicts: Leverage rises above target
+  source_id: SHOT-Q3-2026
+- check: Occupancy
+  confirms: Occupancy holds near 65% for the full year
+  contradicts: Falls with weaker demand
+  source_id: SHOT-Q3-2026
+- check: Dividend
+  confirms: Payout near 50% of net profit
+  contradicts: Dividend cut to fund growth
+  source_id: SHOT-Q4-2025
+monitoring_note: The Q4 report on 2027-02-17 is the first with Dalata consolidated and shows the new debt level.
+triggers:
+- type: report
+  date: 2027-02-17
+- type: rerun
+  date: 2027-02-17
+decision:
+  question_for_owner: 'Step 9 stopped: decision price SEK 80.00 against SEK 109.4 on 2026-12-04. Decide whether Scandic
+    Hotels is on the watchlist with a price trigger at SEK 80.00 and a rerun after the report on 2027-02-17.'
+carried_from: 2026-12-01

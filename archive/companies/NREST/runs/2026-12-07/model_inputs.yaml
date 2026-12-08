@@ -1,0 +1,158 @@
+# Written by src/analysis/full_run.py (claude-haiku-5-5, full-run-v1), 2026-12-07.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07
+    type: other
+    title: Nordrest full run, 2026-12-07
+    tag: ASSUMPTION
+ticker: NREST
+analysis_date:
+  value: 2026-12-07
+  source: FULL-RUN-2026-12-07
+price:
+  value: 270.0
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.08
+  source: FULL-RUN-2026-12-07
+  note: config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07
+forecast_year: 2029
+shares_m:
+  value: 13.005926
+  unit: millions
+  source: NREST-Q2-2026
+  note: shares_diluted, p2
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: FULL-RUN-2026-12-07
+  note: config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.1
+  source: FULL-RUN-2026-12-07
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.1044
+  source: NREST-YE2025
+  note: FY2025
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: 'ASSUMPTION. Flat net sales per year from the FY2025 base: Defence volumes normalise after the
+    Q4 2025 peak and public contract losses continue (Q2 2026 organic 11.8 percent; Sjukhus and Äldreomsorg -8.9 percent).
+    EBIT margin 8 percent, below printed H1 2026 EBIT margin 8.9 percent and FY2025 10.4 percent. Net financial cost 0.5
+    percent of sales. Exit P/E 11. Dividend growth -10 percent a year.'
+  net_sales_m:
+    value: 2545.2
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 2,545.2 (NREST-YE2025) x (1 + 0) ^ 4
+  ebit_margin:
+    value: 0.08
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 12.73
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 11.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 7.65
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 6.89
+- name: base
+  probability:
+    value: 0.5
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: 'ASSUMPTION. Net sales growth 8 percent per year: below printed H1 2026 organic growth of 13.8
+    percent and above zero, with conditional acquisitions not added separately. EBIT margin 10 percent, between printed
+    H1 2026 EBIT margin 8.9 percent and FY2025 10.4 percent. Net financial cost 0.3 percent of sales. Exit P/E 15. Dividend
+    growth 5 percent a year.'
+  net_sales_m:
+    value: 3462.7
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 2,545.2 (NREST-YE2025) x (1 + 0.08) ^ 4
+  ebit_margin:
+    value: 0.1
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 10.39
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 15.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 8.93
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 9.37
+- name: bull
+  probability:
+    value: 0.2
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: 'ASSUMPTION. Net sales growth 15 percent per year: organic growth near the H1 2026 level plus contract
+    wins named in Q2 2026 (La Girafe, Västerås Stadshus, SVT) and the conditional Albisabores deal if completed. EBIT margin
+    12 percent, above printed FY2025 EBIT margin 10.4 percent and near printed FY2025 EBITA margin 11.7 percent. Net financial
+    cost 0.2 percent of sales. Exit P/E 20. Dividend growth 10 percent a year.'
+  net_sales_m:
+    value: 4451.5
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 2,545.2 (NREST-YE2025) x (1 + 0.15) ^ 4
+  ebit_margin:
+    value: 0.12
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 8.9
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 20.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 9.35
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 10.29

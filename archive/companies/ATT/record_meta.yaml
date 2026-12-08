@@ -1,0 +1,136 @@
+# Attendo record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Attendo
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 920
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Attendo, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: ATT-RUN-2026-12-01
+    type: other
+    title: Attendo pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/ATT/model_inputs.yaml
+  - source_id: ATT-Q3-2026
+    type: company_pdf
+    title: Attendo AB (publ) Third quarter report 2026
+    url: https://storage.mfn.se/a/attendo/67dede4e-7881-41e0-9c6e-0b3069c70f0d/attendo_q3_2026_report.pdf
+    retrieved: 2026-12-01
+    sha256: 3de787ead1924cad5ae1beeaba3ce6a00e0b8f9d258a91a7cd6bd6069070deda
+gates:
+- [1, Conditional, "At SEK 136.5 the price is about 18.7 times LTM EPS of about SEK 7.31 (adjusted EPS R12 SEK 7.68); the price already assumes the 2026 margin recovery lasts."]
+- [2, Pass, "Drivers are occupancy, places, public prices and wages; they are reported each quarter."]
+- [3, Pass, "Care quality scores and long municipal contracts give some stickiness; prices are set by public buyers, so pricing power is limited."]
+- [4, Pass, "Reports lease-adjusted EBITA and free cash flow alongside IFRS figures; a new CEO took over in September 2026 and keeps the strategy and targets."]
+- [5, Conditional, "Lease-adjusted net debt 1.2 times lease-adjusted EBITDA, but SEK 13.5bn of real-estate leases are fixed while revenue depends on public budgets."]
+- [6, Pass, "Base case EPS about SEK 9.5 in 2029 on SEK 21.5bn net sales at an 11% EBIT margin and 128m shares."]
+- [7, Pass, "Each 1 point of EBIT margin is about SEK 215m of EBIT, about 14% of base pre-tax profit; wages are about 63% of sales."]
+- [8, Pass, "Free cash flow to firm SEK 854m in Jan-Sep 2026; items affecting comparability are small; adjusted EPS excludes IFRS 16 effects and acquisition amortisation."]
+- [9, Stop, "Weighted value about SEK 115.1 and decision price SEK 86 after a 25% margin, against SEK 136.5.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): the 2026 margin recovery came from closing weak units and cost cuts; Finnish wage rises from September 2026 and tight public budgets can reverse it."]
+- [12, Set up, "The Q4 report on 2027-02-04 shows margins after the Finnish wage agreement and the 2026 dividend."]
+margin_of_safety:
+  rationale: >-
+    One 25% margin on final value. Public buyers set prices and fixed leases raise operating leverage, but care
+    demand grows with an ageing population.
+  drivers:
+    uncertainty: Moderate; margins improved sharply in 2026.
+    irreversibility: Moderate; SEK 13.5bn of real-estate leases.
+    information_asymmetry: Low; occupancy and places are reported quarterly.
+macro_binary_flags:
+  - variable: Public funding and regulation of private elderly and disability care in Sweden and Finland
+    type: regulatory
+    treatment: Carried through the bear margin; not modelled as a separate binary case.
+risks:
+  - Public budget pressure in Finnish welfare regions and Swedish municipalities.
+  - Wage inflation from the Finnish collective agreement (from September 2026).
+  - Fixed real-estate leases against occupancy (88% in Q3 2026).
+facts:
+  - {name: net_sales, value: 18991, currency: SEK, unit: millions, period: FY2025, source_id: ATT-Q3-2026, page: 18}
+  - {name: ebit_before_iac, value: 1772, currency: SEK, unit: millions, period: FY2025, source_id: ATT-Q3-2026, page: 18}
+  - {name: ebit_before_iac, value: 1567, currency: SEK, unit: millions, period: Jan-Sep 2026, source_id: ATT-Q3-2026, page: 18}
+  - {name: net_financial_items, value: -795, currency: SEK, unit: millions, period: FY2025, source_id: ATT-Q3-2026, page: 18}
+  - {name: adjusted_eps_diluted_r12, value: 7.68, currency: SEK, unit: units, period: R12 Q3-2026, source_id: ATT-Q3-2026, page: 2}
+  - {name: shares_outstanding, value: 140166756, unit: units, period: "2026-09-30", source_id: ATT-Q3-2026, page: 15}
+  - {name: occupancy_pct, value: 88, unit: units, period: Q3-2026, source_id: ATT-Q3-2026, page: 3}
+  - {name: net_debt, value: 15696, currency: SEK, unit: millions, period: "2026-09-30", source_id: ATT-Q3-2026, page: 22}
+claims:
+  - text: The price is SEK 136.5 at the 2026-11-30 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: Lease-adjusted EBITA rose to SEK 557m (482) in Q3 2026, a margin of 11.3% (10.1%).
+    tag: FACT
+    source_ids: [ATT-Q3-2026]
+    page: 3
+  - text: Attendo repurchased shares for SEK 707m and paid SEK 129m in dividends in Jan-Sep 2026.
+    tag: FACT
+    source_ids: [ATT-Q3-2026]
+    page: 6
+  - text: Attendo has 402 places under construction and signed leases for a further 254.
+    tag: FACT
+    source_ids: [ATT-Q3-2026]
+    page: 4
+  - text: The 2026 margin gain comes mainly from Scandinavia and closing weaker units, so it may be partly one-off.
+    tag: INFERENCE
+    source_ids: [ATT-Q3-2026]
+  - text: Scenario sales, margins, multiples, share counts and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [ATT-RUN-2026-12-01]
+unknowns:
+  - text: Q4 2025 figures (no year-end report was found on MFN; FY2025 comes from the Q3 2026 report's Jan-Dec column).
+    how_to_find_out: Attendo's investor site; annual report 2025.
+  - text: The cost effect of the Finnish collective agreement from September 2026.
+    how_to_find_out: Q4 2026 report on 2027-02-04.
+  - text: The dividend per share for 2026.
+    how_to_find_out: Q4 2026 report on 2027-02-04.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    Private care operators earn their margin from public budgets that are under pressure. With fixed leases and
+    wages near two-thirds of sales, a small price squeeze removes much of the profit, and buybacks are funded while
+    margins are at a high point.
+  changes_made: Set Step 1 to Conditional and kept a 30% bear weight and a 25% margin. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 10.5
+  contradicts_below: 9.5
+  unit: '%'
+  period: r12
+  note: 'Base case 11%; LTM about 10.6% at Q3 2026.'
+qualitative_checks:
+- check: Occupancy
+  confirms: Occupancy stays at or above 88%
+  contradicts: Occupancy falls as new places open
+  source_id: ATT-Q3-2026
+- check: Finland
+  confirms: Margins keep improving after the wage agreement
+  contradicts: Finnish margins fall
+  source_id: ATT-Q3-2026
+- check: Capital returns
+  confirms: Buybacks continue within lease-adjusted net debt below 2x
+  contradicts: Buybacks stop or leverage rises
+  source_id: ATT-Q3-2026
+monitoring_note: >-
+  The Q4 report on 2027-02-04 shows margins after the Finnish wage agreement and the 2026 dividend.
+triggers:
+- type: report
+  date: 2027-02-04
+- type: rerun
+  date: 2027-02-04
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 86 against SEK 136.5 on 2026-11-30. Decide whether Attendo goes on the
+    watchlist with a price trigger at SEK 86 and a rerun after the Q4 report on 2027-02-04.

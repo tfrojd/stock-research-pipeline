@@ -1,0 +1,48 @@
+# New valuation of 21 finished analyses with the rules in config/valuation.yaml, net cash and the cap on exit multiples.
+# Read by src/models/rerun.py. Scenario sales, margins, dividends and probabilities are not changed.
+#
+# from: dated run to start from in archive/companies/<ticker>/runs/ (blank: archive/companies/<ticker>/).
+# net_cash: latest balance sheet, millions of the report currency, leases excluded. `shares_m` is today's count when the
+#   model uses a lower future one.
+# no_net_cash: why nothing is added.
+# drop_exit_cash: the old scenarios added excess cash at exit (extra_value_per_share); it is removed to count cash once.
+# drop_claims: claims that are no longer true.
+AAK: {no_net_cash: Net debt (SEK 3,134m on 2026-09-30).}
+ACAD: {from: 2026-12-01, no_net_cash: Net debt (SEK 2,102m excluding leases on 2026-09-30).}
+ATT: {no_net_cash: Net debt (SEK 2,222m excluding real-estate leases on 2026-09-30).}
+AVT B:
+  net_cash: {cash_m: 42.8, as_of: 2026-09-30, source: AVT-Q3-2026, note: "p11; no borrowings printed"}
+  drop_exit_cash: true
+  drop_claims: ["Scenario sales, margins, multiples, excess cash"]
+BETS B:
+  net_cash: {cash_m: 284.7, debt_m: 173.8, customer_cash_m: 48.5, as_of: 2026-09-30, source: BETS-Q3-2026, note: "p10; bonds 99.6 + 74.2; customer balances and jackpots 48.5"}
+BOL: {from: 2026-12-07b}        # net debt
+BYGGP:
+  net_cash: {cash_m: 397.170, customer_cash_m: 243.422, as_of: 2026-09-30, source: BYGGP-Q3-2026, note: "p13; net customer advances = billed not earned 629.816 less earned not billed 386.394"}
+CHEF:
+  net_cash: {cash_m: 155.827, debt_m: 3.381, as_of: 2026-09-30, source: CHEF-Q3-2026, note: "cash p14, bank debt p15"}
+  drop_claims: ["The P/E method does not add the net cash"]
+EVO: {no_net_cash: The scenarios already spend cash flow and cash on buybacks (shares fall from 183m to 140-160m).}
+GENI:
+  net_cash: {cash_m: 53.124, as_of: 2026-09-30, source: GENI-Q3-2026, note: "p12; no borrowings"}
+GULD:
+  net_cash: {cash_m: 43.569, customer_cash_m: 8.744, as_of: 2026-09-30, source: GULD-Q3-2026, note: "cash p8; reduced to the net cash of 34.825 the company prints on p15"}
+HACK:
+  from: 2026-12-01
+  net_cash: {cash_m: 148.192, as_of: 2026-09-30, source: HACK-Q3-2026, note: "p9; no interest-bearing debt, p4"}
+HEM: {no_net_cash: Net debt (SEK 717.5m on 2026-09-30).}
+HEXA B: {no_net_cash: Net debt (EUR 488.7m on 2026-09-30).}
+ITECH:
+  net_cash: {cash_m: 177.216, as_of: 2026-09-30, source: ITECH-Q3-2026, note: "p8; no borrowings printed"}
+  drop_exit_cash: true
+  drop_claims: ["Excess net cash of SEK 10 a share"]
+NELLY:
+  net_cash: {cash_m: 221.4, shares_m: 29.3, as_of: 2026-09-30, source: NELLY-Q3-2026, note: "p11; no bank debt"}
+  drop_claims: ["The P/E method does not add the net cash"]
+NREST: {from: 2026-12-07b}      # net cash is already in that run
+SHOT: {no_net_cash: "Net cash of SEK 648m on 2026-09-30 is committed to the Dalata purchase, which is mostly funded with new loans."}
+SYNSAM: {no_net_cash: Net debt (SEK 3,205m on 2026-09-30).}
+VPAB B:
+  net_cash: {cash_m: 95.313, as_of: 2026-09-30, source: VPAB-Q3-2026, note: "p13; no interest-bearing liabilities"}
+ZZ B:
+  net_cash: {cash_m: 1019.054, customer_cash_m: 640.106, as_of: 2026-09-30, source: ZZ-Q3-2026, note: "p22; other current liabilities of 640.106 (such as commissions and earn-outs, not itemised) are treated as a claim on the cash (ASSUMPTION)"}

@@ -1,0 +1,331 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "LUG-2026-11-18",
+  "instrument": {
+    "borsdata_ins_id": 595,
+    "ticker": "LUG",
+    "name": "Lundin Gold",
+    "report_currency": "USD",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-18",
+  "data_cutoff": "2026-11-18",
+  "price": {
+    "value": 658.0,
+    "currency": "SEK",
+    "date": "2026-11-17",
+    "source_id": "LUG-RUN"
+  },
+  "fx": {
+    "pair": "USD/SEK",
+    "rate": 10.07,
+    "date": "2026-11-17",
+    "source_id": "LUG-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "stop",
+      "date": "2026-11-18",
+      "reason": "The price looks rich, not cheap, at a 10% hurdle.",
+      "stop_type": "valuation"
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-11-18",
+      "reason": "The mine is understandable; the gold price is not forecastable."
+    },
+    "step3": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "Bottom-quartile costs, about 10 g/t grade and growing reserves."
+    },
+    "step4": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "Disciplined payouts, but a related-party silver deal and worse safety."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-11-18",
+      "reason": "Financially robust, but one mine in one country."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "Value is mostly gold price x ounces x mine life."
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-11-18",
+      "reason": "Each 1% move in gold moves value about 1.45%."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "LTM cash flow is flattered by lagged taxes."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-18",
+      "reason": "Market price is about 2.4x my weighted value.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "My model may be too conservative on district growth."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "Expansion decision in Q4 2026 and the Ecuador tax dispute."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "gold_usd_oz",
+      "name": "Gold price, real USD/oz",
+      "unit": "USD/oz"
+    },
+    {
+      "id": "output_koz",
+      "name": "Gold output, koz per year",
+      "unit": "koz"
+    },
+    {
+      "id": "life_years",
+      "name": "Remaining mine life",
+      "unit": "years"
+    },
+    {
+      "id": "tax_assessment_share",
+      "name": "Share of the tax assessment deducted",
+      "unit": "decimal"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "horizon_years": 11.0,
+      "inputs": {
+        "gold_usd_oz": 2800.0,
+        "output_koz": 480.0,
+        "life_years": 11.0,
+        "tax_assessment_share": 1.0
+      },
+      "exit_metric": "dcf",
+      "outputs": {
+        "value_pv": 152.469933730631,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "horizon_years": 14.0,
+      "inputs": {
+        "gold_usd_oz": 3770.0,
+        "output_koz": 500.0,
+        "life_years": 14.0,
+        "tax_assessment_share": 0.5
+      },
+      "exit_metric": "dcf",
+      "outputs": {
+        "value_pv": 273.84726572656234,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "horizon_years": 17.0,
+      "inputs": {
+        "gold_usd_oz": 4700.0,
+        "output_koz": 540.0,
+        "life_years": 17.0,
+        "tax_assessment_share": 0.0
+      },
+      "exit_metric": "dcf",
+      "outputs": {
+        "value_pv": 435.51635703826133,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 269.76788439012273,
+    "margin_of_safety": {
+      "value": 0.25,
+      "drivers": {
+        "irreversibility": "single-country, single-asset exposure",
+        "information_asymmetry": "controlling family and management know far more about Ecuador"
+      },
+      "rationale": "The doc would use 25-30%; 25% is applied (acceptance table). Financial ruin risk is low, but the single-country, single-asset exposure creates irreversible risks, and the controlling family and management know far more about Ecuador than outsiders."
+    },
+    "decision_price": 202.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.mine",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/LUG/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "gold_price",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% gold in every scenario and in year-1 spot",
+      "value": 0.014016428553138782,
+      "unit": "% per 1% gold"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 269.77)",
+      "value": 271.7824723559111,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp real discount rate",
+      "value": -0.05563880707821689,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: not set for this run",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [
+    {
+      "variable": "gold price",
+      "type": "commodity",
+      "treatment": "Scenario input (real USD/oz held flat); not forecast. Year 1 at spot."
+    },
+    {
+      "variable": "Ecuador tax and fiscal terms",
+      "type": "regulatory",
+      "treatment": "USD 154m tax assessment deducted in bear, half in base; leakage held at 36% of margin."
+    }
+  ],
+  "risks": [],
+  "facts": [],
+  "monitoring_checks": [],
+  "qualitative_checks": [
+    {
+      "check": "Expansion decision",
+      "confirms": "High-return capex with clear added ounces",
+      "contradicts": "High capex, delays or weak returns",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "Reserves",
+      "confirms": "Strong growth, especially from new zones",
+      "contradicts": "Depletion not replaced",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "AISC",
+      "confirms": "Stays near guidance as gold moves",
+      "contradicts": "Rises faster than royalties explain",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "Gold price",
+      "confirms": "Sustained level above USD 4,500",
+      "contradicts": "Extended period below USD 3,400",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "Ecuador",
+      "confirms": "Fair mediation outcome and stable fiscal terms",
+      "contradicts": "New taxes, permit problems or security incidents",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "Safety",
+      "confirms": "Incident rates improve",
+      "contradicts": "Repeated serious incidents",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "Capital return",
+      "confirms": "Payout stays tied to normalized FCF",
+      "contradicts": "Payout funded beyond cash generation",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    },
+    {
+      "check": "Governance",
+      "confirms": "Clear terms on any further related-party deals",
+      "contradicts": "More related-party value transfer",
+      "status": "open",
+      "source_id": "LUG-RUN"
+    }
+  ],
+  "monitoring_note": "The next test is the Q4 expansion decision, then the year-end reserve update and Q4 report in early 2027. A price near SEK 200 with the thesis intact would be the signal to re-run Step 9.",
+  "triggers": [
+    {
+      "type": "news"
+    },
+    {
+      "type": "report"
+    },
+    {
+      "type": "price_below",
+      "value": 200.0,
+      "currency": "SEK"
+    },
+    {
+      "type": "price_below",
+      "value": 202.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "LUG-RUN",
+      "type": "other",
+      "title": "LUG manual 12-step run doc (Claude Docs), run 2026-11-18; verbatim extract in docs/manual-runs/LUG.md",
+      "url": "https://claude.ai/artifact/XbXzt8CY9Nakpjoha4pc9N",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "Discounting convention is not stated in the doc. End-of-year cash flows from 2027 (t = 1..life), with 2027 at spot, reproduce the doc's 152/274/435; mid-year does not.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "LUG-RUN"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Exact convention for 'with 2027 at today's spot' (modelled as year 1 of the life at spot, later years at scenario gold).",
+      "how_to_find_out": "Confirm with the run doc's Step 6 workings."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: model decision price SEK 202 at a 25% margin vs SEK 658 at the run, a price about 2.4x the weighted value. Decide whether Lundin Gold stays on the watchlist given the gold price and Ecuador flags."
+  }
+}

@@ -1,0 +1,387 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "DUNI-2026-11-03",
+  "instrument": {
+    "ticker": "DUNI",
+    "name": "Duni",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-03",
+  "data_cutoff": "2026-11-03",
+  "price": {
+    "value": 67.6,
+    "currency": "SEK",
+    "date": "2026-11-03",
+    "source_id": "DUNI-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "A 10% return needs an operating margin near 8.2% by 2031."
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Big surprises come from branded mix, freight and financial leverage."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Dining has a real position, but pricing power looks weaker."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Mostly candid, with one conflict over Q3 packaging profit."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Net debt is 3.9x operating EBITDA, and the covenant level is unknown."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Base case EPS reaches SEK 6.85 in 2029."
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "A 5% sales miss could cut pre-tax profit by about 64%."
+    },
+    "step8": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Inventory and receivables rose faster than sales."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-03",
+      "reason": "No margin of safety at the current price.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "The bear case is credible, and so is a transient-cost recovery."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "The next test is the Q4 report on February 5, 2027."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "amortization_m",
+      "name": "Amortization deducted from EBIT, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "minority_interest_m",
+      "name": "Minority share of profit, exit year",
+      "unit": "millions"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.35,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 7500.0,
+        "ebit_margin": 0.05373333333333333,
+        "net_financial_cost_m": 155.0,
+        "cumulative_dividends_per_share": 3.5,
+        "amortization_m": 73.0,
+        "minority_interest_m": 15.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 2.436170212765956,
+        "value_pv": 27.194113671630287,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 8150.0,
+        "ebit_margin": 0.082,
+        "net_financial_cost_m": 120.0,
+        "cumulative_dividends_per_share": 6.5,
+        "amortization_m": 73.0,
+        "minority_interest_m": 30.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 6.845148936170213,
+        "value_pv": 72.97984491984775,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 8600.0,
+        "ebit_margin": 0.1,
+        "net_financial_cost_m": 100.0,
+        "cumulative_dividends_per_share": 8.0,
+        "amortization_m": 73.0,
+        "minority_interest_m": 35.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 14.0,
+      "outputs": {
+        "eps": 10.071914893617022,
+        "value_pv": 122.25299213104245,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 66.80946842521058,
+    "margin_of_safety": {
+      "value": 0.25,
+      "drivers": {
+        "uncertainty": "high inference risk",
+        "irreversibility": "financial leverage, possible dilution",
+        "information_asymmetry": "controlling owner knows more than outsiders"
+      },
+      "rationale": "One 25% margin on final value: high inference risk, financial leverage, possible dilution and a controlling owner who knows more than outsiders."
+    },
+    "decision_price": 50.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/DUNI/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.015371718440144067,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.014787765400660957,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.18745998097736538,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.19102780186470758,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 66.81)",
+      "value": 66.98383922335944,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.018192994402561946,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 2900m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.45659574468085107,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.06670355151341842,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [],
+  "facts": [],
+  "monitoring_checks": [
+    {
+      "metric": "operating gross margin",
+      "source_field": "gross_income / revenues",
+      "operator": ">",
+      "threshold": 25.0,
+      "contradicts_below": 23.0,
+      "unit": "%",
+      "period": "quarter",
+      "status": "open",
+      "note": "Step 12: 'Operating gross margin back above 25%' / 'Stuck near 23%'. Duni's operating gross margin may differ from Börsdata gross income / revenues; check the definition before scoring."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Inventory",
+      "confirms": "Near or below SEK 1,400m at year-end",
+      "contradicts": "Still around SEK 1,500m or higher",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Cash flow",
+      "confirms": "Strong Q4 operating cash flow, well above Q4 net income",
+      "contradicts": "Working capital does not reverse",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Net debt",
+      "confirms": "Falls despite the SEK 117.5m dividend payment",
+      "contradicts": "Rises again",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Covenant",
+      "confirms": "Headroom disclosed and comfortable",
+      "contradicts": "Waiver, amendment or silence after being asked",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Gross margin",
+      "confirms": "Operating gross margin back above 25%",
+      "contradicts": "Stuck near 23% after logistics costs fade",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Group margin",
+      "confirms": "Moves toward or above last year's 8.2% in Q4",
+      "contradicts": "Clearly below 7% in the seasonally strong quarter",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "German branded volume",
+      "confirms": "Stabilizes without higher rebates",
+      "contradicts": "Falls further as private label grows",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Dividend",
+      "confirms": "Payout reflects debt priorities and cash generation",
+      "contradicts": "Dividend maintained by adding debt",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    },
+    {
+      "check": "Food Packaging",
+      "confirms": "Margin improves without revaluation gains",
+      "contradicts": "Profit depends on inventory effects",
+      "status": "open",
+      "source_id": "DUNI-RUN"
+    }
+  ],
+  "monitoring_note": "The Q4 report on February 5, 2027 is the next hard test of whether damage is temporary. Review any disappointment against the model, not headline EPS. If a result cannot be explained, the pipeline's default is to reduce exposure or stay away until it can.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-05"
+    },
+    {
+      "type": "price_below",
+      "value": 50.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "DUNI-RUN",
+      "type": "other",
+      "title": "DUNI manual 12-step run doc (Claude Docs), run 2026-11-03; verbatim extract in docs/manual-runs/DUNI.md",
+      "url": "https://claude.ai/artifact/Gnn5yGbJiU5FRZcv3WcMaH",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "Bear case: the doc's stated 5.5% operating margin and its table EBIT of SEK 330m disagree (5.5% x 7,500 less SEK 73m amortization is 339.5). The model uses the table EBIT 330 (a 5.37% margin before amortization), from which the doc's EPS 2.43 and PV 27 are computed.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "DUNI-RUN"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Ex-dividend date of the SEK 2.50 November 2026 instalment (modelled as paid 2026-11-15).",
+      "how_to_find_out": "Check Duni's AGM/dividend announcement before relying on it."
+    },
+    {
+      "text": "Dividend timing after November 2026 (modelled as equal May 2027 and May 2028 payments).",
+      "how_to_find_out": "Company dividend policy and AGM notices."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: model decision price SEK 50 vs SEK 67.6 at the run. Decide whether Duni stays on the watchlist for the Q4 report on 2027-02-05."
+  }
+}

@@ -1,0 +1,962 @@
+{
+  "schema_version": "0.7.0",
+  "record_id": "BOL-2026-12-08",
+  "instrument": {
+    "borsdata_ins_id": 40,
+    "ticker": "BOL",
+    "name": "Boliden",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-08",
+  "data_cutoff": "2026-12-08",
+  "price": {
+    "value": 499.7,
+    "currency": "SEK",
+    "date": "2026-12-04",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Trailing EPS is 50.25 for the 12 months to Sep 2026, against 33.39 for FY2025, lifted by metal prices that rose sharply year on year. The company input puts the current trailing multiple in the lower part of its own trailing history, so there is a reason to test whether the price is wrong: it may price peak earnings correctly or may understate durability. Testing continues in Steps 2 to 9. (BOL-Q3-2026 p16, BOL-YE2025 p17, BOL-Q3-2026 p6) (Written 2026-12-07, at SEK 499.7 and a 6% required return.)"
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Metal prices and terms drive most of the swings. The nine-month analysis of change shows metal prices at 9,403 against volumes at 654 and costs at -2,508 (SEK m). Note 6 shows copper alone at 1,900 SEK m for a 10% move in the copper price. Volumes move on events such as the Garpenberg seismic halt. The Nexa closing lies outside the printed figures, so value partly rests on an outcome that cannot yet be assessed from the reports. (BOL-Q3-2026 p12, BOL-Q3-2026 p24, BOL-Q3-2026 p9)"
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Return on capital employed is 19.1 for the 12 months to Sep 2026 against 14.3 for FY2025, so returns are strong in this cycle. Gold and silver are about one third of gross profit according to the CEO, so part of the business is a precious-metals business. Boliden is a price taker: spot treatment charges reached record low levels at USD -297/tonne by quarter end, which squeezes smelter margins. Returns can last through a cycle but depend on it. (BOL-Q3-2026 p1, BOL-YE2025 p2, BOL-Q3-2026 p6)"
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Management has cut guidance where facts changed: the Aitik copper grade is now 0.16% against 0.18% before, milled volume is 42 Mtonnes against 41, sustaining capex is SEK 7 billion against 6.5 billion, and the maintenance impact is SEK -500 m. The Odda ramp is described as slower than expected and Tara refurbishment needs were higher than expected. The SEK 700 m Garpenberg write-down is labelled one-off. Headline measures exclude revaluation of process inventory and items affecting comparability, so reported and adjusted figures should be read side by side. (BOL-Q3-2026 p3, BOL-Q3-2026 p2, BOL-Q3-2026 p9, BOL-Q3-2026 p12)"
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Net debt is printed at 18,335 SEK m at 30 Sep 2026, up from 15,205 at FY2025. Net debt to equity is 21% and a net reclamation liability of 6,190 SEK m sits outside ordinary net debt. Average loan maturity is 2.5 years and the average interest rate is 4.0%. Nexa adds a controlling stake, a cash tender and a share issue whose financing is not yet printed. No printed event would permanently destroy the equity, but leverage, rates and the metal cycle need watching. (BOL-Q3-2026 p5, BOL-Q3-2026 p1, BOL-YE2025 p1, BOL-Q3-2026 p3)"
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Five inputs per scenario: sales growth from FY2025 revenues printed at 93,509 SEK m, EBIT margin, net financial cost, exit P/E on the next-year series, and dividend growth from the printed FY2025 dividend of 11.00. Bear assumes metal prices and treatment charges turn against the company; base keeps the current run-rate with modest growth; bull takes peak-type margins. Nexa, Laver and the tender offer are excluded from all three (ASSUMPTION). (BOL-YE2025 p17, BOL-Q3-2026 p6, BOL-Q3-2026 p3)"
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "The model computes incremental margin, delta, gamma, vega, theta and rho for the drivers. Note 6 prints copper at 1,900 SEK m for a 10% metal price move and USD/SEK at 3,100 SEK m for a 10% move in the dollar, so metal prices and currency together carry most of the value spread. The bear case, with its higher exit multiple on weaker earnings, is where the multiple matters most. The incremental margin of 0.2 is an assumption, because the printed nine-month analysis shows metal prices, not volumes, as the main earnings driver. (BOL-Q3-2026 p24, BOL-Q3-2026 p12)"
+    },
+    "step8": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Cash generation lags profit. Nine-month cash flow from operations is 12,059 SEK m after working capital of -3,069 and tax paid of -2,624, against profit after financial items of 12,637. Free cash flow is 680 after PP&E investments of -10,999. Profit includes revaluation of process inventory of 1,659 for nine months and 2,499 for FY2025, which the dividend policy also counts. A one-off write-down of 700 SEK m is adjusted out. A life-of-mine change for Somincor and Zinkgruvan lowered depreciation, and the reclamation liability rose to 6,190 from 5,388. (BOL-Q3-2026 p20, BOL-Q3-2026 p12, BOL-YE2025 p12, BOL-Q3-2026 p8, BOL-Q3-2026 p5)"
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-12-08",
+      "reason": "Weighted value about SEK 355.7 and decision price SEK 302.0 after a 15% margin, against SEK 499.7.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "not_run",
+      "date": "2026-12-08",
+      "reason": "Not repeated for this valuation. The red team reviewed the 2026-12-07 analysis, with the same growth, margins and probabilities. Its case against: Against the business: earnings are metal-price driven. The nine-month analysis puts metal prices at 9,403 against volumes at 654 (BOL-Q3-2026 p12). Trailing EPS of 50.25 includes 3,396 of revaluation of process inventory over 12 months, which the cash flow statement deducts as non-cash (p20). Cash lags profit: nine-month free cash flow is 680 against net profit of 9,925, PP&E investment is 10,999, net debt rose from 15,205 to 18,335, and a dividend of 3,123 was paid in the nine months alongside loans raised of 1,996. Operations are weaker than the headline: Aitik's grade guidance was cut, Garpenberg output in Q3 was about a third of Q3 2025, Odda is slower than planned, and the October fatality occurred at the tailings facility (p14). Reclamation liability of 6,190 sits outside net debt and rose. Against the base: its rationale assumes metal prices stay broadly where they are, yet base exit EPS of 44.56 is below trailing 50.25, while base sales of 118,053 are above trailing revenue of 112,128. The base therefore embeds an earnings decline its rationale does not describe, and its 15% margin has no printed history. Nexa's share issue and cash tender sit outside every scenario."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Checks and triggers are listed under monitoring."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.35,
+      "probability_rationale": "Metal prices and rates turn against the company: demand is hit by rate and energy pressure, spot treatment charges stay negative and the Odda ramp stays slow. Sales growth is zero from the FY2025 base, which still leaves 2029 sales below the current run-rate of twelve-month revenues. EBIT margin is set near the weak end of the history in the company input. Nexa, Laver and any tender offer are excluded. Probability: Three printed drivers point down: rate and energy pressure on metal demand, spot treatment charges falling to negative levels, and a Odda ramp slower than expected. Not higher because the same reports show metal prices still strong and output stable, so a full reversal is not the central path. Drivers: Rate and inflation pressure (more likely, BOL-Q3-2026 p6); Negative spot TCs (more likely, BOL-Q3-2026 p6); Slow Odda ramp (more likely, BOL-Q3-2026 p2). Exit P/E 11, inside its own range of 8.2 to 11.3: Exit multiple sits inside the next-year range but near its p75 in the company input, because weak earnings in this case are capitalised at a higher multiple than peak earnings. The next-year median of 10.1 and the current trailing 9.9 in the input both sit below it, so the case assumes a higher multiple on lower earnings, not a rise above the historical range.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 93509.0,
+        "ebit_margin": 0.1,
+        "net_financial_cost_m": 1870.18,
+        "cumulative_dividends_per_share": 20.38
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 9.9,
+      "exit_multiple_before_cap": 11.0,
+      "exit_multiple_cap": 9.9,
+      "exit_cap_applied": true,
+      "outputs": {
+        "eps": 20.917172809875584,
+        "value_pv": 202.91896180060266,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "probability_rationale": "Current metal prices and the Q3 run-rate stay broadly where they are, with stable output in mines and smelters, Garpenberg ramping per plan and 2026 guidance otherwise unchanged. Sales grow modestly from the FY2025 base, EBIT margin sits near the mid-cycle level of the company input, and dividends follow the one-third policy. Nexa, Laver and any tender offer are excluded. Probability: Unchanged guidance apart from Aitik, a Garpenberg ramp on plan and stable output in mines and smelters point to the central path. Not higher because the same reports show the Aitik grade cut, the slower Odda ramp and metal prices that can reverse, so the base is the largest single outcome but not a majority. Drivers: Guidance otherwise unchanged (more likely, BOL-Q3-2026 p3); Garpenberg ramp on plan (more likely, BOL-Q3-2026 p1); Stable mine and smelter output (more likely, BOL-Q3-2026 p1). Exit P/E 10, inside its own range of 8.2 to 11.3: Exit multiple sits inside the next-year range and close to its median of 10.1 in the company input, and near the current trailing multiple of 9.9 in the input. Base earnings are neither peak nor trough, so no cyclical premium or discount is applied. The series records prices paid over a short window, not fair value, so no return to a higher range is assumed.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 118053.0,
+        "ebit_margin": 0.15,
+        "net_financial_cost_m": 1770.79,
+        "cumulative_dividends_per_share": 23.68
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 9.9,
+      "exit_multiple_before_cap": 10.0,
+      "exit_multiple_cap": 9.9,
+      "exit_cap_applied": true,
+      "outputs": {
+        "eps": 44.56259956510025,
+        "value_pv": 413.57210479931723,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "A copper price floor view and precious-metal exposure keep margins at the level of recent trailing earnings, and the Rönnskär tankhouse and the Odda roaster reach full operation. Sales grow faster from the FY2025 base, and the exit multiple is lower because earnings are then at peak-type levels. Nexa, Laver and any tender offer are excluded. Probability: The copper floor view, the precious-metal share of gross profit and the tankhouse nearing ramp-up give a route to the top margin band. Not higher because rate expectations and negative spot treatment charges, both in the bear drivers, work against it, and the Odda ramp is already slower than expected. Drivers: Copper price floor view (more likely, BOL-Q3-2026 p2); Precious-metal share of gross profit (more likely, BOL-YE2025 p2); Rönnskär tankhouse near ramp-up (more likely, BOL-Q3-2026 p1). Exit P/E 8.5, inside its own range of 8.2 to 11.3: Exit multiple is inside the next-year range, nearer its p25 than its median in the company input, because bull earnings are peak-type and a cyclical company is valued at a lower multiple at peak earnings. The current trailing multiple of 9.9 in the input sits above the bull multiple, so this case assumes some de-rating from today.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 131995.6,
+        "ebit_margin": 0.18,
+        "net_financial_cost_m": 1583.95,
+        "cumulative_dividends_per_share": 27.200000000000003
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 8.5,
+      "exit_multiple_before_cap": 8.5,
+      "exit_multiple_cap": 9.9,
+      "exit_cap_applied": false,
+      "outputs": {
+        "eps": 62.005221915748216,
+        "value_pv": 493.0101619124979,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.06,
+    "weighted_value": 355.7311161724033,
+    "margin_of_safety": {
+      "value": 0.15,
+      "drivers": {
+        "uncertainty": "Metal prices dominate the spread; Nexa's closing, its financing and the share issue sit outside every printed figure.",
+        "irreversibility": "A completed Nexa acquisition and share issue cannot be undone; mine development and capex commitments are long-lived. One printed event does not by itself threaten the equity.",
+        "information_asymmetry": "Public reports are the same for every reader, but Nexa accounts, the tender terms and the number of shares to be issued are not yet printed; 2027 guidance is due in December 2026."
+      },
+      "rationale": "Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-07 used 15%."
+    },
+    "decision_price": 302.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "net_cash_m": 0.0,
+    "net_cash_per_share": 0.0,
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "366c29760bfad6fec137a10111a66d3b128e80f7",
+      "xlsx_path": "companies/BOL/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 20.0% / current EBIT margin 14.1% (% change in EBIT per 1% change in sales)",
+      "value": 1.417434443656981,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 20.0% / 15.0%",
+      "value": 1.3333333333333335,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 1.4863748967795214,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 1.3656114214773434,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.014814810166930759,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.01497491783848548,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.07407405083465313,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.07487458919242695,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 355.73)",
+      "value": 349.1703618781265,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.018554628888832303,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [
+    {
+      "variable": "Nexa Resources acquisition: FDI approval received, extraordinary general meeting and closing pending",
+      "type": "regulatory",
+      "treatment": "Excluded from all three scenarios because Nexa's figures are not in the pages; treated as a binary to monitor, with closing expected in the first quarter of 2027."
+    },
+    {
+      "variable": "Laver mining concession: judicial review applied for at the Supreme Administrative Court",
+      "type": "legal",
+      "treatment": "Not in any scenario; Laver investment decision expected around 2030, so it carries no weight in the base value."
+    },
+    {
+      "variable": "Nautanen mining concession: judicial review applied for by the local Sami district",
+      "type": "legal",
+      "treatment": "Not modelled; monitored for any change in permitted volumes."
+    },
+    {
+      "variable": "Copper, zinc, gold and silver prices",
+      "type": "commodity",
+      "treatment": "Modelled through sales growth and EBIT margin across the three scenarios; not forced into the base case, and the bear case carries a reversal."
+    },
+    {
+      "variable": "Finnish mining and electricity tax increase at Kevitsa",
+      "type": "regulatory",
+      "treatment": "Treated as a cost inside the margin, since the company estimates EUR 20-30 m a year from 2026; not a separate scenario."
+    }
+  ],
+  "risks": [
+    "Metal price reversal from a high base: the Q3 report shows copper, zinc, gold and silver averages rising sharply year on year, and rate expectations are shifting toward tightening.",
+    "Nexa transaction: a share issue to Votorantim and a cash tender offer change share count and debt, and neither is sized in the printed figures.",
+    "Financing cost: net debt rose from 15,205 to 18,335 while the average interest rate is 4.0% and rate expectations are rising.",
+    "Operational concentration: Aitik dilution, the Garpenberg seismic halt, the slower Odda ramp and Tara refurbishment needs all affect volumes and cost.",
+    "Permit and legal risk: the Garpenberg permit is under appeal and the Laver and Nautanen concessions face judicial review.",
+    "Safety and operations after the October 2026 fatality at the Boliden Area; the cause has not been determined.",
+    "Reclamation liability of 6,190 SEK m sits outside ordinary net debt and has risen."
+  ],
+  "facts": [
+    {
+      "name": "cash",
+      "value": 5810.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "interest_bearing_debt_credit_noncurrent",
+      "value": 20098.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "interest_bearing_debt_other_noncurrent",
+      "value": 133.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "interest_bearing_debt_credit_current",
+      "value": 3223.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "interest_bearing_debt_other_current",
+      "value": 122.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "shares",
+      "value": 283962452.0,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 16
+    },
+    {
+      "name": "dividend_per_share",
+      "value": 11.0,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 17
+    },
+    {
+      "name": "net_debt",
+      "value": 18335.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 25
+    },
+    {
+      "name": "net_debt",
+      "value": 15205.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2025-12-31",
+      "source_id": "BOL-YE2025",
+      "page": 1
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 34.94,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 16
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 50.25,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "R12-Q3-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 16
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 33.39,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 17
+    },
+    {
+      "name": "revenues",
+      "value": 83997.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 16
+    },
+    {
+      "name": "revenues",
+      "value": 112128.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "R12-Q3-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 16
+    },
+    {
+      "name": "revenues",
+      "value": 93509.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 17
+    },
+    {
+      "name": "operating_income",
+      "value": 13857.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 16
+    },
+    {
+      "name": "operating_income",
+      "value": 13192.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 17
+    },
+    {
+      "name": "revaluation_of_process_inventory",
+      "value": 1659.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 12
+    },
+    {
+      "name": "revaluation_of_process_inventory",
+      "value": 2499.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 12
+    },
+    {
+      "name": "free_cash_flow",
+      "value": 680.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 20
+    },
+    {
+      "name": "free_cash_flow",
+      "value": -9250.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 21
+    },
+    {
+      "name": "cash_flow_from_operations",
+      "value": 12059.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 20
+    },
+    {
+      "name": "change_in_working_capital",
+      "value": -3069.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 20
+    },
+    {
+      "name": "investments_ppe",
+      "value": -10999.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 20
+    },
+    {
+      "name": "net_reclamation_liability",
+      "value": 6190.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "BOL-Q3-2026",
+      "page": 25
+    },
+    {
+      "name": "garpenberg_one_off_write_down",
+      "value": 700.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 12
+    },
+    {
+      "name": "capex_guidance_2026",
+      "value": 15.5,
+      "currency": "SEK",
+      "unit": "billions",
+      "period": "FY2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 3
+    },
+    {
+      "name": "average_interest_rate",
+      "value": 4.0,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 5
+    },
+    {
+      "name": "return_on_capital_employed",
+      "value": 19.1,
+      "unit": "units",
+      "period": "R12-Q3-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 1
+    },
+    {
+      "name": "net_financial_items",
+      "value": -1221.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "9M-2026",
+      "source_id": "BOL-Q3-2026",
+      "page": 12
+    },
+    {
+      "name": "acquisition_somincor_zinkgruvan",
+      "value": 14391.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025",
+      "source_id": "BOL-YE2025",
+      "page": 12
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "Earnings per share, 12 months to Sep 2026",
+      "source_field": "earnings_per_share",
+      "operator": ">=",
+      "threshold": 50.25,
+      "unit": "SEK",
+      "period": "r12",
+      "status": "open"
+    },
+    {
+      "metric": "Net debt at quarter end",
+      "source_field": "net_debt",
+      "operator": "<=",
+      "threshold": 18335.0,
+      "unit": "SEK m",
+      "period": "quarter",
+      "status": "open"
+    },
+    {
+      "metric": "Free cash flow, 12 months to Sep 2026",
+      "source_field": "free_cash_flow",
+      "operator": ">=",
+      "threshold": 3369.0,
+      "unit": "SEK m",
+      "period": "r12",
+      "status": "open"
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Garpenberg output after the seismic halt",
+      "confirms": "Ramp-up according to plan in Garpenberg",
+      "contradicts": "significantly lower than the third quarter of 2025",
+      "status": "open"
+    },
+    {
+      "check": "Aitik 2026 guidance",
+      "confirms": "Unchanged 2026 guidance",
+      "contradicts": "Lowered grade guidance, but increased milled volume",
+      "status": "open"
+    },
+    {
+      "check": "Odda roaster ramp",
+      "confirms": "availability of the new roaster at Odda increased significantly",
+      "contradicts": "while slower than expected, is now gathering pace",
+      "status": "open"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-03"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-03"
+    },
+    {
+      "type": "price_below",
+      "value": 302.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Boliden, close 2026-12-04 (snapshot 2026-12-08)",
+      "retrieved": "2026-12-08",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "FULL-RUN-2026-12-07b",
+      "type": "other",
+      "title": "Boliden full run (claude-haiku-5-5, full-run-v2), 2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "BORSDATA-REPORTS",
+      "type": "borsdata_api",
+      "title": "Börsdata fiscal years, Boliden, after corrections",
+      "retrieved": "2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "BOL-YE2025",
+      "type": "company_pdf",
+      "title": "Boliden AB Q4 interim report and year-end report 2025",
+      "url": "https://mb.cision.com/Main/997/4301506/3912589.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "f33b7b7d490d92529b9b14712f9854bbe3eef9a3f9de78aa3505042b09dad6d0",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "BOL-Q3-2026",
+      "type": "company_pdf",
+      "title": "Boliden AB Interim report Q3 2026",
+      "url": "https://mb.cision.com/Main/997/4417242/4345878.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "179b4fe952c962c11e40e8c864b37a0f1b772c14fad6d9c16b7d8c6d5b377ade",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "RERUN-2026-12-08",
+      "type": "other",
+      "title": "Boliden rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 499.7 at the 2026-12-04 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "At 30 Sep 2026 cash and cash equivalents were 5,810 SEK m; liabilities to credit institutions were 20,098 non-current and 3,223 current; other interest-bearing liabilities were 133 non-current and 122 current; printed net debt was 18,335. (BOL-Q3-2026 p18, BOL-Q3-2026 p25)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 18
+    },
+    {
+      "text": "Printed net debt was 15,205 at 31 Dec 2025. Net reclamation liability was 6,190 at 30 Sep 2026 against 5,388 a year earlier, and it sits outside ordinary net debt. (BOL-YE2025 p1, BOL-Q3-2026 p5)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-YE2025",
+        "BOL-Q3-2026"
+      ],
+      "page": 1
+    },
+    {
+      "text": "Boliden agreed to acquire 64.68% of Nexa Resources from Votorantim. Votorantim receives 0.250x newly issued Boliden shares per Nexa share and becomes about 7.0% owner of Boliden. Closing is expected in the first quarter of 2027, subject to an extraordinary general meeting and regulatory approvals; the Swedish FDI approval for Votorantim's acquisition of Boliden shares was received on October 27, 2026. (BOL-Q3-2026 p3, BOL-Q3-2026 p1)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "Boliden has agreed with Nexa to launch a voluntary tender offer for cash for any Nexa shares not acquired through the share transaction, after closing. The cash amount is not printed.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "None of the printed figures in this record includes Nexa. Its revenue, debt and cash are not in the pages, so the standalone figures cannot show what the Nexa closing adds or costs. (BOL-Q3-2026 p3, BOL-Q3-2026 p1)",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "Earnings per share were 34.94 for the nine months to Sep 2026, 50.25 for the 12 months to Sep 2026, and 33.39 for FY2025. (BOL-Q3-2026 p16, BOL-YE2025 p17)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026",
+        "BOL-YE2025"
+      ],
+      "page": 16
+    },
+    {
+      "text": "Return on capital employed was 19.1 for the 12 months to Sep 2026 against 14.3 for FY2025; return on equity was 18.1 against 13.4.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 1
+    },
+    {
+      "text": "2026 guidance now gives an Aitik copper grade of 0.16% (previous 0.18%), Aitik milled volume of 42 Mtonnes (previous 41), mine sustaining capex of SEK 7 billion (previous 6.5 billion), and a planned maintenance impact in Smelters of SEK -500 m.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "The Odda ramp-up is described as slower than expected. Garpenberg production was halted by a seismic event from mid-March until the end of April, and the nine-month result includes a one-off SEK 700 m asset write-down for that event. (BOL-Q3-2026 p2, BOL-Q3-2026 p9, BOL-Q3-2026 p12)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "Nine-month analysis of change in operating profit excluding revaluation of process inventory (SEK m): volumes 654, metal prices 9,403, costs -2,508, depreciation -472, items affecting comparability -639.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 12
+    },
+    {
+      "text": "Revaluation of process inventory was 1,659 in the nine months to Sep 2026, 3,396 for the 12 months to Sep 2026, and 2,499 for FY2025, which the report calls a record high. (BOL-YE2025 p5, BOL-Q3-2026 p12, BOL-Q3-2026 p20)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-YE2025",
+        "BOL-Q3-2026"
+      ],
+      "page": 5
+    },
+    {
+      "text": "The dividend policy states that the ordinary dividend shall correspond to one third of net profit for the year, and net profit includes the revaluation of process inventory. The proposed FY2025 dividend was 11.00 per share; the 2024 dividend was cancelled to reduce the share issue. (BOL-YE2025 p5, BOL-YE2025 p17)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-YE2025"
+      ],
+      "page": 5
+    },
+    {
+      "text": "Nine months to Sep 2026: cash flow from operating activities 12,059 after changes in working capital of -3,069 and tax paid of -2,624; free cash flow 680 after investments in property, plant and equipment of -10,999.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 20
+    },
+    {
+      "text": "The government rejected appeals against the Laver mining concession in August 2026, but a non-governmental organisation has applied for judicial review at the Supreme Administrative Court. The investment decision for Laver is expected around 2030. (BOL-Q3-2026 p14, BOL-Q3-2026 p42)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 14
+    },
+    {
+      "text": "The Nautanen mining concession was upheld by the government in May 2026, and the local Sami district has applied for judicial review at the Supreme Administrative Court.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 14
+    },
+    {
+      "text": "An employee was found deceased at the Boliden Area on October 8, 2026. The cause has not been determined, and a workplace accident cannot be ruled out.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 14
+    },
+    {
+      "text": "New Finnish mining and energy-related taxes are estimated to add EUR 20-30 m a year in costs at Kevitsa from 2026. (BOL-YE2025 p3, BOL-YE2025 p15)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-YE2025"
+      ],
+      "page": 3
+    },
+    {
+      "text": "The expanded Garpenberg permit allowing up to 4.5 Mton a year has been appealed by the Swedish Agency for Marine and Water Management and one individual; the company may increase production while the appeal is ongoing. (BOL-YE2025 p15, BOL-YE2025 p3)",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-YE2025"
+      ],
+      "page": 15
+    },
+    {
+      "text": "Depreciation decreased in Q3 2026 as a result of increased life-of-mine plans for Somincor and Zinkgruvan, which the report says is in line with the 2025 Reserves and Resources statement.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 8
+    },
+    {
+      "text": "Incremental margin is set at 0.2 for the model. This is not a printed figure; it reflects the nine-month analysis in which metal prices, not volumes, are the main earnings driver.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 12
+    },
+    {
+      "text": "Net cash from the 2026-09-30 balance sheet is SEK -17,766.0 million. Net debt is not subtracted, because its interest is in EPS.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ]
+    },
+    {
+      "text": "Cash committed to acquisitions, not deducted in the model: Boliden has agreed with Nexa to launch a voluntary tender offer for cash for any Nexa shares not acquired through the share transaction, after closing. The cash amount is not printed.",
+      "tag": "FACT",
+      "source_ids": [
+        "BOL-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "Own P/E history on the next four quarters' EPS, 52 month-ends from 2021-09 to 2025-12: median 10.1, middle half 8.2 to 11.3. The current trailing P/E is 9.9.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BORSDATA-PRICE",
+        "BORSDATA-REPORTS"
+      ]
+    },
+    {
+      "text": "Scenario growth, margins, multiples, dividends and probabilities are the model's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "FULL-RUN-2026-12-07b"
+      ]
+    },
+    {
+      "text": "No exit P/E above 9.9 is used. The current P/E is 9.9, and the median of its own history is 10.1.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, dividends and probabilities are those of the 2026-12-07 run, and so are multiples below the cap.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "RERUN-2026-12-08"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Nexa Resources' own revenue, operating profit, debt and cash, which determine what the closing adds or costs.",
+      "how_to_find_out": "Nexa Resources annual and quarterly reports; Boliden extraordinary general meeting documents and closing announcement."
+    },
+    {
+      "text": "Number of new Boliden shares to be issued to Votorantim and the resulting share count after closing.",
+      "how_to_find_out": "Boliden extraordinary general meeting notice (November 2026) and closing announcement."
+    },
+    {
+      "text": "Cash amount of the voluntary tender offer for Nexa shares not acquired.",
+      "how_to_find_out": "Boliden tender offer document after closing; Q1 2027 report."
+    },
+    {
+      "text": "Reconciliation of printed net debt (18,335) to cash less interest-bearing borrowings; pensions and interest-bearing receivables are not itemised in the pages.",
+      "how_to_find_out": "Net debt definition and note in the Annual and Sustainability Report 2026."
+    },
+    {
+      "text": "Whether the other interest-bearing liabilities (133 non-current, 122 current) include lease liabilities, which would be excluded from net cash.",
+      "how_to_find_out": "Lease note in the Annual and Sustainability Report 2025 or 2026."
+    },
+    {
+      "text": "Customer or restricted cash: no such line is printed in the pages, so the customer_cash input is unknown.",
+      "how_to_find_out": "Cash and cash equivalents note in the Annual and Sustainability Report 2026."
+    },
+    {
+      "text": "Dividend for FY2026: no figure is printed; the policy is one third of net profit.",
+      "how_to_find_out": "Q4 2026 interim report on February 3, 2027 and the AGM notice for April 28, 2027."
+    },
+    {
+      "text": "2027 guidance: the full-year 2027 guidance has not yet been published at the date of this record.",
+      "how_to_find_out": "Boliden 2027 guidance release on December 8, 2026."
+    },
+    {
+      "text": "Current status of the Garpenberg environmental permit appeal after the Q4 2025 report.",
+      "how_to_find_out": "Land and Environment Court decisions; Boliden interim reports from Q1 2027 onward."
+    },
+    {
+      "text": "Cause of the October 2026 death at the Boliden Area and any operational effect on the tailings facility or concentrator.",
+      "how_to_find_out": "Boliden interim report updates; internal and external investigation outcome."
+    }
+  ],
+  "validation": {
+    "status": "pass",
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: decision price SEK 302.0 against SEK 499.7 on 2026-12-04. Decide whether Boliden is on the watchlist with a price trigger at SEK 302.0 and a rerun after the report on 2027-02-03."
+  }
+}

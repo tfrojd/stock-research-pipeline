@@ -1,0 +1,38 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: QSYS
+borsdata_ins_id: 2570
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: QSYS-YE2025
+    type: company_pdf
+    title: Qualisys Holding AB (publ) Year-end report 2025 (Q4 2025)
+    url: https://storage.mfn.se/0455dfb8-a921-4365-a3e8-30a1c085ded0/qualisys-q4-2025-en-final.pdf
+    retrieved: 2026-11-25
+    sha256: e4a1c68299f3af471b056cb52e0f2d9124181c00905047f1ccfcd033167fba62
+  - source_id: QSYS-Q3-2026
+    type: company_pdf
+    title: Qualisys Holding AB (publ) Q3 Interim report July-September 2026
+    url: https://storage.mfn.se/1c699926-191b-4ac6-bd37-9f485034696c/2026-q3-final.pdf
+    retrieved: 2026-11-25
+    sha256: 24baff52f3453cd939ac08c50a4e9cbf2f5b85ed48d54f0661375d5b3d8acdd3
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 3.66, currency: SEK, unit: units, source_id: QSYS-YE2025, page: 2, note: "before/after dilution"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 36622, currency: SEK, unit: thousands, source_id: QSYS-YE2025, page: 16, note: "the Q3 2026 report p12 prints 36 623 for full-year 2025"}
+  - {name: weighted_average_shares, period: FY2025, value: 10000000, basis: basic, currency: null, unit: units, source_id: QSYS-YE2025, page: 16}
+  - {name: revenues, period: FY2025, value: 269.0, currency: SEK, unit: millions, source_id: QSYS-YE2025, page: 2, note: "net sales"}
+  - {name: operating_income, period: FY2025, value: 50.3, currency: SEK, unit: millions, source_id: QSYS-YE2025, page: 2}
+  - {name: earnings_per_share, period: Q4-2025, value: 2.65, currency: SEK, unit: units, source_id: QSYS-YE2025, page: 2}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 26481, currency: SEK, unit: thousands, source_id: QSYS-YE2025, page: 16}
+  - {name: weighted_average_shares, period: Q4-2025, value: 10000000, basis: basic, currency: null, unit: units, source_id: QSYS-YE2025, page: 16}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.10, currency: SEK, unit: units, source_id: QSYS-Q3-2026, page: 2}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 1019, currency: SEK, unit: thousands, source_id: QSYS-Q3-2026, page: 12}
+  - {name: weighted_average_shares, period: Q3-2026, value: 10000000, basis: basic, currency: null, unit: units, source_id: QSYS-Q3-2026, page: 12}
+  - {name: revenues, period: Q3-2026, value: 46.1, currency: SEK, unit: millions, source_id: QSYS-Q3-2026, page: 2}
+  - {name: operating_income, period: Q3-2026, value: 0.2, currency: SEK, unit: millions, source_id: QSYS-Q3-2026, page: 2}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 50.5, currency: SEK, unit: millions, source_id: QSYS-Q3-2026, page: 2}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 11225, currency: SEK, unit: thousands, source_id: QSYS-Q3-2026, page: 14}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 8104, currency: SEK, unit: thousands, source_id: QSYS-Q3-2026, page: 14}
+unknowns:
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "no borrowings line printed; only lease liabilities"}

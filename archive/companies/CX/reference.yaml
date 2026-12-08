@@ -1,0 +1,39 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: CX
+borsdata_ins_id: 2377
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: CX-AR2025
+    type: company_pdf
+    title: CombinedX AB Årsredovisning 2025
+    url: https://mb.cision.com/Main/17641/4332651/4028817.pdf
+    retrieved: 2026-11-25
+    sha256: 64b1b1054f76ce1ebff0978d42b0fcaf562145986311b0f34a7985c49b36ee3f
+  - source_id: CX-Q3-2026
+    type: company_pdf
+    title: CombinedX AB Delårsrapport Q3 2026
+    url: https://mb.cision.com/Main/17641/4420281/4358504.pdf
+    retrieved: 2026-11-25
+    sha256: ebd1d62e7f14703c947ba1fdc70ee00bc37d48c6e2b41b6ac1337bd6b4cc818c
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 1.99, currency: SEK, unit: units, source_id: CX-AR2025, page: 44, note: "före utspädning; same in Q3 2026 report p13"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 37.7, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 13, note: "full-year 2025 column; no minority interests"}
+  - {name: weighted_average_shares, period: FY2025, value: 18938044, basis: basic, currency: null, unit: units, source_id: CX-AR2025, page: 44}
+  - {name: revenues, period: FY2025, value: 947.7, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 13, note: "nettoomsättning, full-year 2025 column"}
+  - {name: operating_income, period: FY2025, value: 58.2, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 13}
+  - {name: cash_and_equivalents, period: FY2025, value: 104.4, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 14, note: "31 Dec 2025 column"}
+  - {name: net_debt, period: FY2025, value: 86.8, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 3, note: "nettoskuld (+) incl IFRS 16, 31 Dec 2025"}
+  - {name: earnings_per_share, period: Q3-2026, value: 2.44, currency: SEK, unit: units, source_id: CX-Q3-2026, page: 13, note: "före utspädning"}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 47.5, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 13}
+  - {name: weighted_average_shares, period: Q3-2026, value: 19478701, basis: basic, currency: null, unit: units, source_id: CX-Q3-2026, page: 13}
+  - {name: revenues, period: Q3-2026, value: 142.8, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 13}
+  - {name: operating_income, period: Q3-2026, value: 46.6, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 13, note: "includes non-recurring items; justerad EBIT -0,4 (p3)"}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 97.0, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 14}
+  - {name: interest_bearing_debt, period: Q3-2026, value: 82.7, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 7, note: "räntebärande skuld incl IFRS 16"}
+  - {name: net_debt, period: Q3-2026, value: -14.2, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 3, note: "nettokassa 14,2 incl IFRS 16; -54,7 excl IFRS 16"}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 25.7, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 14}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 14.8, currency: SEK, unit: millions, source_id: CX-Q3-2026, page: 14}
+unknowns:
+  - {fact: Q4-2025, period: Q4-2025, note: "separate year-end report not downloaded; annual report used for FY2025"}

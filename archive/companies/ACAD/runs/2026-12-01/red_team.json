@@ -1,0 +1,118 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "118345936d85160fd0d22970a01c166a78c2431238283ab8ee525f2534e94f0f",
+  "prompt_sha256": "64dc73717e95a63f7c55bb5d799a546947c385b1a58b3adfd4c563d25ae48462",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "ACAD-2026-12-01",
+    "strongest_case": "AcadeMedia's earnings depend on political permission, and the record itself calls the policy outcome one that no outsider can assess. The base case still assumes that regulation tightens while the EBIT margin rises to 9.7% from an R12 level of 9.5%. Funding is set by municipalities, so the company has little means of passing on a funding squeeze. Costs are largely staff and long property leases: lease liabilities are SEK 12,504m, up from 11,242m. A modest cut in funding would therefore fall mostly on profit. Growth also looks weaker than the headline. Net sales rose 14.1%, but organic growth slowed to 4.8% from 6.4%, and that figure already includes bolt-on acquisitions. Meanwhile net debt excluding IFRS 16 rose to SEK 2,102m from 1,244m. The company is adding leases, buildings and debt just as the political risk to its Swedish schools rises. The bear case does not fully show this. It keeps net sales above today's level after the schools are gone, adds disposal proceeds, and shows no separate cost for leases left without students. A real ban could leave owners with less than the bear case shows, and a funding squeeze without a ban could bring earnings well below the base case.",
+    "challenges": [
+      {
+        "text": "The bear case contradicts itself. Its rationale says the Swedish schools are disposed of and only preschool, adult education and international units remain. Yet it uses net sales of SEK 23,000m, above R12 net sales of SEK 20,939m for the whole group, and then adds SEK 20 a share of disposal proceeds. It also uses the same SEK 850m net financial cost as the base case, although leases should either leave with the schools or remain as a stranded cost. If the schools go, net sales should move down sharply and lease costs need explicit treatment. If they stay, the SEK 20 should be removed.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ACAD-RUN-2026-12-01",
+          "ACAD-Q1-2627"
+        ],
+        "page": 15
+      },
+      {
+        "text": "The claim that 4.8% of Q1 growth was organic leaves out a qualifier. The page says \"Organic growth, including bolt-on acquisitions, was 4.8 percent (6.4)\". Growth without any acquisitions is therefore not shown on the cited page and may be lower. The record also omits the slowdown from 6.4%. The base rationale then lists organic growth and add-on acquisitions as separate sources of growth, which risks counting bolt-on deals twice.",
+        "tag": "FACT",
+        "source_ids": [
+          "ACAD-Q1-2627"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Base net sales of SEK 24,500m in fiscal 2028/29 look too high for the stated growth of about 5% a year, starting from SEK 20,360m in 2025/26 or SEK 20,939m R12. Either the growth text or the net sales input is wrong, and the pipeline should reconcile them. If 5% is the real view, base net sales should move down. If faster growth is intended, it probably depends on acquisitions, and their funding should be visible in debt and financial cost.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ACAD-RUN-2026-12-01",
+          "ACAD-Q1-2627"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The base net financial cost of SEK 850m looks light. Q1 financial expenses were already SEK 212m against 186m a year earlier, and the company attributes the rise to larger lease liabilities and higher interest rates. R12 financial expenses are SEK 795m before financial income. The base case adds several years of expansion, which normally brings more leases and debt. Unless financial income stays high, this input should move up, which lowers base EPS.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ACAD-Q1-2627"
+        ],
+        "page": 6
+      },
+      {
+        "text": "Recent earnings had help from below the operating line. Q1 financial income was SEK 41m against 1m a year earlier, and R12 financial income is SEK 80m against 40m for full-year 2025/26. This lowers the R12 net financial cost to SEK 715m and lifts the R12 EPS of SEK 10.52 used in the Step 1 multiple. The record does not mention it. The cited pages do not explain the income or show that it recurs; note 6 of the report is the place to check.",
+        "tag": "FACT",
+        "source_ids": [
+          "ACAD-Q1-2627"
+        ],
+        "page": 15
+      },
+      {
+        "text": "The balance sheet gate quotes net debt of 1.0 times adjusted EBITDA but not its direction. Net debt excluding IFRS 16 rose to SEK 2,102m from 1,244m in a year, and the ratio rose from 0.7. Buildings rose to SEK 1,650m from 1,155m and property loans to SEK 903m from 612m. Leverage is still well inside the company's 3.0 target, so this is not distress. It does show more capital being tied to property while the policy risk is open.",
+        "tag": "FACT",
+        "source_ids": [
+          "ACAD-Q1-2627"
+        ],
+        "page": 6
+      },
+      {
+        "text": "The policy evidence is thin for the weight it carries. Neither web source has saved text, so the seat count and the campaign pledge could not be checked here. The record names only the Social Democrats as campaigning for a ban. It gives nothing on the positions of the other three opposition parties, whether they can form a government, or how long legislation and transition would take. A completed ban and disposal within the model horizon is asserted, not shown.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "WEB-AJC-SE-ELECTION-2026",
+          "WEB-REALTID-S-PROFIT-BAN"
+        ]
+      },
+      {
+        "text": "The record may also be too harsh, because political risk appears to be charged more than once. It has a 35% bear weight. The base exit multiple is 11.0, below the current 12.9 times R12 EPS, with no stated reason. The 25% margin of safety then cites school-profit policy under both uncertainty and irreversibility, although its rationale says the margin is not raised for politics. If the base case means no profit ban, the lower multiple needs its own justification or should move up.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ACAD-RUN-2026-12-01"
+        ]
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case EBIT margin of 9.7% in fiscal 2028/29, above the R12 level of 9.5%, in a scenario defined as tighter regulation of funding and value transfers.",
+      "why_weak": "The scenario text points to margin pressure while the input assumes a small improvement. The record's own sensitivity shows that one point of margin in every scenario moves weighted value by about 16%. Q1 gives little support: full-time employees rose 8.3% against 7.4% for students, and the R12 adjusted EBITA margin was flat at 7.4%. EBIT under IFRS 16 also excludes lease interest, so it can look stable while property costs rise. No supplied page gives margins by segment or the effect of any funding proposal.",
+      "how_to_test": "Split EBIT and adjusted EBITA by segment from the company reports and identify the part exposed to Swedish school funding. Compare funding increases with wage and rent increases for the same schools. Then run the base case with a margin below the R12 level and see whether it still differs clearly from the bear case. Track the adjusted EBITA margin alongside the EBIT margin."
+    },
+    "probabilities": {
+      "should_change": false,
+      "direction": "none",
+      "scenarios": [
+        "bear",
+        "base"
+      ],
+      "reasoning": "The base weight is not excessive, and the bear and bull weights are both material. The supplied evidence does not justify moving them: the political sources have no saved text and the government is not yet known. The larger fault is in what the scenarios contain. The bear case mixes a disposal of the schools with group-level net sales, and the base case assumes tighter rules at no margin cost. A funding squeeze or partial cap without a ban has no scenario of its own. Fix these inputs first, then review the weights once a government programme exists. The record says the profit-ban outcome dominates all other sensitivities, but no sensitivity row shows a shift between bear and bull; the only probability test moves weight equally to both tails."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "A government agreement or bill proposes a ban or cap on profits in Swedish independent schools with a stated start date. The base and bull cases would then no longer describe the business.",
+        "where_to_see_it": "Government declaration, budget and Riksdag documents; company press releases in response."
+      },
+      {
+        "criterion": "A government agreement explicitly leaves profits in independent schools in place. This would invalidate the 35% bear weight and the record's cautious valuation, so the case against would need to be rebuilt.",
+        "where_to_see_it": "Government declaration and the published agreement between the governing parties."
+      },
+      {
+        "criterion": "R12 EBIT margin falls below 8.5%, or the R12 adjusted EBITA margin falls clearly below 7.4% while net sales still grow. Either would show that funding is not covering staff and property costs.",
+        "where_to_see_it": "Q2 2026/27 report on 2027-02-01 and later interim reports, key figures table and income statement."
+      },
+      {
+        "criterion": "Student numbers fall in Swedish compulsory schools while property-related lease liabilities keep rising above SEK 12,504m. Fixed costs would then be growing against a shrinking base.",
+        "where_to_see_it": "Segment student numbers and the financial position table in the interim reports."
+      },
+      {
+        "criterion": "Organic growth, including bolt-on acquisitions, keeps slowing from 4.8% while net debt excluding IFRS 16 keeps rising from SEK 2,102m. Growth would then depend on debt-funded acquisitions.",
+        "where_to_see_it": "Summary table and financial position section of the Q2 2026/27 report and later reports."
+      }
+    ]
+  }
+}

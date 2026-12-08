@@ -1,0 +1,120 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-haiku-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "51fdeaa1dc29a15c5af8a9fe5f3ed9269fea3f026d6bcc17a5aedc8bafb88cfc",
+  "prompt_sha256": "a94f2225399188ebaf14ab443ffafcaa95a1892c12b66b5f7c273fd40b285c98",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "UPSALE-2026-12-07",
+    "strongest_case": "Against the business: ARR growth slowed from 7.8% for FY2025 to 5.0% at Q2 2026 and 4.7% at Q3 2026. The Q3 quarterly ARR change was 0.6 MSEK, and the acceleration the year-end letter expected does not appear in the printed ARR. Q3 net sales growth of 10.9% rests partly on services and a 1.6 MSEK one-off, and subscription share fell to 92.4%. The margin lift is partly a seasonal Q3 peak, partly lower personnel cost tied to the Aira separation and the December 2025 reorganisation, and partly an unaudited pro forma figure. Accrued expenses and prepaid income of 61,345 KSEK exceed cash of 36,371 KSEK. Equity is 16,967 KSEK, and a 'Dividend paid' outflow of 17,229 KSEK appears in the nine-month cash flow although no cash dividend was resolved for FY2025. The CEO change, the switch to EBITDAC and undisclosed churn make the next year hard to test. Against the base scenario: its growth driver is net sales, not ARR; its 25% margin sits between a pre-separation reported figure and an unaudited pro forma; and its exit multiple of 15 assumes no re-rating. The valuation stop already triggers on a small gap between price and decision price.",
+    "challenges": [
+      {
+        "text": "The macro flag says the board seeks authority to repurchase own shares, with no effect assumed. The Q3 report says the extraordinary general meeting on 22 September 2026 already resolved to authorise the board to repurchase and transfer own shares. The flag is stale and carries no source in the record.",
+        "tag": "FACT",
+        "source_ids": [
+          "UPSALE-Q3-2026"
+        ],
+        "page": 6
+      },
+      {
+        "text": "The nine-month 2026 cash flow prints a 'Dividend paid' outflow of -17,229 KSEK, while the AGM resolved no cash dividend for FY2025. The record cites page 10 for operating cash flow but omits this line. The input does not say what the payment was. It bears on the zero-dividend premise and on the thin-equity point.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-AGM-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "Base and bull rest on net sales growth (10.9% in Q3; 10.8% in Q2), while ARR growth was 5.0% at Q2 and 4.7% at Q3. Subscription share fell from 95.9% to 92.4%, and the Q3 net sales figure includes a 1.6 MSEK one-off plus unquantified services. Net sales is therefore a weaker driver than ARR. The base's 6% sits between two metrics that measure different things.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-Q2-2026"
+        ],
+        "page": 11
+      },
+      {
+        "text": "The bear is internally unreconciled. It repeats the Q3 ARR change of 0.6 MSEK as a run-rate, although the CEO calls Q3 the slowest business quarter of the year, and it pairs that with 4.7% trailing ARR growth. Those imply different ARR paths. Yet the bear is mild on operations: ARR still grows, net sales still grow 3% a year, margin returns to the FY2025 reported level, and the company is debt free. No scenario tests sustained churn, which the record names as the irreversible loss. Its 3% net sales growth is far below the 10 to 15 percent the April brochure expected for 2026.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-AIRA-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Margins rest on mixed bases. The bear's 18.6% is reported FY2025 EBIT, which still carried Aira costs that the pro forma removes (32,771 KSEK against 28,223 KSEK). The base 25% and bull 30% lean on the unaudited Q2 pro forma of 29.6%. The cleanest post-separation reported quarter, Q3 with no Aira, shows a 38.7% EBIT margin, but it is seasonal and includes 1.6 MSEK of one-off income, and the record does not adjust it. The monitoring check on operating income uses the reported 28,223 KSEK, a pre-separation base.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-AIRA-2026",
+          "UPSALE-Q2-2026",
+          "UPSALE-Q3-2026"
+        ],
+        "page": 16
+      },
+      {
+        "text": "The operating-leverage evidence is confounded. Nine-month personnel costs fell from 51,443 to 48,412 KSEK, but the period includes the Aira separation (Aira consolidated only to 21 May 2026) and the December 2025 reorganisation of about 14 positions. The record presents this as proof that EBIT moves with sales. The 0.5 incremental margin is an analyst assumption with no company figure behind it.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-YE2025"
+        ],
+        "page": 7
+      },
+      {
+        "text": "The record says the 2021-09 to 2025-12 P/E history 'reflects periods of faster growth', which is used to justify the low exit multiples. The input does not show growth by period, but FY2024 ARR growth was 1.0% and net sales fell 0.3%, and that year sits inside the window whose median multiple is 35.6. The claim is unsupported, and the exit multiple of 15 and the ceiling of 15.7 both depend on it.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025"
+        ],
+        "page": 12
+      },
+      {
+        "text": "The stop is decided by a small gap: the price of 25.4 is set against a decision price of 25.0, a flat 15% discount to the weighted value. The record's own margin-of-safety drivers (information asymmetry, irreversibility, uncertainty) all argue for a wider margin, yet the default is kept. The exit ceiling at the current trailing multiple also binds the bull case, so removing it would move the weighted value and could change the gate. The gate is fragile in both directions.",
+        "tag": "INFERENCE",
+        "source_ids": []
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "Exit P/E of 15.0 in the base (11.0 in the bear) and a 15.7 ceiling on every scenario: the market will not pay more than today's trailing multiple for this business in any state of the world.",
+      "why_weak": "This assumption carries the most value because value is EPS times the multiple. Its stated reason is that the history 'reflects periods of faster growth', which the input does not support: FY2024 ARR growth was 1.0% and net sales fell 0.3%, inside the window where the median own-history multiple is 35.6. The 15.7 ceiling is the price-derived trailing multiple, so the valuation partly restates the market price.",
+      "how_to_test": "Pull month-end trailing and next-year P/E for the 52 month-ends alongside TTM ARR growth, and check whether any period with ARR growth near 4.7% carried a multiple near 15. Rerun the valuation with an uncapped bull and a base at the lower quartile of own history, and see whether the step 9 gate changes."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "base"
+      ],
+      "reasoning": "The base leans on net sales growth that the record's own data shows outrunning recurring ARR, and the bear is mild on operations: no ARR contraction and no churn test. ARR decelerated from 7.8% to 4.7%, the expected acceleration has not appeared, and subscription share is falling. These argue for more weight on the bear and a bear path with real ARR stress. The bull's 15.7 ceiling is a valuation-method issue rather than a weight issue, so the bull weight should stay low."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "ARR growth over twelve months at the year-end 2026 report is at or below the 4.7% printed at Q3 2026, or a quarterly ARR change turns negative, after management said acceleration was in place.",
+        "where_to_see_it": "Year-end report 2026 (17 February 2027) KPI summary, compared with UPSALE-Q3-2026 p11."
+      },
+      {
+        "criterion": "Continuing EBIT for FY2026 comes in below the unaudited pro forma FY2025 level of 32,771 KSEK, rather than the reported 28,223 KSEK.",
+        "where_to_see_it": "Year-end report 2026 or annual report 2026 (28 April 2027) income statement; UPSALE-AIRA-2026 p16 for the pro forma base."
+      },
+      {
+        "criterion": "Subscription share of net sales falls further below the Q3 2026 level of 92.4% while accrued expenses and prepaid income keep falling, showing billings slowing.",
+        "where_to_see_it": "Year-end report 2026 KPI summary and balance sheet; UPSALE-Q3-2026 p11 and p8."
+      },
+      {
+        "criterion": "The Tax Agency takes a position that the Aira distribution does not qualify for Lex ASEA exemption, or the group discloses a tax charge linked to it.",
+        "where_to_see_it": "Tax Agency position statement referenced in the record's unknowns; not in the cited pages (UNKNOWN location)."
+      },
+      {
+        "criterion": "New long-term financial goals published with the year-end report drop ARR growth as a target and rely only on EBITDAC.",
+        "where_to_see_it": "Year-end report 2026 (17 February 2027) financial goals section; UPSALE-Q3-2026 p3 for the promised goals."
+      }
+    ]
+  }
+}

@@ -1,0 +1,259 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/ACAD/runs/2026-12-01/.
+instrument:
+  name: AcadeMedia
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 1323
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, AcadeMedia, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: ACAD-RUN-2026-12-01
+  type: other
+  title: AcadeMedia pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/ACAD/runs/2026-12-01/model_inputs.yaml
+- source_id: ACAD-YE2526
+  type: company_pdf
+  title: AcadeMedia Year-end report July 2025 - June 2026
+  url: https://storage.mfn.se/69ce2060-38c2-42fc-970e-33cee36425c8/academedia-interim-report-2526-q4.pdf
+  retrieved: 2026-11-19
+  sha256: ee3d85a5959a316f0301ebb154e03092deeb4f253dd74579037b98dd90826aec
+- source_id: ACAD-AGM2026
+  type: press_release
+  title: Notice of Annual General Meeting of AcadeMedia AB (publ), 22 October 2026
+  url: https://storage.mfn.se/0f91bb53-702d-4db8-9fde-1c12f70fb6dc/notice-of-annual-general-meeting-of-academedia-ab-publ.pdf
+  retrieved: 2026-11-19
+  sha256: 1323979f1c3178bc5928816b51a6f6bb9dd1a412f64e023ad996e94d383edc04
+- source_id: ACAD-Q1-2627
+  type: company_pdf
+  title: AcadeMedia Interim report July 2026 - September 2026 (Q1 2026/27)
+  url: https://storage.mfn.se/c29b4f5a-93d7-4a6b-88a2-eae2ad6d1837/academedia-interim-report-2026-27-q1.pdf
+  retrieved: 2026-12-01
+  sha256: 674897a9a757b2d0bcb50aba645c196c74467bb8c4f8254b2b8f30e764bdbe4d
+- source_id: WEB-AJC-SE-ELECTION-2026
+  type: web
+  title: AP via AJC, Complete vote count in Swedish election shows a narrow majority for the left-leaning opposition
+  url: https://www.ajc.com/news/2026/09/complete-vote-count-in-swedish-election-shows-a-narrow-majority-for-the-left-leaning-opposition/
+  retrieved: 2026-12-01
+- source_id: WEB-REALTID-S-PROFIT-BAN
+  type: web
+  title: Realtid, Socialdemokraterna går till val på att förbjuda vinster i skolan
+  url: https://www.realtid.se/samhalle/socialdemokraterna-gar-till-val-pa-att-forbjuda-vinster-i-skolan/
+  retrieved: 2026-12-01
+- source_id: RERUN-2026-12-08
+  type: other
+  title: AcadeMedia rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - At SEK 135.6 the price is about 12.9 times R12 EPS of SEK 10.52; the price may already discount a profit ban. (Written
+    2026-12-01, at SEK 135.6 and a 10% required return.)
+- - 2
+  - Conditional
+  - Normal drivers (students, school funding, staff costs) are understandable; the Swedish school-profit policy is a binary
+    outcome no outsider can assess.
+- - 3
+  - Pass
+  - Scale across preschool, compulsory, upper-secondary and adult education in four countries; school funding is set by
+    municipalities, so pricing power is limited.
+- - 4
+  - Pass
+  - Reports quality and reading results and adjusted EBITA excluding IFRS 16; items affecting comparability are small (SEK
+    -8m in Q1 2026/27).
+- - 5
+  - Conditional
+  - Net debt SEK 2.1bn excluding leases (1.0 times adjusted EBITDA) but SEK 14.6bn including property leases; long school
+    leases are fixed while political risk is irreversible.
+- - 6
+  - Pass
+  - Base case EPS about SEK 12.8 in fiscal 2028/29 on SEK 24.5bn net sales at a 9.7% EBIT margin.
+- - 7
+  - Pass
+  - Each 1 point of EBIT margin is about SEK 245m of EBIT, about 16% of base pre-tax profit; the profit-ban outcome dominates
+    all other sensitivities.
+- - 8
+  - Pass
+  - Cash flow is seasonal and largely prepaid by municipalities; EBIT includes lease depreciation and lease interest sits
+    in financial items.
+- - 9
+  - Stop
+  - Weighted value about SEK 97.05 and decision price SEK 82.00 after a 15% margin, against SEK 139.4.
+  - valuation
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities.
+    Its case against: AcadeMedia''s earnings depend on political permission, and the record itself calls the policy outcome
+    one that no outsider can assess. The base case still assumes that regulation tightens while the EBIT margin rises to
+    9.7% from an R12 level of 9.5%. Funding is set by municipalities, so the company has little means of passing on a funding
+    squeeze. Costs are largely staff and long property leases: lease liabilities are SEK 12,504m, up from 11,242m. A modest
+    cut in funding would therefore fall mostly on profit. Growth also looks weaker than the headline. Net sales rose 14.1%,
+    but organic growth slowed to 4.8% from 6.4%, and that figure already includes bolt-on acquisitions. Meanwhile net debt
+    excluding IFRS 16 rose to SEK 2,102m from 1,244m. The company is adding leases, buildings and debt just as the political
+    risk to its Swedish schools rises. The bear case does not fully show this. It keeps net sales above today''s level after
+    the schools are gone, adds disposal proceeds, and shows no separate cost for leases left without students. A real ban
+    could leave owners with less than the bear case shows, and a funding squeeze without a ban could bring earnings well
+    below the base case.'
+- - 12
+  - Set up
+  - The Q2 2026/27 report on 2027-02-01 and any government programme on independent schools.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 25%.
+  drivers:
+    uncertainty: High; school-profit policy after the September 2026 election.
+    irreversibility: High; a profit ban would be hard to reverse and long property leases remain.
+    information_asymmetry: Moderate; political negotiations are not public.
+macro_binary_flags:
+- variable: Swedish school profit ban or cap after the 2026 election
+  type: political
+  treatment: Binary-like policy outcome carried as the bear scenario (Swedish school profit lost to shareholders, about
+    SEK 20 a share from a sale of the schools); not a normal DCF driver.
+risks:
+- A profit ban or cap on Swedish independent schools.
+- Lower school funding (skolpeng) relative to municipal schools.
+- Fixed property leases (SEK 12.5bn lease liabilities) against falling student numbers.
+facts:
+- name: net_sales_r12
+  value: 20939
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: ACAD-Q1-2627
+  page: 15
+- name: ebit_r12
+  value: 1998
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: ACAD-Q1-2627
+  page: 15
+- name: eps_r12
+  value: 10.52
+  currency: SEK
+  unit: units
+  period: Oct 2025-Sep 2026
+  source_id: ACAD-Q1-2627
+  page: 15
+- name: net_financial_items_r12
+  value: -715
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: ACAD-Q1-2627
+  page: 15
+- name: organic_growth_pct
+  value: 4.8
+  unit: units
+  period: Q1-2026/27
+  source_id: ACAD-Q1-2627
+  page: 2
+- name: net_debt_excl_ifrs16
+  value: 2102
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: ACAD-Q1-2627
+  page: 6
+- name: net_debt_incl_ifrs16
+  value: 14605
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: ACAD-Q1-2627
+  page: 6
+- name: dividend_per_share
+  value: 2.8
+  currency: SEK
+  unit: units
+  period: FY2025/26
+  source_id: ACAD-AGM2026
+  page: 4
+claims:
+- text: The price is SEK 139.4 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Net sales rose 14.1% in Q1 2026/27, of which 4.8% organic; EBIT was SEK 343m (292).
+  tag: FACT
+  source_ids:
+  - ACAD-Q1-2627
+  page: 2
+- text: In the September 2026 election the four opposition parties won 176 of 349 seats.
+  tag: FACT
+  source_ids:
+  - WEB-AJC-SE-ELECTION-2026
+- text: The Social Democrats campaigned on banning profits in schools.
+  tag: FACT
+  source_ids:
+  - WEB-REALTID-S-PROFIT-BAN
+- text: The probability of a profit ban or cap is higher than at the Phase 1 run, but its form and timing are not known.
+  tag: INFERENCE
+  source_ids:
+  - WEB-AJC-SE-ELECTION-2026
+  - WEB-REALTID-S-PROFIT-BAN
+- text: The fiscal 2028/29 EPS is used as the "2029" EPS; scenario sales, margins, multiples, share counts and dividends
+    are Claude's estimates.
+  tag: ASSUMPTION
+  source_ids:
+  - ACAD-RUN-2026-12-01
+- text: No net cash is added to the value. Net debt (SEK 2
+  tag: INFERENCE
+  source_ids:
+  - RERUN-2026-12-08
+- text: No exit P/E above 8.8 is used. The current P/E is 13.6, and the median of its own history is 8.8.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Which government is formed after the 2026 election and what it agrees on independent schools.
+  how_to_find_out: Government declaration and budget; Riksdag documents.
+- text: Whether the AGM on 2026-12-02 approves the SEK 2.80 dividend (a shareholder proposes SEK 0).
+  how_to_find_out: AGM press release on 2026-12-02.
+- text: The price the Swedish schools would fetch in a sale under a profit ban.
+  how_to_find_out: Not knowable in advance; the SEK 20 a share is the Phase 1 estimate.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 9.5
+  contradicts_below: 8.5
+  unit: '%'
+  period: r12
+  note: Base case 9.7%; R12 EBIT margin 9.5% at Q1 2026/27.
+qualitative_checks:
+- check: School-profit policy
+  confirms: The government agreement leaves profits in independent schools in place
+  contradicts: A profit ban or cap is agreed or proposed
+  source_id: WEB-AJC-SE-ELECTION-2026
+- check: Student numbers
+  confirms: Students keep growing (121,436 in Q1 2026/27, +7.4%)
+  contradicts: Students fall in Swedish compulsory schools
+  source_id: ACAD-Q1-2627
+- check: Dividend
+  confirms: The AGM approves SEK 2.80
+  contradicts: The dividend is cut or withdrawn
+  source_id: ACAD-AGM2026
+monitoring_note: The Q2 2026/27 report on 2027-02-01 and any government statement on independent schools are the next checks.
+triggers:
+- type: report
+  date: 2027-02-01
+- type: rerun
+  date: 2027-02-01
+decision:
+  question_for_owner: 'Step 9 stopped: decision price SEK 82.00 against SEK 139.4 on 2026-12-04. Decide whether AcadeMedia
+    is on the watchlist with a price trigger at SEK 82.00 and a rerun after the report on 2027-02-01.'
+carried_from: 2026-12-01

@@ -1,0 +1,128 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-haiku-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "95bbce28b6f5e7e9b9a2fbbebfd009158a45755c07126488c274be1b80297be4",
+  "prompt_sha256": "4ab2cb7eda4e3bdfa43626916c3cf1737a8db073d8fa132ef4c50c0ae6ead736",
+  "numbers_not_in_input": [
+    "114.1",
+    "9.5",
+    "100.2",
+    "72.8",
+    "79.4",
+    "11.7",
+    "10.3",
+    "25.6"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "NREST-2026-12-07",
+    "strongest_case": "Against the base case, the printed trend slows on each line that drives value. Organic growth fell from 26.7% in Q2 2025 to 11.8% in Q2 2026, and 13.8% for H1 2026 (NREST-Q2-2026 p2). Defence grew 114.1% in Q4 2025, about 91 points of it organic (NREST-YE2025 p3), then 11.0% in Q2 2026. The customer group Sjukhus & Äldreomsorg fell 8.9%, which management ties to a municipal kitchen taken back in-house (NREST-Q2-2026 p3). EBIT margin was 8.9% in H1 2026 against 9.1%, and the Q2 margin of 9.5% equals the prior-year quarter. Rolling operating cash generation fell from 100.2% to 62.2%. The FY2025 EPS base sits on an accounting policy that moves financing effects out of profit, and the year-end report was not reviewed by the auditor. Orifo payments and the conditional Albisabores deal sit outside net cash. The related-party Varberg purchase is stated to be on market terms, but no price is printed. The base exit depends on sales of 3726.4 and a P/E of 12 drawn from a 20-month own series. The weighted value of 253.66 is below the 270 price before the 15% margin is applied.",
+    "challenges": [
+      {
+        "text": "The record sets the current trailing P/E of 16.1 against an own history of next-four-quarters EPS (median 11.5, middle half 9.7 to 12.4), and frames each exit as a de-rating from trailing. Trailing and forward multiples are different bases, so the comparison is not like-for-like. Step 1 also says the trailing multiple 'sits below the 20-month trailing 25th percentile', which conflicts with 16.1 sitting above the 12.4 top of the middle half on the record's own numbers. Neither Börsdata source has a saved extract, so the series cannot be checked from the input.",
+        "tag": "FACT",
+        "source_ids": [
+          "BORSDATA-PRICE",
+          "BORSDATA-REPORTS"
+        ]
+      },
+      {
+        "text": "The Q2 2026 report restates the 2025 year-end rolling figures: working-capital change -60 758 and operating cash generation 72.8%, where the year-end report printed -38 789 and 79.4%. The later report uses -60 758, so part of the record's open question is answered by the input. Operating cash generation fell from 100.2% (June 2025) to 72.8% (December 2025) to 62.2% (June 2026). The record's own 70% monitoring threshold is already not met at the latest print, yet its status reads open rather than failed.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 15
+      },
+      {
+        "text": "The base exit sales input of 3726.4 is well above restated FY2025 net sales of 2 575 561 and above the printed organic growth rates of 13.8% (H1 2026) and 11.8% (Q2 2026). The base rationale says sales grow 'near the recent organic pace'. That holds only if acquisitions, such as the conditional Albisabores deal (price not printed), are in the base. The record does not state the base year for exit sales or whether acquisitions are included (UNKNOWN). Net sales is the record's first-listed driver.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Step 7 says added volume adds profit slowly, and printed H1 2026 EBIT rose by less than sales. The model nonetheless uses an incremental margin of 12.0, above both the H1 2026 EBIT margin of 8.9 and the FY2025 margin of 10.4. The sensitivities call 10.4 the 'current EBIT margin', although the latest printed half is 8.9. The operating-leverage and margin sensitivities therefore start from a year-old margin and an incremental margin the printed H1 figures do not show.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 8
+      },
+      {
+        "text": "The accounting change moves interest and remeasurement of additional consideration to equity, and 11.7 MSEK of 2025 financial costs were reclassified out of the P&L. Reported EPS of 15.51 and the net financial cost inputs therefore do not carry the Orifo additional-consideration cost, while the payment after 2027 sits outside net cash. The bear's higher financing cost, tied to acquisitions, may be modelled in the wrong place. Reported profit is higher than under the prior method by the amount reclassified.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-YE2025",
+          "NREST-Q2-2026"
+        ],
+        "page": 7
+      },
+      {
+        "text": "The bull rationale calls the defence surge 'partly acquired growth'. The cited year-end page splits the Q4 2025 defence growth of 114.1% into about 91 points organic and about 23 points from Orifo, so most of the surge was organic. Defence growth then slowed to 11.0% in Q2 2026. The Q2 report says Orifo enters the comparatives only from May, so H1 2026 defence growth of 28.0% includes an acquisition effect the record does not separate (UNKNOWN). The probability reasoning uses the acquisition point against the bull and leaves out the organic split.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-YE2025",
+          "NREST-Q2-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "Net cash of 110.0 million is measured at 2026-06-30 and is seasonal: net debt was -80 682 at year-end 2025. It excludes the Orifo additional consideration (amount at June 2026 not printed; 16,8 MDKK provision at June 2025), lease liabilities, and other provisions of 124 491 whose composition is not printed (UNKNOWN). The net cash per share is added to every scenario, including the P/E-based exit values, and the record does not explain how a point-in-time cash balance combines with cumulative dividends and an exit multiple.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 9
+      },
+      {
+        "text": "Both interim reports say they were not reviewed by the auditor, and the year-end extract says the same. The FY2025 base (EPS 15.51, net sales 2 545 186, EBIT margin 10.4%) is the unaudited year-end print. The Q2 2026 report restates FY2025 net sales to 2 575 561, EBIT margin to 10.3%, and organic growth to 25.6%, where the year-end print said 24.0%. The record uses year-end figures for EPS and margin and the restated figure for net sales, and does not reconcile organic growth. Mixed bases are not flagged as a risk.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-YE2025",
+          "NREST-Q2-2026"
+        ],
+        "page": 7
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base exit P/E of 12, applied to end-2028 forward (2029) EPS, is drawn from an own range of 9.7 to 12.4 that the record says formed while earnings rose quickly.",
+      "why_weak": "The range comes from about 20 months of month-end data whose source documents have no saved extract. The record admits the range was formed in a period of fast growth, while the base assumes slower growth. The trailing comparison (16.1) uses a different basis from the forward series, and the step 1 gate text conflicts with the printed numbers. The exit multiple moves value directly, and step 7 says it matters a great deal.",
+      "how_to_test": "Obtain the month-end forward P/E series with source extracts and a stated EPS basis (basic or diluted, parent or total). Re-run the exits at the 25th percentile, the median and the trailing multiple. Check how the multiple behaved in months when organic growth was close to the current 11.8% and 13.8% rates."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "base"
+      ],
+      "reasoning": "Weight should move out of the base case, not toward the bull. The base sales input sits well above what the printed organic rates support unless acquisitions are included. Organic growth, defence growth and cash conversion all slowed in the latest print. The bull's stated reason, a partly acquired defence surge, understates that most of the Q4 2025 surge was organic, but the bull still rests on a mix-shift claim whose group margins are not printed, so it should not rise. Limit the correction: the bear margin input sits close to the printed H1 2026 margin, and most of the bear's harshness comes from stacked assumptions (sales, financing cost and the lowest exit multiple)."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Organic growth falls toward zero, or defence sales fall year on year in the next quarterly report, which would contradict the base path.",
+        "where_to_see_it": "Q3 2026 report (dated 2026-11-12 per NREST-Q2-2026 p17; not in the record), then the year-end report dated 2027-02-24."
+      },
+      {
+        "criterion": "Rolling 12-month operating cash generation stays below 70% while the working-capital change remains negative, so cash conversion does not recover.",
+        "where_to_see_it": "NREST-Q2-2026 p15 and the operating cash generation table in the next interim or year-end report."
+      },
+      {
+        "criterion": "A public site or sole-supplier contract is handed back without replacement, and the next report shows the affected customer group's sales falling.",
+        "where_to_see_it": "NREST-Q2-2026 p2 (customer groups table) and p3 (CEO comment on the returned site and the Linköping hospital takeover)."
+      },
+      {
+        "criterion": "Net cash turns to net debt after the Orifo payments or the conditional Albisabores acquisition, or the Albisabores price is disclosed as a large call on cash.",
+        "where_to_see_it": "NREST-Q2-2026 p9 and p16 (net debt lines); the Albisabores announcement and any closing notice (not in the record)."
+      }
+    ]
+  }
+}

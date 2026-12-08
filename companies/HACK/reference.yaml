@@ -1,0 +1,111 @@
+# Company-reported reference facts used by validation (V1, V3, V4).
+# Every value is copied from the cited document. Units are as reported.
+# Extracted 2026-11-18 by Claude from the PDFs below; the owner to spot-check.
+ticker: HACK
+borsdata_ins_id: 2585
+price_currency: SEK  # traded on Nasdaq Stockholm
+report_currency: EUR
+sources:
+  - source_id: HACK-YE2025
+    type: company_pdf
+    title: Hacksaw Year-end Report January-December 2025
+    url: https://storage.mfn.se/5f2ab360-2cd6-4347-b7c0-5977a8e27580/year-end-report-2025.pdf
+    retrieved: 2026-11-18
+  - source_id: HACK-YE2025-CORR
+    type: press_release
+    title: Hacksaw announces correction in its year-end report 2025 related to average number of shares and EPS (2026-02-18)
+    url: https://mfn.se/a/hacksaw/hacksaw-announces-correction-in-its-year-end-report-2025-related-to-average-number-of-shares-and-eps
+    retrieved: 2026-11-18
+  - source_id: HACK-Q2-2025
+    type: company_pdf
+    title: Hacksaw Interim Report January-June 2025
+    url: https://storage.mfn.se/038dd429-c8f1-490c-ad63-b775cd7158cf/hacksaw-interim-report-q2-2025-final.pdf
+    retrieved: 2026-11-18
+    sha256: 755a40c673f2beb7da972534bcdef0631f2fde056f001747a765a025e7e615a2
+  - source_id: HACK-Q3-2025
+    type: company_pdf
+    title: Hacksaw Interim Report January-September 2025
+    url: https://storage.mfn.se/5328776d-04f3-48c9-93b6-370e29f09cb9/interim-report-q3-2025.pdf
+    retrieved: 2026-11-18
+    sha256: 7d5541a35ef2d6d03447c5d08b5e0e706ca871babb7b2949d99c1528e57e3011
+  - source_id: HACK-Q1-2026
+    type: company_pdf
+    title: Hacksaw Interim Report January-March 2026
+    url: https://storage.mfn.se/4857877a-0f37-41a1-94e5-769f6337a4d0/interim-report-q1-2026.pdf
+    retrieved: 2026-11-19
+    sha256: 0f5c690744ef4f3a88e833577ca51a168d111ede2a743ecc314f4c1baf0a1528
+  - source_id: HACK-Q2-2026
+    type: company_pdf
+    title: Hacksaw Interim Report January-June 2026
+    url: https://storage.mfn.se/e9275d67-4763-4df5-86c5-9157cbaf59ea/interim-report-q2-2026.pdf
+    retrieved: 2026-11-19
+    sha256: e13533b054f340ea81465d468e4191e25f8de3ae852429457c721f6d4b9d4b04
+  - source_id: HACK-Q3-2026
+    type: company_pdf
+    title: Hacksaw Interim Report January-September 2026
+    url: https://storage.mfn.se/665c9999-1fa5-4619-a32a-bafec7dae1f4/interim-report-q3-2026.pdf
+    retrieved: 2026-11-19
+    sha256: fdc973c9e31de8d3d985e510e7ba0842cf1eef182f17a75c285f3334dea1b1f2
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 0.496, currency: EUR, unit: units, source_id: HACK-YE2025, page: 9}
+  - {name: earnings_per_share, period: FY2024, value: 0.380, currency: EUR, unit: units, source_id: HACK-YE2025, page: 9}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.145, currency: EUR, unit: units, source_id: HACK-YE2025-CORR, page: null,
+     note: "corrected figure; the year-end report originally said 0.172"}
+  - {name: earnings_per_share, period: Q4-2024, value: 0.113, currency: EUR, unit: units, source_id: HACK-YE2025, page: 9,
+     note: "basic; Oct-Dec 2024 comparative column"}
+  - {name: profit_to_equity_holders, period: Q4-2024, value: 27631, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 9,
+     note: "parent company shareholders, Oct-Dec 2024; total profit 32,927 incl. non-controlling interests"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 133641, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 9}
+  - {name: profit_to_equity_holders, period: FY2024, value: 92267, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 9}
+  - {name: revenues, period: FY2025, value: 197481, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 1}
+  - {name: revenues, period: FY2024, value: 137098, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 1}
+  - {name: cash_and_equivalents, period: FY2025, value: 133180, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 10}
+  - {name: interest_bearing_debt, period: FY2025, value: 0, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 4,
+     note: "\"The Group has no interest-bearing debt.\""}
+  - {name: lease_liabilities, period: FY2025, value: 2683, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 10,
+     note: "non-current 932 + current 1,751"}
+  - {name: total_assets, period: FY2025, value: 179230, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 10}
+  - {name: total_equity, period: FY2025, value: 153633, currency: EUR, unit: thousands, source_id: HACK-YE2025, page: 10}
+  - {name: number_of_shares, period: FY2025, value: 289195987, currency: null, unit: units, source_id: HACK-YE2025, page: 18,
+     note: "shares issued at end of period"}
+
+  # Weighted-average shares before dilution (basic), as restated by the company
+  # for the 2025 share split and bonus issue. Used by V3. From the "Summary of
+  # the number of shares" table in each report. Q1 periods not yet extracted.
+  - {name: weighted_average_shares, period: FY2025, value: 269386722, basis: basic, currency: null, unit: units,
+     source_id: HACK-YE2025, page: 17}
+  - {name: weighted_average_shares, period: FY2024, value: 243084000, basis: basic, currency: null, unit: units,
+     source_id: HACK-YE2025, page: 17,
+     note: "Q3-2025 report p17 gives the same; Q2-2025 report p17 gives 243,571,769 for full-year 2024"}
+  - {name: weighted_average_shares, period: Q4-2025, value: 289195987, basis: basic, currency: null, unit: units,
+     source_id: HACK-YE2025-CORR, page: null,
+     note: "corrected figure; the year-end report p17 originally said 244,589,644"}
+  - {name: weighted_average_shares, period: Q4-2024, value: 241034042, basis: basic, currency: null, unit: units,
+     source_id: HACK-YE2025, page: 17,
+     note: "identical to the Q3-2024 figure in the Q3-2025 report; may be a carry-over error, unverified"}
+  - {name: weighted_average_shares, period: Q3-2025, value: 288793631, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q3-2025, page: 17}
+  - {name: weighted_average_shares, period: Q3-2024, value: 241034042, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q3-2025, page: 17}
+  - {name: weighted_average_shares, period: Q2-2025, value: 254304806, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q2-2025, page: 17}
+  - {name: weighted_average_shares, period: Q2-2024, value: 243571769, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q2-2025, page: 17,
+     note: "the same report gives this figure for Apr-Jun, Jan-Jun and full-year 2024"}
+  - {name: weighted_average_shares, period: Q1-2025, value: 244712000, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q1-2026, page: 15,
+     note: "comparative column; equals the shares issued at end of 2024 (244,712,000). No standalone Q1 2025 report (listed June 2025)."}
+  - {name: weighted_average_shares, period: Q1-2026, value: 289195987, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q1-2026, page: 15,
+     note: "the same table's LTM average (294,061,443) exceeds the shares issued (289,195,987), so the table has errors elsewhere"}
+  - {name: weighted_average_shares, period: Q2-2026, value: 289195987, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q2-2026, page: 16,
+     note: "the same table's LTM average (308,987,104) exceeds the shares issued"}
+  - {name: weighted_average_shares, period: Q3-2026, value: 289195987, basis: basic, currency: null, unit: units,
+     source_id: HACK-Q3-2026, page: 16}
+  # Q1-2024: open. No Hacksaw report states it (no Q1 2025 report was published; the Q2 2025
+  # report gives Apr-Jun and Jan-Jun 2024 only). Not derived.
+  # Q1-2025 V3 failure (open): Börsdata EPS implies 288.7m shares (today's count). The company's own
+  # Q1-2025 figures disagree with each other: basic EPS 0.106 and parent profit EUR 24,575k (Q1 2026
+  # report p7), EPS 0.102 (year-end report 2025 p17), and 24,575k / 244,712,000 = 0.100. No override
+  # until the company basis is clear.

@@ -1,0 +1,54 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+# Lime's printed net debt includes "other non-current liabilities" (contingent purchase prices for
+# acquisitions) on top of borrowings and leases (net debt bridge, year-end report 2025 p24). Börsdata's
+# net debt excludes them, so the printed figure is stored as net_debt_incl_acquisition_liabilities
+# (not compared by V4) and V4 compares Börsdata against cash, borrowings and leases instead.
+ticker: LIME
+borsdata_ins_id: 1772
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: LIME-YE2025
+    type: company_pdf
+    title: Lime Technologies AB (publ) Year-end report January-December 2025
+    url: https://via.tt.se/ir-files/3236251/4245870/4538/Lime_Year-end-report_2025.pdf
+    retrieved: 2026-11-25
+    sha256: c94f20d338ff4e69b45a7c38b03167883cd6160917eb0a75f1d676e147e471c7
+  - source_id: LIME-Q3-2026
+    type: company_pdf
+    title: Lime Technologies AB (publ) Interim report January-September 2026
+    url: https://via.tt.se/ir-files/3236251/4604393/7446/Lime%20Q3%202026%20EN.pdf
+    retrieved: 2026-11-25
+    sha256: dbceb013582202fb4eb134fb1360d06e345f3cbb0e17e43c8d237f83f1e97147
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 8.40, currency: SEK, unit: units, source_id: LIME-YE2025, page: 12, note: "basic"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 111687, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 12}
+  - {name: weighted_average_shares, period: FY2025, value: 13302, basis: basic, currency: null, unit: thousands, source_id: LIME-YE2025, page: 11}
+  - {name: revenues, period: FY2025, value: 739796, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 12}
+  - {name: operating_income, period: FY2025, value: 145998, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 12}
+  - {name: cash_and_equivalents, period: FY2025, value: 49238, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 14}
+  - {name: interest_bearing_debt_noncurrent, period: FY2025, value: 85000, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 14}
+  - {name: interest_bearing_debt_current, period: FY2025, value: 60000, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 14}
+  - {name: lease_liabilities_noncurrent, period: FY2025, value: 14684, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13, note: "31 Dec 2025 column"}
+  - {name: lease_liabilities_current, period: FY2025, value: 14390, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13, note: "31 Dec 2025 column"}
+  - {name: net_debt_incl_acquisition_liabilities, period: FY2025, value: 159897, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 24, note: "bridge includes other non-current liabilities 30 830; key-figure table p11 prints 159,9"}
+  - {name: other_noncurrent_liabilities_acquisition, period: FY2025, value: 30830, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 24}
+  - {name: earnings_per_share, period: Q4-2025, value: 2.40, currency: SEK, unit: units, source_id: LIME-YE2025, page: 12}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 32031, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 12}
+  - {name: weighted_average_shares, period: Q4-2025, value: 13325, basis: basic, currency: null, unit: thousands, source_id: LIME-YE2025, page: 11}
+  - {name: revenues, period: Q4-2025, value: 193479, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 12}
+  - {name: operating_income, period: Q4-2025, value: 39869, currency: SEK, unit: thousands, source_id: LIME-YE2025, page: 12}
+  - {name: earnings_per_share, period: Q3-2026, value: 2.14, currency: SEK, unit: units, source_id: LIME-Q3-2026, page: 11, note: "basic"}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 28494, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 11}
+  - {name: weighted_average_shares, period: Q3-2026, value: 13343, basis: basic, currency: null, unit: thousands, source_id: LIME-Q3-2026, page: 10}
+  - {name: revenues, period: Q3-2026, value: 194151, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 11}
+  - {name: operating_income, period: Q3-2026, value: 42848, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 11}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 70925, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13}
+  - {name: interest_bearing_debt_noncurrent, period: Q3-2026, value: 70003, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13}
+  - {name: interest_bearing_debt_current, period: Q3-2026, value: 47500, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 36295, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 21741, currency: SEK, unit: thousands, source_id: LIME-Q3-2026, page: 13}
+  - {name: net_debt_incl_acquisition_liabilities, period: Q3-2026, value: 135.0, currency: SEK, unit: millions, source_id: LIME-Q3-2026, page: 10, note: "same definition; balance sheet p13 also shows current acquisition-related liabilities 32 662"}
+unknowns:
+  - {fact: net_debt_bridge, period: FY2025, note: "the p24 bridge items (85 000 + 60 000 + 14 684 + 14 390 + 30 830 less cash 49 238) sum to 155 666, not the printed 159 897; the remaining 4.2m is not itemised"}

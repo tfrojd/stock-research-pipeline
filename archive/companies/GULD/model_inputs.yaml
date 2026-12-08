@@ -1,0 +1,68 @@
+# Guldbrev scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). Company facts used (GULD-Q3-2026 p1, p3, p8, p10): net sales FY2025 404.9 MSEK, Q1-Q3 2026
+# 387.4 MSEK; operating margin 15.1% in Q3 2026 (25.3%); EPS FY2025 3.39, Q1-Q3 2026 2.93; net cash 34.8 MSEK;
+# dividends paid 2026 42.4 MSEK; synthetic buyback via Pareto. Shares about 20.85m average in 2025 (p15).
+meta:
+  sources:
+    - source_id: GULD-RUN-2026-12-01
+      type: other
+      title: Guldbrev pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: GULD
+analysis_date: {value: 2026-12-01, source: GULD-RUN-2026-12-01}
+price: {value: 13.8, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+required_return: {value: 0.10, source: GULD-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: GULD-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 20.5, unit: millions, source: GULD-RUN-2026-12-01, note: "about 20.85m in 2025 less the synthetic buyback (ASSUMPTION)"}
+tax_rate: {value: 0.206, source: GULD-RUN-2026-12-01, tag: ASSUMPTION}
+margin_of_safety: {value: 0.30, source: GULD-RUN-2026-12-01}
+rounding_step: 0.5
+base_scenario: base
+incremental_margin: {value: 0.35, source: GULD-RUN-2026-12-01, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.203, source: GULD-Q3-2026, note: "Q1-Q3 2026 operating margin, p1"}
+net_debt_m: {value: 0, unit: millions, source: GULD-Q3-2026, note: "net cash 34.8 MSEK, p3"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.35, source: GULD-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Volumes fall back as gold-price attention fades (the CEO notes lower gold volume per customer than in Q1
+      when media focus on the gold price peaked) and marketing costs stay high.
+    net_sales_m: {value: 200, unit: millions, source: GULD-RUN-2026-12-01, note: "2029 net sales, MSEK"}
+    ebit_margin: {value: 0.08, source: GULD-RUN-2026-12-01}
+    net_financial_cost_m: {value: 0, unit: millions, source: GULD-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 6, source: GULD-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 0.8, tag: ASSUMPTION, source: GULD-RUN-2026-12-01}
+      - {date: 2028-05-20, amount_per_share: 0.5, tag: ASSUMPTION, source: GULD-RUN-2026-12-01}
+  - name: base
+    probability: {value: 0.45, source: GULD-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Germany keeps growing and Sweden normalises; net sales stay near the 2025-2026 level with a 15% margin
+      as in Q3 2026.
+    net_sales_m: {value: 380, unit: millions, source: GULD-RUN-2026-12-01}
+    ebit_margin: {value: 0.15, source: GULD-RUN-2026-12-01}
+    net_financial_cost_m: {value: 0, unit: millions, source: GULD-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 8, source: GULD-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 1.6, tag: ASSUMPTION, source: GULD-RUN-2026-12-01}
+      - {date: 2028-05-20, amount_per_share: 1.6, tag: ASSUMPTION, source: GULD-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: GULD-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      The model works in more markets (the company is evaluating new ones) and gold stays high, lifting net
+      sales with margins near 20%.
+    net_sales_m: {value: 550, unit: millions, source: GULD-RUN-2026-12-01}
+    ebit_margin: {value: 0.20, source: GULD-RUN-2026-12-01}
+    net_financial_cost_m: {value: -1, unit: millions, source: GULD-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 10, source: GULD-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 2.2, tag: ASSUMPTION, source: GULD-RUN-2026-12-01}
+      - {date: 2028-05-20, amount_per_share: 2.6, tag: ASSUMPTION, source: GULD-RUN-2026-12-01}

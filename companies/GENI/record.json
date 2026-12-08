@@ -1,0 +1,714 @@
+{
+  "schema_version": "0.7.0",
+  "record_id": "GENI-2026-12-08",
+  "instrument": {
+    "borsdata_ins_id": 297,
+    "ticker": "GENI",
+    "name": "Generic Sweden",
+    "market": "Nasdaq First North Growth Market",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-08",
+  "data_cutoff": "2026-12-08",
+  "price": {
+    "value": 36.75,
+    "currency": "SEK",
+    "date": "2026-12-04",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "At SEK 35.1 the market value is SEK 484m at the Q3 close price and lower today, with SEK 53m net cash; the price implies low growth (triage implied growth 0.016) from a business that grew EBIT every year since 2021. (Written 2026-11-26, at SEK 35.10 and a 10% required return.)"
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "Few drivers: SMS and RCS volumes, prices per message, Minicall traffic and a fixed cost base of about 22 staff."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-11-26",
+      "reason": "Secure Swedish-hosted messaging, an owned national paging network (Minicall) and DOCS give a niche position, but SMS is a commodity and Minicall revenue is shrinking."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-11-26",
+      "reason": "New CEO from 2025, new CFO from January 2026 and the CCO left in September 2026; reporting is plain and dividends are paid from cash flow."
+    },
+    "step5": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "No borrowings, equity ratio 66.7% and positive cash flow every year; the main fragility is technology change in alarms and messaging, not finance."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "Base case EPS about SEK 3.0 in 2029 on SEK 215m net sales at a 21.5% EBIT margin."
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "Operating leverage about 1.9x: a 1% sales change moves base EPS about 1.8%."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "Operating cash flow 39.7m against profit 31.0m in 2025; capitalised development is small (1.3m in Q1-Q3 2026); no adjusted metrics."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-12-08",
+      "reason": "Weighted value about SEK 40.84 and decision price SEK 34.50 after a 15% margin, against SEK 36.75.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "not_run",
+      "date": "2026-12-08",
+      "reason": "Not repeated for this valuation. The red team reviewed the 2026-11-26 analysis, with the same growth, margins and probabilities. Its case against: The profit step-up the base case extrapolates may already be over. In 2025 EBIT rose 15.8% on 4.1% sales growth because gross margin went from 40.9% to 44.1%. In Q1-Q3 2026 gross margin barely moved (44.3% to 44.6%), sales grew 7.1% and EBIT only 5.0%, so costs outran sales. EBIT margin fell year on year in Q4 2025, Q1 2026 and Q2 2026. Only Q3 2026 improved, in a quarter when reported personnel costs were lower and the CCO left. Management says it will keep strengthening the commercial organisation, which adds cost before revenue. Cash tells a weaker story than the record: operating cash flow fell to 18.2 MSEK from 27.1 MSEK and did not cover the 21.5 MSEK dividend in the period. The largest area, messaging, grew 3.8% in Q3, and some SMS flows will be replaced by RCS on economics the record does not describe. Against that, the base case wants a 21.5% margin, above FY2025's 21.0%, on net sales of SEK 215m under an almost entirely new management team. The base value of about SEK 35.8 is close to the SEK 35.1 price, so it leaves little room if growth stays low and the margin slips toward the 19.0% to 20.0% seen in the first half of 2026."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-26",
+      "reason": "The year-end report on 2027-02-11 tests whether Q3 growth was a holiday effect."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.25,
+      "probability_rationale": "SMS prices fall as traffic moves to RCS and app messaging, and Minicall shrinks as alarm customers move to mobile networks; growth slowed to 2.4% in Q3 2026.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 175.0,
+        "ebit_margin": 0.17,
+        "net_financial_cost_m": -0.5,
+        "cumulative_dividends_per_share": 3.35
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 11.0,
+      "exit_multiple_before_cap": 11.0,
+      "exit_multiple_cap": 14.0,
+      "exit_cap_applied": false,
+      "outputs": {
+        "eps": 1.921697038724374,
+        "value_pv": 26.240368428311008,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.55,
+      "probability_rationale": "Messaging and DOCS keep growing as in 2025-2026 while Minicall is flat to slightly down; the margin stays near the 2025-2026 range.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 215.0,
+        "ebit_margin": 0.215,
+        "net_financial_cost_m": -0.6,
+        "cumulative_dividends_per_share": 3.9499999999999997
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 13.0,
+      "exit_multiple_before_cap": 13.0,
+      "exit_multiple_cap": 14.0,
+      "exit_cap_applied": false,
+      "outputs": {
+        "eps": 2.9858973315977875,
+        "value_pv": 42.47458137230257,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "Demand for secure Swedish-hosted messaging (NIS2, CSL) and DOCS in municipalities lifts growth to about 8% a year, with operating leverage on a fixed cost base.",
+      "horizon_years": 2.0643394934976045,
+      "inputs": {
+        "net_sales_m": 240.0,
+        "ebit_margin": 0.24,
+        "net_financial_cost_m": -0.6,
+        "cumulative_dividends_per_share": 4.3
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 14.0,
+      "exit_multiple_before_cap": 15.0,
+      "exit_multiple_cap": 14.0,
+      "exit_cap_applied": true,
+      "outputs": {
+        "eps": 3.7206638464041655,
+        "value_pv": 54.57017195091325,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.06,
+    "weighted_value": 40.83514625202682,
+    "margin_of_safety": {
+      "value": 0.15,
+      "drivers": {
+        "uncertainty": "Moderate; growth slowed in Q3 2026 and Minicall is in decline.",
+        "irreversibility": "Low; no borrowings and SEK 53m cash.",
+        "information_asymmetry": "Moderate; the board and the largest owners (Martin Gren, Hans Krantz) know customer trends better than outsiders."
+      },
+      "rationale": "Flat 15%, the default the owner set on 2026-12-07. The run of 2026-11-26 used 20%."
+    },
+    "decision_price": 34.5,
+    "rounding_step": 0.5,
+    "currency": "SEK",
+    "net_cash_m": 53.124,
+    "net_cash_per_share": 4.321835340058575,
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "366c29760bfad6fec137a10111a66d3b128e80f7",
+      "xlsx_path": "companies/GENI/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 40.0% / current EBIT margin 21.1% (% change in EBIT per 1% change in sales)",
+      "value": 1.8957345971563984,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 40.0% / 21.5%",
+      "value": 1.86046511627907,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.105263157894737,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 1.7529880478087652,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.018604651162790864,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.015094437242686665,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.04651162790697683,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.037736093106716995,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 40.84)",
+      "value": 40.62821513375778,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.01623627388614146,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 0m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.0,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.0,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [
+    "SMS price pressure as messaging moves to RCS and apps.",
+    "Minicall traffic falls as alarm customers move to mobile networks; operator solutions fell 8.6% in Q3 2026.",
+    "Logistics customers' volumes are under pressure.",
+    "Management turnover (CEO 2025, CFO 2026, CCO left September 2026).",
+    "Small size and low share liquidity."
+  ],
+  "facts": [
+    {
+      "name": "net_sales",
+      "value": 183707.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "GENI-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "net_sales",
+      "value": 144028.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "ebit",
+      "value": 30321.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "ebit",
+      "value": 38574.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "GENI-Q3-2026",
+      "page": 11
+    },
+    {
+      "name": "net_sales_growth_pct",
+      "value": 2.4,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "operator_solutions_growth_pct",
+      "value": -8.6,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "messaging_solutions_net_sales",
+      "value": 104416.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "operator_solutions_net_sales",
+      "value": 27057.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "digitalisation_solutions_net_sales",
+      "value": 12528.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 18
+    },
+    {
+      "name": "gross_margin_pct",
+      "value": 44.6,
+      "unit": "units",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 17
+    },
+    {
+      "name": "cash",
+      "value": 53124.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-09-30",
+      "source_id": "GENI-Q3-2026",
+      "page": 12
+    },
+    {
+      "name": "equity_ratio_pct",
+      "value": 66.7,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "GENI-Q3-2026",
+      "page": 9
+    },
+    {
+      "name": "operating_cash_flow",
+      "value": 39725.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "GENI-Q3-2026",
+      "page": 13
+    },
+    {
+      "name": "dividends_paid",
+      "value": 21511.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 13
+    },
+    {
+      "name": "dividend_per_share",
+      "value": 1.75,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "GENI-YE2025",
+      "page": 2
+    },
+    {
+      "name": "shares_outstanding",
+      "value": 12292020.0,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "GENI-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "eps",
+      "value": 2.52,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "GENI-YE2025",
+      "page": 2
+    },
+    {
+      "name": "eps",
+      "value": 1.97,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "Q1-Q3 2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "municipalities_using_docs",
+      "value": 95.0,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "GENI-Q3-2026",
+      "page": 4
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "EBIT margin",
+      "source_field": "operating_income / revenues",
+      "operator": ">=",
+      "threshold": 21.0,
+      "contradicts_below": 19.0,
+      "unit": "%",
+      "period": "r12",
+      "status": "open",
+      "note": "Base case 21.5%; r12 at Q3 2026 is near the 2025 level of 21.0%."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Sales growth",
+      "confirms": "Q4 2026 and Q1 2027 growth back above 5%",
+      "contradicts": "Growth stays near Q3 2026's 2.4% or below",
+      "status": "open",
+      "source_id": "GENI-Q3-2026"
+    },
+    {
+      "check": "Operator solutions (Minicall)",
+      "confirms": "Revenue stable year on year",
+      "contradicts": "Declines of more than 5% a year continue",
+      "status": "open",
+      "source_id": "GENI-Q3-2026"
+    },
+    {
+      "check": "DOCS",
+      "confirms": "More municipalities sign (95 of 290 at Q3 2026)",
+      "contradicts": "Signings stall",
+      "status": "open",
+      "source_id": "GENI-Q3-2026"
+    },
+    {
+      "check": "Management",
+      "confirms": "New CCO starts in January 2027 and sales hiring stays measured",
+      "contradicts": "Further senior departures or a jump in staff costs without growth",
+      "status": "open",
+      "source_id": "GENI-Q3-2026"
+    },
+    {
+      "check": "Dividend and cash",
+      "confirms": "Dividend at or above SEK 1.75 paid from operating cash flow",
+      "contradicts": "Dividend cut, or cash used for an acquisition outside the core",
+      "status": "open",
+      "source_id": "GENI-YE2025"
+    }
+  ],
+  "monitoring_note": "The year-end report on 2027-02-11 is the first test: it shows whether the Q3 slowdown was a holiday effect, and the dividend proposal shows the new team's capital allocation.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-11"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-11"
+    },
+    {
+      "type": "price_below",
+      "value": 34.5,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Generic Sweden, close 2026-12-04 (snapshot 2026-12-08)",
+      "retrieved": "2026-12-08",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "GENI-RUN-2026-11-26",
+      "type": "other",
+      "title": "Generic Sweden pipeline full run v1 (Claude, session), 2026-11-26; scenario inputs in companies/GENI/model_inputs.yaml",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "GENI-YE2025",
+      "type": "company_pdf",
+      "title": "Generic Sweden AB Bokslutskommuniké 2025",
+      "url": "https://mb.cision.com/Main/660/4306397/3930768.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "9cc31858a2d3beb603be581ff9443400c41d3b78b635b1bba7653640ca1e65b3",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "GENI-Q3-2026",
+      "type": "company_pdf",
+      "title": "Generic Sweden AB Delårsrapport januari-september 2026",
+      "url": "https://storage.mfn.se/7cbc64e3-6553-4522-99ee-5d65c35bbd96/kvartalsrapport-q3.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "1896bddac91d0bc02ff5abab49606728c407d129140d208891ff45adced32b61",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-PLACERA-CEO",
+      "type": "web",
+      "title": "Placera (Nyhetsbyrån Direkt): Helene Henriksson från Sinch blir ny vd (2025-02-05)",
+      "url": "https://www.placera.se/telegram/helene-henriksson-fran-sinch-blir-ny-vd-2025-02-05",
+      "retrieved": "2026-11-26",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-PLACERA-MGMT",
+      "type": "web",
+      "title": "Placera: Generic annonserar förändringar i bolagets ledningsgrupp (2026-09-28)",
+      "url": "https://www.placera.se/pressmeddelanden/generic-sweden-generic-annonserar-forandringar-i-bolagets-ledningsgrupp-20260928",
+      "retrieved": "2026-11-26",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-PTS-2G3G",
+      "type": "web",
+      "title": "PTS: Controlled shutdown of 2G and 3G networks",
+      "url": "https://pts.se/en/news-and-press-releases/controlled-shutdown-of-2g-and-3g-networks/",
+      "retrieved": "2026-11-26",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "RERUN-2026-12-08",
+      "type": "other",
+      "title": "Generic Sweden rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 36.75 at the 2026-12-04 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Generic owns a national Minicall paging network dedicated to alarms and critical messages, and is regulated by PTS as an operator under the Electronic Communications Act.",
+      "tag": "FACT",
+      "source_ids": [
+        "GENI-Q3-2026"
+      ],
+      "page": 5
+    },
+    {
+      "text": "Q3 2026 sales growth was weaker because SMS volume and Minicall traffic fell in the holiday period; the logistics segment remained under pressure.",
+      "tag": "FACT",
+      "source_ids": [
+        "GENI-Q3-2026"
+      ],
+      "page": 4
+    },
+    {
+      "text": "Martin Gren (through a company) owns 24.5% and Hans Krantz (through a company) 10.4% of the shares.",
+      "tag": "FACT",
+      "source_ids": [
+        "GENI-Q3-2026"
+      ],
+      "page": 10
+    },
+    {
+      "text": "Héléne Henriksson, previously at Sinch, replaced Jonas Jegerborn as CEO in 2025.",
+      "tag": "FACT",
+      "source_ids": [
+        "WEB-PLACERA-CEO"
+      ]
+    },
+    {
+      "text": "The CCO Daniel Shnira left in September 2026; Magnus Sjölander starts as CCO on 2027-01-11.",
+      "tag": "FACT",
+      "source_ids": [
+        "GENI-Q3-2026",
+        "WEB-PLACERA-MGMT"
+      ],
+      "page": 8
+    },
+    {
+      "text": "Telia shuts down its 2G network only at the end of 2027 under the PTS-managed shutdown of 2G and 3G.",
+      "tag": "FACT",
+      "source_ids": [
+        "WEB-PTS-2G3G"
+      ]
+    },
+    {
+      "text": "Security rules (NIS2, CSL) and the need for a redundant alarm channel support demand for Swedish-hosted messaging and Minicall.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "GENI-Q3-2026"
+      ],
+      "page": 5
+    },
+    {
+      "text": "Minicall revenue is in structural decline as alarm equipment moves to 4G and 5G.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "GENI-Q3-2026",
+        "WEB-PTS-2G3G"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, multiples and dividends are Claude's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "GENI-RUN-2026-11-26"
+      ]
+    },
+    {
+      "text": "Net cash of SEK 4.32 a share is added to each scenario's present value: cash 53.1m less debt 0.0m and cash owed to others 0.0m (SEK, 2026-09-30).",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "GENI-Q3-2026"
+      ]
+    },
+    {
+      "text": "No exit P/E above 14 is used. The current P/E is 14.0, and the median of its own history is 22.6.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, dividends and probabilities are those of the 2026-11-26 run, and so are multiples below the cap.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "RERUN-2026-12-08"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Revenue share of the largest customers and of SMS aggregator traffic.",
+      "how_to_find_out": "Annual report 2025 risk section; ask investor relations."
+    },
+    {
+      "text": "Minicall's licence, equipment life and cost of keeping the network running.",
+      "how_to_find_out": "Annual report notes on Minicall; PTS licence register; ask investor relations."
+    },
+    {
+      "text": "Recurring revenue share; the report charts it but gives no figure.",
+      "how_to_find_out": "Ask investor relations or read the annual report."
+    }
+  ],
+  "validation": {
+    "status": "warn",
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: decision price SEK 34.50 against SEK 36.75 on 2026-12-04. Decide whether Generic Sweden is on the watchlist with a price trigger at SEK 34.50 and a rerun after the report on 2027-02-11."
+  }
+}

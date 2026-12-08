@@ -1,0 +1,361 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "FDX-2026-11-03",
+  "instrument": {
+    "ticker": "FDX",
+    "name": "flatexDEGIRO",
+    "country": "DE",
+    "report_currency": "EUR",
+    "price_currency": "EUR"
+  },
+  "analysis_date": "2026-11-03",
+  "data_cutoff": "2026-11-03",
+  "price": {
+    "value": 24.04,
+    "currency": "EUR",
+    "date": "2026-11-03",
+    "source_id": "FDX-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "The share is 44% below its high, but a 10% return still needs 8% annual EPS growth."
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Profit depends on activity, rates and customer growth."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Scale and profitability are strong, but the moat is contested."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Strong delivery, with recurring compliance fines."
+    },
+    "step5": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Capital ratios are well above requirements."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Base case EPS reaches about EUR 2.54 in 2029."
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Rates are the largest visible exposure."
+    },
+    "step8": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Bank accounts need special care, and the stated margin needs explaining."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-03",
+      "reason": "No margin of safety at the current price.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Record profits may be near a cyclical high."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "The next test is new mid-term targets on February 24, 2027."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "shares_m",
+      "name": "Shares, exit year (scenario-specific)",
+      "unit": "millions"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 600.0,
+        "ebit_margin": 0.38,
+        "net_financial_cost_m": 0.0,
+        "cumulative_dividends_per_share": 0.55,
+        "shares_m": 103.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 9.0,
+      "outputs": {
+        "eps": 1.5716504854368931,
+        "value_pv": 12.012034805089685,
+        "currency": "EUR"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 760.0,
+        "ebit_margin": 0.47,
+        "net_financial_cost_m": 0.0,
+        "cumulative_dividends_per_share": 0.85,
+        "shares_m": 100.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 2.5361199999999995,
+        "value_pv": 25.542013999855183,
+        "currency": "EUR"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 1000.0,
+        "ebit_margin": 0.52,
+        "net_financial_cost_m": 0.0,
+        "cumulative_dividends_per_share": 1.0,
+        "shares_m": 98.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 15.0,
+      "outputs": {
+        "eps": 3.76734693877551,
+        "value_pv": 46.90271084858074,
+        "currency": "EUR"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 25.755159611170647,
+    "margin_of_safety": {
+      "value": 0.2,
+      "drivers": {
+        "uncertainty": "cyclical earnings and rate exposure"
+      },
+      "rationale": "One 20% margin on final value. Strong capital and diversified customers reduce ruin risk, but cyclical earnings and rate exposure argue against a smaller margin."
+    },
+    "decision_price": 20.6,
+    "rounding_step": 0.1,
+    "currency": "EUR",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/FDX/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.010000000000000231,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.00972161432905061,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.021276595744680993,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.020629347590998215,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 25.76)",
+      "value": 26.14669549386865,
+      "unit": "EUR"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value, vega case 'tilt_up': probabilities bear/base/bull = 20%/55%/25%",
+      "value": 28.176192373083474,
+      "unit": "EUR"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value, vega case 'tilt_down': probabilities bear/base/bull = 40%/45%/15%",
+      "value": 23.334126849257817,
+      "unit": "EUR"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.019072245676072797,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [],
+  "facts": [],
+  "monitoring_checks": [],
+  "qualitative_checks": [
+    {
+      "check": "Customer growth",
+      "confirms": "About 100,000 net additions in Q4",
+      "contradicts": "Clear miss against the 10% target",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Acquisition economics",
+      "confirms": "CAC stabilizes as new accounts improve",
+      "contradicts": "Costs rise while additions fall",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Commission per trade",
+      "confirms": "Stabilizes near EUR 4.42 or above",
+      "contradicts": "Keeps declining without higher volume",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Interest income",
+      "confirms": "Disclosed rate sensitivity is manageable",
+      "contradicts": "Margins fall as cash offers rise",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Assets",
+      "confirms": "Inflows and reinvestment stay strong",
+      "contradicts": "Inflows weaken in a soft market",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Retirement accounts",
+      "confirms": "Fast uptake with sound economics",
+      "contradicts": "Slow take-up or heavy subsidy",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Capital return",
+      "confirms": "BaFin approves, and buyback proceeds at attractive prices",
+      "contradicts": "Approval is delayed or scaled back",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Compliance",
+      "confirms": "No new material fines",
+      "contradicts": "More breaches, especially in core controls",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    },
+    {
+      "check": "Margin reporting",
+      "confirms": "Clear bridge between 47% and 54%",
+      "contradicts": "No explanation",
+      "status": "open",
+      "source_id": "FDX-RUN"
+    }
+  ],
+  "monitoring_note": "The next major test is the full-year report and new mid-term targets on February 24, 2027. During a market shock, re-underwrite quickly. The method warns that stock pickers can react too late to violent moves, and this business has several exposures to the same shock.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-24"
+    },
+    {
+      "type": "price_below",
+      "value": 20.6,
+      "currency": "EUR"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "FDX-RUN",
+      "type": "other",
+      "title": "FDX manual 12-step run doc (Claude Docs), run 2026-11-03; verbatim extract in docs/manual-runs/FDX.md",
+      "url": "https://claude.ai/artifact/2zeFQY5QyUetvca7XjiUJM",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "Net income is modelled as 71% of operating profit (29% tax, no financial cost), as the doc states it matches the nine-month relationship.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "FDX-RUN"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Dividend timing (totals only; modelled as equal May 2027 and May 2028 payments).",
+      "how_to_find_out": "Company dividend policy and AGM notices."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: model decision price EUR 20.6 vs EUR 24.04 at the run. Decide whether flatexDEGIRO stays on the watchlist for the mid-term targets on 2027-02-24."
+  }
+}

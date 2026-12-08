@@ -1,0 +1,67 @@
+# Quant screen v1 (Phase 2 pilot). Q-score APPROVED by owner, 2026-11-25
+# (archive/docs/qscore-proposal.md); weights to be calibrated in the paper phase. Universe, markets and liquidity floor are
+# The owner's answers of 2026-11-25. v0 (screen_v0.yaml) is kept for comparison.
+version: v1-approved-2026-11-25
+universe:
+  country_id: 1                 # Börsdata listing country Sweden
+  instrument_type: 0            # shares
+  market_ids: [1, 2, 3, 4, 5, 6]  # Large, Mid, Small Cap, First North, Spotlight, NGM (not Index 7, not Pepins 31)
+domicile:
+  # Börsdata has no domicile field. Proxy: ISIN country code must be SE, and
+  # Swedish depository receipts (ticker contains "SDB") are excluded because
+  # they carry SE ISINs for foreign-domiciled companies (e.g. Autoliv, ShaMaran).
+  require_isin_prefix: SE
+  exclude_sdb: true
+  overrides_file: domicile_overrides.yaml   # manual include/exclude lists, each with a reason and source
+financials:
+  exclude: true
+  # Börsdata branches (sector 1, Finans & Fastighet) where EBIT/EV and ROIC do not fit.
+  branch_ids: [68, 69, 70, 71, 72, 73, 74]   # Banker, Nischbanker, Kredit & Finansiering, Kapitalförvaltning, Fondförvaltning, Investmentbolag, Försäkring
+  exclude_real_estate: true                 # owner, 2026-11-25: exclude 75 Fastighetsbolag, 76 Fastighet - REIT
+  real_estate_branch_ids: [75, 76]
+liquidity:
+  window_trading_days: 250      # about one year
+  min_history_days: 200         # fewer days of price history: ineligible
+  min_adv_sek: 600000           # owner: SEK 600,000 traded per day on average
+consistency:
+  min_fiscal_years: 1           # owner, 2026-11-25: 1 fiscal year plus r12 data (was 5)
+  factor_years: 5               # multi-year factors use the years available, up to this many
+  market_cap_tolerance: 0.25    # computed price x shares vs Börsdata KPI 50
+hard_filters:
+  r12_ebit_positive: true
+  fcf_5y_positive: true
+caps:
+  fcf_conversion_max: 1.5
+  revenue_cagr_max: 0.30
+  revenue_cagr_min: -0.30
+  min_revenue_up_share: 0.75    # revenue must rise in at least 75% of year-on-year changes (3 of 4 with 5 years)
+  min_years_for_growth: 2       # fewer fiscal years: neutral growth rank 0.5
+weights:                        # sum to 1.0
+  roic_median_5y: 0.20          # quality 50%
+  roic_min_5y: 0.10
+  fcf_conversion_5y: 0.10
+  f_score: 0.10
+  net_debt_to_ebit: 0.10        # balance sheet 10%
+  ebit_ev_r12: 0.20             # value 30%
+  fcf_yield_r12: 0.10
+  revenue_cagr_5y: 0.10         # growth durability 10%
+directions:
+  roic_median_5y: higher
+  roic_min_5y: higher
+  fcf_conversion_5y: higher
+  f_score: higher
+  net_debt_to_ebit: lower
+  ebit_ev_r12: higher
+  fcf_yield_r12: higher
+  revenue_cagr_5y: higher
+kpis:                           # Börsdata KPIs used, and cross-checks
+  f_score: {kpi_id: 167, calc_group: last, calc: point}
+  roic: {kpi_id: 37, calc_group: last, calc: latest}        # cross-check only
+  ev_ebit: {kpi_id: 10, calc_group: last, calc: latest}     # cross-check only
+  market_cap: {kpi_id: 50, calc_group: last, calc: latest}  # cross-check only
+top_fraction: 0.10
+pilot_size: 30                  # owner, 2026-11-25: pilot = top 30 by score (may extend past the decile)
+roic:
+  # Pre-tax ROIC on capital employed = EBIT / (equity + interest-bearing debt), cash not netted.
+  # Börsdata has no interest-bearing debt field: it is derived as net debt + cash.
+  capital: capital_employed

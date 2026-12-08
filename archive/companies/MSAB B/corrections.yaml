@@ -1,0 +1,13 @@
+# Sourced corrections to Börsdata data for MSAB (applied in memory to the corrected run).
+corrections:
+  - id: MSAB-C1
+    type: override_value
+    scope: {report_type: quarter, period: Q3-2026, field: earnings_per_share, value: 3.05, currency: SEK, unit: units}
+    reason: >-
+      Börsdata's Q3-2026 EPS (2.96) equals MSAB's diluted EPS. MSAB prints basic EPS of SEK 3.05 and
+      diluted EPS of SEK 2.96 for July-September 2026 (interim report Q3 2026 p7). Raw V1 fails at a
+      ratio of 0.97 while parent profit (56.3m) matches exactly.
+    source_id: MSAB-Q3-2026
+    page: 7
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

@@ -1,0 +1,189 @@
+# DUNI model inputs (src/models). Every value is Claude's estimate from the manual run
+# (Claude Docs run doc https://claude.ai/artifact/Gnn5yGbJiU5FRZcv3WcMaH, run 2026-11-03), transcribed in docs/manual-runs/DUNI.md.
+# These are not company-reported facts. Anything the doc does not state is tagged ASSUMPTION.
+# Operating margin is read as before the SEK 73m acquisition amortization (base and bull EBIT reproduce that way).
+# Bear uses the doc's table EBIT of SEK 330m (its EPS 2.43 and PV 27 are computed from it), expressed as a
+# 5.373% margin before the same SEK 73m amortization, not the stated 5.5%.
+meta:
+  sources:
+  - source_id: DUNI-RUN
+    type: other
+    title: DUNI manual 12-step run (Claude), 2026-11-03
+    url: https://claude.ai/artifact/Gnn5yGbJiU5FRZcv3WcMaH
+    extract: docs/manual-runs/DUNI.md
+    tag: ESTIMATE
+model: pe
+ticker: DUNI
+analysis_date:
+  value: 2026-11-03
+  source: DUNI-RUN
+price:
+  value: 67.6
+  source: DUNI-RUN
+  unit: SEK
+currency: SEK
+required_return:
+  value: 0.1
+  source: DUNI-RUN
+  note: project default, 10% nominal
+exit_date:
+  value: 2028-12-31
+  source: DUNI-RUN
+  note: '''End-2028'' exit'
+forecast_year: 2029
+shares_m:
+  value: 47.0
+  source: DUNI-RUN
+  unit: millions
+tax_rate:
+  value: 0.26
+  source: DUNI-RUN
+margin_of_safety:
+  value: 0.25
+  source: DUNI-RUN
+rounding_step: 1.0
+base_scenario: base
+net_debt_m:
+  value: 2900
+  source: DUNI-RUN
+  unit: millions
+  note: '''Net debt is SEK 2.9bn'''
+floating_rate_share:
+  value: 1.0
+  source: DUNI-RUN
+  tag: ASSUMPTION
+  note: floating share not stated
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: DUNI-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 7500
+    source: DUNI-RUN
+  ebit_margin:
+    value: 0.05373333333333333
+    source: DUNI-RUN
+    note: "(EBIT 330 + amortization 73) / sales 7,500, from the doc's table EBIT; the doc's stated 5.5% margin disagrees (it would give EBIT 339.5)"
+  net_financial_cost_m:
+    value: 155
+    source: DUNI-RUN
+  amortization_m:
+    value: 73
+    source: DUNI-RUN
+  minority_interest_m:
+    value: 15
+    source: DUNI-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 12
+    source: DUNI-RUN
+  cumulative_dividends_per_share:
+    value: 3.5
+    source: DUNI-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2026-11-15
+    amount_per_share: 2.5
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: November 2026 instalment per the doc; the exact day (15th) is an ASSUMPTION
+  - date: 2027-05-15
+    amount_per_share: 0.5
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 0.5
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: base
+  probability:
+    value: 0.45
+    source: DUNI-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 8150
+    source: DUNI-RUN
+  ebit_margin:
+    value: 0.082
+    source: DUNI-RUN
+  net_financial_cost_m:
+    value: 120
+    source: DUNI-RUN
+  amortization_m:
+    value: 73
+    source: DUNI-RUN
+  minority_interest_m:
+    value: 30
+    source: DUNI-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 12
+    source: DUNI-RUN
+  cumulative_dividends_per_share:
+    value: 6.5
+    source: DUNI-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2026-11-15
+    amount_per_share: 2.5
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: November 2026 instalment per the doc; the exact day (15th) is an ASSUMPTION
+  - date: 2027-05-15
+    amount_per_share: 2.0
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 2.0
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: bull
+  probability:
+    value: 0.2
+    source: DUNI-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 8600
+    source: DUNI-RUN
+  ebit_margin:
+    value: 0.1
+    source: DUNI-RUN
+  net_financial_cost_m:
+    value: 100
+    source: DUNI-RUN
+  amortization_m:
+    value: 73
+    source: DUNI-RUN
+  minority_interest_m:
+    value: 35
+    source: DUNI-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 14
+    source: DUNI-RUN
+  cumulative_dividends_per_share:
+    value: 8.0
+    source: DUNI-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2026-11-15
+    amount_per_share: 2.5
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: November 2026 instalment per the doc; the exact day (15th) is an ASSUMPTION
+  - date: 2027-05-15
+    amount_per_share: 2.75
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 2.75
+    tag: ASSUMPTION
+    source: DUNI-RUN
+    note: doc gives the total only; equal May AGM payments

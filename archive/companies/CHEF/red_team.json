@@ -1,0 +1,124 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "b59b83c46d0d1e4b25e81ccf5f08cafdeae097569c1abdf02cabddfa9ac2c44b",
+  "prompt_sha256": "07f323f2aed8e78b4149bd8a090109601eaa6fc750ed0cc4a54eeb846d43e894",
+  "numbers_not_in_input": [
+    "73.4",
+    "57.5",
+    "91.8"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "CHEF-2026-12-01",
+    "strongest_case": "The base case needs growth and a near-record margin together, and the source pages suggest they pull against each other. Q3 2026 contribution margin rose partly because the prior year carried higher discount costs tied to customer acquisition. This year new customers fell 34% and those costs eased. Rebuilding the customer base probably means paying for discounts and marketing again. Growth in 2025 was helped by the SAS EuroBonus partnership and new delivery areas in Norway, and neither had a comparable successor in 2026. Q3 deliveries fell 1.8%, so growth came from a 10.1% higher average order value, part of it currency. New customers also pause faster than established ones, so weak acquisition reaches sales quickly. Meanwhile fulfilment cost per delivery rose 9.9%, with early effects only from August. The EBIT margin was 3.9% in 2024 and 6.2% in 2025, so the 8.9% LTM level has little history behind it. The record itself calls the moat thin, yet gives its largest weight to a business that keeps about 8% for years while growing faster than it does now. If order value stalls before customer numbers recover, sales and margin would weaken together.",
+    "challenges": [
+      {
+        "text": "Step 4 passes because the CEO names controllable causes (checkout rebuild, brand refresh). The same page lists other causes the record omits: no new partnership launch comparable to SAS EuroBonus, and no distribution expansion comparable to Norway in 2025. Fixing the checkout does not replace those. The CEO calls weaker conversion 'an important factor', not the only one. The gate reason is selective and makes the acquisition drop look more reversible than the page supports.",
+        "tag": "FACT",
+        "source_ids": [
+          "CHEF-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The record cites 3.6% local-currency growth but not its make-up. Q3 deliveries fell 1.8% to 302 thousand while average order value rose 10.1% to SEK 954, so volume shrank. The record's own qualitative check says growth that 'stays below 4%' contradicts the thesis, and Q3 is already under that line. Base growth of about 4-5% a year therefore assumes an improvement on the latest quarter, not a continuation of it.",
+        "tag": "FACT",
+        "source_ids": [
+          "CHEF-Q3-2026"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The margin gain looks less durable than the record implies. Page 6 says Q3 2025 was hurt by temporarily higher food costs and by discounts tied to higher acquisition, so part of the 2.3 point improvement comes from an easy comparison and fewer new customers. The same page reports fulfilment expenses per delivery up 9.9% to SEK 221 on fuel prices and regulatory changes, with early effects visible from August. Later quarters may carry more of that cost. The risk list names food costs but not logistics costs.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "CHEF-Q3-2026"
+        ],
+        "page": 6
+      },
+      {
+        "text": "Every scenario sets net financial cost to zero, and the cited figures do not support that. Q3 2026 EBIT was MSEK 0.4 but net profit was MSEK -3.8. January-September 2026 EBIT of MSEK 80.4 became net profit of MSEK 57.0, while full-year 2025 EBIT of MSEK 73.4 became MSEK 57.5. Less EBIT is reaching net profit, through financial items, tax or both. The cited pages do not show the split. Scenario EPS is probably too high for a given EBIT, and the input should move towards a cost until this is explained.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "CHEF-Q3-2026",
+          "CHEF-YE2025"
+        ],
+        "page": 1
+      },
+      {
+        "text": "Exit timing and exit earnings appear mismatched. The horizon is about 2.08 years from 2026-12-01, which ends around the turn of 2028 to 2029, but the base EPS of about SEK 7.3 is described as 2029 earnings. The 12.0 exit multiple is thus applied to earnings not yet made, while the comparable 12.1 today is on trailing LTM EPS. Applying a similar multiple to forward earnings builds in a quiet re-rating. Either the horizon should lengthen or the multiple should fall; both lower the value.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "CHEF-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "The bear case does not match its own rationale and may be too harsh as described. The text says growth comes only from order value and the margin falls back towards 6.2%. The inputs are sales of SEK 1250m, below LTM sales, and a 5% margin, below 6.2%. Context that softens the bear story is also missing: active customers of 77.5 thousand are close to the 78.4 thousand at year-end 2025, and page 2 says acquisitions were near the Q3 2024 level. Against that, the 2024 margin was 3.9%, so 5% is not a floor. The text or the inputs should be corrected.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "CHEF-Q3-2026",
+          "CHEF-YE2025"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The claim that the price fall since July reflects slower growth rather than lower profitability has no real support. It sets a price series beside a quarterly report and asserts the cause. The record has no price path around the report date, no peer or market comparison and no estimate data. EBIT did improve, but Q3 also showed a net loss and operating cash flow down 50.9%. Doubt about future margins would fit the same price move. The cause should be treated as unknown.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "CHEF-Q3-2026",
+          "BORSDATA-PRICE"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The balance sheet support is incomplete. Page 14 shows only assets, so the debt behind net cash of SEK 152m cannot be checked, nor can lease liabilities or supplier balances. Goodwill rose to SEK 131 827 thousand from 100 168 at year-end 2025, and the record does not say why. The 2025 dividend of MSEK 91.8 exceeded net profit of MSEK 57.5, so the base case's SEK 13.5 of cumulative dividends extends a rate that earnings did not cover. The dividend policy the record refers to is not on any cited page.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "CHEF-Q3-2026",
+          "CHEF-YE2025"
+        ],
+        "page": 14
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case keeps an EBIT margin of about 8% in the exit year while sales grow to SEK 1.5bn, meaning customer acquisition can recover without giving back the recent margin gain.",
+      "why_weak": "In the sensitivity table, one point of EBIT margin moves weighted value far more than 1% of sales or 100 bp of required return. The support is mainly one strong LTM period (8.9%) and management's own 7-9% target; full years 2024 and 2025 were 3.9% and 6.2%. The LTM figure includes a quarter with 34% fewer new customers, when discount costs were lower. The record lists customer acquisition cost and lifetime value as unknown, so it cannot show what margin remains once growth is paid for. Step 3 also calls the moat thin, which sits badly with a lasting margin near the record level.",
+      "how_to_test": "In the next reports, compare new customer acquisition, sales and marketing as a share of net sales, contribution margin and fulfilment cost per delivery in the same quarter. The assumption gains support if acquisition recovers while LTM EBIT margin stays at 7.5% or higher. Ask investor relations for acquisition cost and payback by market, and for the discount cost included in contribution margin."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bull",
+        "bear"
+      ],
+      "reasoning": "The bull case looks too easy at 0.2. It needs growth at the 7-9% target when the latest quarter was 3.6%, a margin of 9.5% above the top of management's own range, a higher multiple and a contribution from Finland, where deliveries are not yet material. The base case also needs growth above the latest quarter and a margin above any full year shown. Some weight should move from bull towards bear. The shift should be modest: the bear inputs are harsher than their rationale, and customer numbers are compared with an unusually strong Q3 2025. Fix the bear inputs first, because a milder bear case with more weight may describe the evidence better than a severe one with less. The gap between the 5% and 8% margins has no scenario, though 2025's 6.2% falls there."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Active customers fall by near 9% year on year again in Q4 2026. The comparison is then 78.4 thousand rather than the surge level of 85.2 thousand, so a similar fall would show real shrinkage and not just a hard comparison.",
+        "where_to_see_it": "Key figures table on page 1 of the Q4 2026 report, due 2027-02-17."
+      },
+      {
+        "criterion": "Local-currency net sales growth stays below 4% while deliveries keep falling year on year, showing that order value is the only source of growth after the checkout and marketing fixes.",
+        "where_to_see_it": "Net sales growth excluding currency effects, deliveries and average order value in the Q4 2026 report and the next interim reports."
+      },
+      {
+        "criterion": "Rolling 12-month EBIT margin falls below 6.0%, the record's own contradiction level, which would put it under the full-year 2025 margin of 6.2%.",
+        "where_to_see_it": "LTM or full-year EBIT margin in the key figures table of each report."
+      },
+      {
+        "criterion": "Sales and marketing expenses rise clearly above the LTM level of 10.3% of net sales while new customer acquisition still declines year on year, showing that growth can no longer be obtained at an acceptable cost.",
+        "where_to_see_it": "Sales and marketing in % of net sales in the key figures table, read with the CEO's comments on new customers acquired."
+      },
+      {
+        "criterion": "Management withdraws, lowers or delays the target of net sales above SEK 1.5bn in 2028 or the long-term EBIT margin target of about 7-9%.",
+        "where_to_see_it": "Financial Targets section of the interim and year-end reports, and capital markets communications."
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+# Quant screen v0 for the Phase 2 pilot. PROVISIONAL.
+#
+# the project brief says only: "Screen: Liquidity, quality, valuation filters. Reuse the
+# Börsdata Q-score and multifactor work" and "run the funnel on the Q-score top
+# decile". It does not define the Q-score, the liquidity floor or the factor
+# weights, and Börsdata's KPI list has no KPI named Q-score. Every choice below
+# that the project brief does not state is marked STAND-IN and listed as an open
+# question in archive/docs/phase2-plan.md. Replace them when the owner defines the Q-score.
+version: v0-provisional
+universe:
+  country_id: 1            # Sweden (Börsdata countries)
+  instrument_type: 0       # shares (Börsdata `instrument` 0)
+  exclude_market_ids: [7]  # 7 = Index; STAND-IN: all other Swedish markets kept (incl. First North, Spotlight, NGM, Pepins)
+liquidity:
+  window_trading_days: 60  # STAND-IN
+  min_adv: null            # OPEN: no floor stated in the project brief; only instruments with no trading in the window are excluded
+# Q-score STAND-IN: equal-weight mean of percentile ranks (0-1) within the eligible set.
+components:
+  - {name: f_score, kpi_id: 167, calc_group: last, calc: point, direction: higher, weight: 1, kind: quality,
+     note: "Börsdata F-Score (Piotroski, 0-9)"}
+  - {name: roic, kpi_id: 37, calc_group: last, calc: latest, direction: higher, weight: 1, kind: quality,
+     note: "Return on invested capital"}
+  - {name: ebit_ev, kpi_id: 17, calc_group: last, calc: latest, direction: higher, weight: 1, kind: valuation,
+     note: "EBIT/EV (%); the project brief: valuation never EBITDA-based"}
+# Reported alongside, not scored.
+context_kpis:
+  - {name: market_cap, kpi_id: 50, calc_group: last, calc: latest}
+  - {name: ev_ebit, kpi_id: 10, calc_group: last, calc: latest}
+  - {name: magic_formula_rank, kpi_id: 163, calc_group: last, calc: rank}
+  - {name: revenue_cagr_3y, kpi_id: 94, calc_group: 3year, calc: cagr}
+top_fraction: 0.10         # "Q-score top decile"
+pilot_size: 30             # "Pilot (about 30 companies)"; OPEN: decile of what (universe or screened set)

@@ -1,0 +1,25 @@
+{
+  "prompt_version": "triage-v0",
+  "ins_id": 9001,
+  "ticker": "TOY",
+  "step1": {
+    "verdict": "unclear",
+    "what_price_assumes": "The implied perpetual growth in the input is close to zero, so the price assumes earnings stay near today's level.",
+    "could_price_be_wrong": "Possibly, if the recent margin level persists; the input gives three years of history only."
+  },
+  "step2": {
+    "verdict": "conditional",
+    "key_drivers": ["volume growth", "gross margin", "pricing"],
+    "operating_leverage": "Operating income moved more than revenue across the years shown, which suggests high fixed costs.",
+    "binary_outcome": false,
+    "binary_reason": null
+  },
+  "proceed_to_full_analysis": true,
+  "stop_reason": null,
+  "confidence": "low",
+  "unknowns": ["Customer concentration", "Covenant terms"],
+  "claims": [
+    {"text": "Revenue rose in each year shown.", "tag": "FACT"},
+    {"text": "Fixed costs are high.", "tag": "INFERENCE"}
+  ]
+}

@@ -1,0 +1,46 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-12-01 by Claude; the owner to spot-check.
+# Hexagon reports in EUR. EPS is printed in euro cent; it is stored in EUR (cent / 100), noted per fact.
+# FY2025 figures are the group totals from the annual report 2025 (before the 2026 restatement for
+# discontinued operations). Q3 2026 has no discontinued operations, so continuing = group total.
+ticker: HEXA B
+borsdata_ins_id: 98
+price_currency: SEK
+report_currency: EUR
+sources:
+  - source_id: HEXA-AR2025
+    type: company_pdf
+    title: Hexagon AB Annual Report and Sustainability Report 2025
+    url: https://mb.cision.com/Main/387/4324219/3996400.pdf
+    retrieved: 2026-12-01
+    sha256: 521e989328be5849c9dc774c22943b5526202839d422a2834e43e2bbc4b3c384
+  - source_id: HEXA-Q3-2026
+    type: company_pdf
+    title: Hexagon AB Interim Report 1 January - 30 September 2026
+    url: https://mb.cision.com/Main/387/4413836/4335597.pdf
+    retrieved: 2026-12-01
+    sha256: 15d3a590a318a542ab285c4a8607902043a0895f5a84a1af6b1fd68cd87f11ad
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 0.230, currency: EUR, unit: units, source_id: HEXA-AR2025, page: 177, note: "printed as 23.0 Euro cent (group total)"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 617.4, currency: EUR, unit: millions, source_id: HEXA-AR2025, page: 177}
+  - {name: weighted_average_shares, period: FY2025, value: 2684378, basis: basic, currency: null, unit: thousands, source_id: HEXA-AR2025, page: 177}
+  - {name: revenues, period: FY2025, value: 5424.6, currency: EUR, unit: millions, source_id: HEXA-AR2025, page: 177, note: "group net sales before the 2026 restatement; the Q3 2026 report p16 shows 3,999.3 for continuing operations"}
+  - {name: operating_income, period: FY2025, value: 924.4, currency: EUR, unit: millions, source_id: HEXA-AR2025, page: 177}
+  - {name: cash_and_equivalents, period: FY2025, value: 758.2, currency: EUR, unit: millions, source_id: HEXA-AR2025, page: 180}
+  - {name: interest_bearing_debt_noncurrent, period: FY2025, value: 2291.0, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18, note: "31/12 2025 column"}
+  - {name: interest_bearing_debt_current, period: FY2025, value: 1640.3, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18, note: "31/12 2025 column"}
+  - {name: lease_liabilities_noncurrent, period: FY2025, value: 125.4, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18, note: "31/12 2025 column"}
+  - {name: lease_liabilities_current, period: FY2025, value: 57.4, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18, note: "31/12 2025 column"}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.166, currency: EUR, unit: units, source_id: HEXA-Q3-2026, page: 16, note: "printed as 16.6 Euro cent, basic, continuing operations (no discontinued operations in Q3 2026)"}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 446.0, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 16, note: "includes fair value change 264.5 and capital gain 15.8"}
+  - {name: weighted_average_shares, period: Q3-2026, value: 2684378, basis: basic, currency: null, unit: thousands, source_id: HEXA-Q3-2026, page: 16}
+  - {name: revenues, period: Q3-2026, value: 1049.1, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 16}
+  - {name: operating_income, period: Q3-2026, value: 541.7, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 16, note: "includes adjustments of 263.4; EBIT1 278.3 (p2)"}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 1948.1, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18}
+  - {name: interest_bearing_debt_noncurrent, period: Q3-2026, value: 1204.2, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18}
+  - {name: interest_bearing_debt_current, period: Q3-2026, value: 1042.5, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 95.3, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 46.9, currency: EUR, unit: millions, source_id: HEXA-Q3-2026, page: 18}
+unknowns:
+  - {fact: Q4-2025, period: Q4-2025, note: "no year-end report downloaded; Q4 group figures not printed in the Q3 2026 report"}
+  - {fact: net_debt, period: Q3-2026, note: "the net debt bridge (p9) prints -488.7 as the closing balance; its definition was not read, so it is not used"}

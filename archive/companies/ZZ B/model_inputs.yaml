@@ -1,0 +1,77 @@
+# Zinzino scenario model inputs (src/models/scenario.py), pipeline full run v1.
+# Scenario inputs are Claude's estimates (ASSUMPTION), set from the company facts in
+# record_meta.yaml. They are not company forecasts. Company facts used:
+#   net sales FY2025 3,172.2 MSEK and Q1-Q3 2026 2,637.3 MSEK (ZZ-Q3-2026 p21);
+#   operating profit Q1-Q3 2026 424.2 MSEK, 16.1% of net sales (ZZ-Q3-2026 p21);
+#   39,399,346 shares at 30 Sep 2026 (ZZ-Q3-2026 p18); 2,707,571 shares if all warrants
+#   are exercised (ZZ-Q3-2026 p19); dividend SEK 6.00 paid in 2026 (ZZ-YE2025 p3);
+#   October 2026 group revenue +1% (ZZ-OCT2026).
+meta:
+  sources:
+    - source_id: ZZ-RUN-2026-11-26
+      type: other
+      title: Zinzino pipeline full run v1 (Claude, session), 2026-11-26
+      tag: ASSUMPTION
+ticker: ZZ B
+analysis_date: {value: 2026-11-26, source: ZZ-RUN-2026-11-26}
+price: {value: 109.8, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-24"}
+currency: SEK
+required_return: {value: 0.10, source: ZZ-RUN-2026-11-26, note: "project default, 10% nominal"}
+exit_date: {value: 2028-12-31, source: ZZ-RUN-2026-11-26}
+forecast_year: 2029
+# 39.4m shares outstanding plus part of the 2.7m warrants and earn-outs settled in new shares.
+shares_m: {value: 40.5, unit: millions, source: ZZ-RUN-2026-11-26, tag: ASSUMPTION}
+tax_rate: {value: 0.22, source: ZZ-RUN-2026-11-26, tag: ASSUMPTION, note: "Q1-Q3 2026 tax 89.8 on profit before tax 422.2 (ZZ-Q3-2026 p21)"}
+margin_of_safety: {value: 0.30, source: ZZ-RUN-2026-11-26}
+rounding_step: 1
+base_scenario: base
+# Step 7: gross margin 37.4% (Q1-Q3 2026); distributor commissions sit in direct costs,
+# so about 25% of an extra krona of net sales reaches EBIT (ASSUMPTION).
+incremental_margin: {value: 0.25, source: ZZ-RUN-2026-11-26, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.161, source: ZZ-Q3-2026, note: "Q1-Q3 2026 operating profit / net sales, p21"}
+# Net cash: no borrowings; financing rho is on cash income, so net debt is set to zero.
+net_debt_m: {value: 0, unit: millions, source: ZZ-Q3-2026, note: "no borrowings line, p22"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.35, source: ZZ-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      October 2026 revenue rose 1% while every European region except Central Europe fell; growth
+      leans on acquired North American networks that lap from February 2027.
+    net_sales_m: {value: 3000, unit: millions, source: ZZ-RUN-2026-11-26, note: "2029, networks shrink about 5% a year from 2026"}
+    ebit_margin: {value: 0.10, source: ZZ-RUN-2026-11-26, note: "deleverage back toward the FY2025 level and below"}
+    net_financial_cost_m: {value: 0, unit: millions, source: ZZ-RUN-2026-11-26}
+    shares_m: {value: 41.5, unit: millions, source: ZZ-RUN-2026-11-26, note: "more acquisitions paid in shares"}
+    exit_metric: pe
+    exit_multiple: {value: 9, source: ZZ-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-06-15, amount_per_share: 4.0, tag: ASSUMPTION, source: ZZ-RUN-2026-11-26}
+      - {date: 2028-06-15, amount_per_share: 3.0, tag: ASSUMPTION, source: ZZ-RUN-2026-11-26}
+  - name: base
+    probability: {value: 0.45, source: ZZ-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      The subscription base grows slowly, small acquisitions continue, and margins stay below the
+      Q1-Q3 2026 level once the gross-margin tailwind from a weaker US dollar fades.
+    net_sales_m: {value: 4000, unit: millions, source: ZZ-RUN-2026-11-26, note: "2029, about 4% a year from 2026 including small deals"}
+    ebit_margin: {value: 0.14, source: ZZ-RUN-2026-11-26}
+    net_financial_cost_m: {value: -10, unit: millions, source: ZZ-RUN-2026-11-26, note: "interest income on cash"}
+    exit_metric: pe
+    exit_multiple: {value: 11, source: ZZ-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-06-15, amount_per_share: 6.0, tag: ASSUMPTION, source: ZZ-RUN-2026-11-26}
+      - {date: 2028-06-15, amount_per_share: 6.0, tag: ASSUMPTION, source: ZZ-RUN-2026-11-26}
+  - name: bull
+    probability: {value: 0.20, source: ZZ-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      The company meets its 2026-2028 goal of at least 20% average growth through organic growth
+      in Asia plus acquisitions, and keeps the Q1-Q3 2026 margin.
+    net_sales_m: {value: 5300, unit: millions, source: ZZ-RUN-2026-11-26, note: "2029, about 15% a year from 2026"}
+    ebit_margin: {value: 0.165, source: ZZ-RUN-2026-11-26}
+    net_financial_cost_m: {value: -15, unit: millions, source: ZZ-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 14, source: ZZ-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-06-15, amount_per_share: 7.0, tag: ASSUMPTION, source: ZZ-RUN-2026-11-26}
+      - {date: 2028-06-15, amount_per_share: 8.0, tag: ASSUMPTION, source: ZZ-RUN-2026-11-26}

@@ -1,0 +1,140 @@
+# Guldbrev record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Guldbrev
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2602
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Guldbrev, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: GULD-RUN-2026-12-01
+    type: other
+    title: Guldbrev pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/GULD/model_inputs.yaml
+  - source_id: GULD-YE2025
+    type: company_pdf
+    title: Guldbrev Holding Bokslutskommuniké 2025
+    url: https://storage.mfn.se/c52fb039-c4c0-4bff-9428-c1c3b2395943/guldbrev-bokslutskommunike-2025.pdf
+    retrieved: 2026-11-25
+    sha256: b315c817fe1381bded6a1cd4be3bc3faef2713130fd8bc227893b7a636440590
+  - source_id: GULD-Q3-2026
+    type: company_pdf
+    title: Guldbrev Holding Delårsrapport Q3 2026
+    url: https://storage.mfn.se/6b653f98-675a-4449-90cf-69ba4ac3ca83/guldbrev-holding-delarsrapport-q3-2026.pdf
+    retrieved: 2026-11-25
+    sha256: 6b1c85c5b9df7723cb51bd6716d0c6c17d5f21f9d3e09f2b6bb231001c8ed79e
+gates:
+- [1, Pass, "At SEK 13.8 the price is under 4 times LTM earnings and the share has fallen from SEK 22.2 in January 2026; the triage implied growth is -0.2391, so the price assumes a steep fall in profit."]
+- [2, Conditional, "Volumes follow the gold price and media attention to it, which an outsider cannot forecast; marketing spend and gross margin are the controllable drivers."]
+- [3, Conditional, "A capital-light consumer gold-purchasing model with high returns, now working in Germany, but little to stop competitors and demand that swings with gold."]
+- [4, Pass, "Candid that the Q3 margin is lower than wanted; dividends and a buyback return cash; FY2025 figures were restated in the Q3 report and the restatement is disclosed."]
+- [5, Conditional, "Net cash SEK 34.8m and a new SEK 80m overdraft facility; the main fragility is revenue tied to the gold price."]
+- [6, Pass, "Base case EPS about SEK 2.2 in 2029 on SEK 380m net sales at a 15% margin."]
+- [7, Pass, "Operating leverage about 1.7x at the current margin; volume (gold attention) is the swing factor."]
+- [8, Conditional, "Operating cash flow was -14.5 MSEK in Q3 2026, partly money transferred to Pareto under the swap; inventory is small."]
+- [9, Stop, "Weighted value about SEK 17.2 and decision price SEK 12.0 after a 30% margin, against SEK 13.8.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): 2025-2026 earnings are a gold-price boom; at normal gold attention net sales could halve, as the bear case assumes."]
+- [12, Set up, "The year-end report on 2027-03-09 shows Q4 volumes and the dividend."]
+margin_of_safety:
+  rationale: >-
+    One 30% margin on final value. Net cash limits ruin risk, but earnings depend on the gold price and media
+    attention, history is short (four fiscal years) and the company is very small.
+  drivers:
+    uncertainty: High; Q3 2026 margin fell to 15.1% from 25.3%.
+    irreversibility: Low; asset-light with net cash.
+    information_asymmetry: Moderate; customer volumes and marketing efficiency are not reported in detail.
+macro_binary_flags:
+  - variable: Gold price and media attention to it
+    type: commodity
+    treatment: Treated as a commodity driver through the bear and bull cases; not forecast in the base case.
+risks:
+  - Volumes tied to the gold price and attention to it.
+  - Margin pressure from marketing costs and lower gross margin in Germany.
+  - Short history (four fiscal years) and very small size.
+  - Competition with low entry barriers.
+facts:
+  - {name: net_sales, value: 404929, currency: SEK, unit: thousands, period: FY2025, source_id: GULD-Q3-2026, page: 1}
+  - {name: net_sales, value: 387391, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: GULD-Q3-2026, page: 1}
+  - {name: operating_margin_pct, value: 15.1, unit: units, period: Q3-2026, source_id: GULD-Q3-2026, page: 1}
+  - {name: operating_margin_pct, value: 25.3, unit: units, period: Q3-2025, source_id: GULD-Q3-2026, page: 1}
+  - {name: eps, value: 2.93, currency: SEK, unit: units, period: Q1-Q3 2026, source_id: GULD-Q3-2026, page: 1}
+  - {name: eps, value: 3.39, currency: SEK, unit: units, period: FY2025, source_id: GULD-Q3-2026, page: 1}
+  - {name: operating_cash_flow, value: -14472, currency: SEK, unit: thousands, period: Q3-2026, source_id: GULD-Q3-2026, page: 1}
+  - {name: cash, value: 43569, currency: SEK, unit: thousands, period: "2026-09-30", source_id: GULD-Q3-2026, page: 8}
+  - {name: dividends_paid, value: 42414, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: GULD-Q3-2026, page: 10}
+claims:
+  - text: The price is SEK 13.8 at the 2026-11-30 close, against SEK 22.2 at the end of January 2026.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: Q3 2026 margin was lowered by higher marketing costs and a lower gross margin as Germany becomes a larger share; volume of gold per customer was lower than in Q1 when media focus on the gold price was greatest.
+    tag: FACT
+    source_ids: [GULD-Q3-2026]
+    page: 2
+  - text: Pareto Securities bought 582,105 shares for about SEK 10.9m in Q3 2026 under the synthetic buyback, and the parent signed an SEK 80m overdraft facility.
+    tag: FACT
+    source_ids: [GULD-Q3-2026]
+    page: 1
+  - text: Net sales and earnings follow consumers' willingness to part with gold, which rises with the gold price and media attention.
+    tag: INFERENCE
+    source_ids: [GULD-Q3-2026]
+  - text: Scenario sales, margins, multiples, share count and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [GULD-RUN-2026-12-01]
+unknowns:
+  - text: Short history; only 4 fiscal years of reported figures.
+    how_to_find_out: Read the listing prospectus; follow more quarters.
+  - text: Exact share count after the synthetic buyback (shares held by Pareto under the swap).
+    how_to_find_out: Q4 2026 report share note.
+  - text: Customer volumes and marketing cost per customer.
+    how_to_find_out: Ask investor relations.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    Guldbrev's 2025-2026 profits come from a gold-price boom that drew in sellers. When attention fades, volume
+    falls and marketing has to work harder, as Q3 2026 already shows. The low multiple may be correct.
+  changes_made: Set the bear case at 35% and flagged the gold price as a commodity variable. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: operating margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 15
+  contradicts_below: 10
+  unit: '%'
+  period: quarter
+  note: 'Base case 15%; Q3 2026 was 15.1%.'
+qualitative_checks:
+- check: Volumes
+  confirms: Net sales stay near 2026 levels in Q4 and Q1
+  contradicts: Net sales fall sharply as gold attention fades
+  source_id: GULD-Q3-2026
+- check: Germany
+  confirms: German growth with improving gross margin
+  contradicts: Germany keeps diluting the margin
+  source_id: GULD-Q3-2026
+- check: Capital return
+  confirms: Dividend and buyback from operating cash flow
+  contradicts: Returns funded by the new overdraft
+  source_id: GULD-Q3-2026
+monitoring_note: >-
+  The year-end report on 2027-03-09 shows whether volumes held in Q4 and what dividend is proposed.
+triggers:
+- type: report
+  date: 2027-03-09
+- type: rerun
+  date: 2027-03-09
+- type: news
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 12.0 against SEK 13.8 on 2026-11-30. Decide whether Guldbrev goes on the
+    watchlist with a price trigger at SEK 12.0 and a rerun after the year-end report on 2027-03-09.

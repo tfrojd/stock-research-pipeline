@@ -1,0 +1,32 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported (SEK m).
+# Extracted 2026-12-01 by Claude; the owner to spot-check. FY2025 figures are the Jan-Dec 2025 column of the
+# Q3 2026 report (no year-end report was listed on MFN). Net debt includes real-estate lease liabilities.
+ticker: ATT
+borsdata_ins_id: 920
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: ATT-Q3-2026
+    type: company_pdf
+    title: Attendo AB (publ) Third quarter report 2026
+    url: https://storage.mfn.se/a/attendo/67dede4e-7881-41e0-9c6e-0b3069c70f0d/attendo_q3_2026_report.pdf
+    retrieved: 2026-12-01
+    sha256: 3de787ead1924cad5ae1beeaba3ce6a00e0b8f9d258a91a7cd6bd6069070deda
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 5.45, currency: SEK, unit: units, source_id: ATT-Q3-2026, page: 18, note: "basic, Jan-Dec 2025 column"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 813, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 18}
+  - {name: weighted_average_shares, period: FY2025, value: 149241, basis: basic, currency: null, unit: thousands, source_id: ATT-Q3-2026, page: 18}
+  - {name: revenues, period: FY2025, value: 18991, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 18}
+  - {name: operating_income, period: FY2025, value: 1772, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 18, note: "income statement EBIT; a second EBIT line on p18 shows 1,818 for Jan-Dec 2025"}
+  - {name: cash_and_equivalents, period: FY2025, value: 1269, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 22}
+  - {name: net_debt, period: FY2025, value: 15141, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 22, note: "31 Dec 2025; includes real-estate lease liabilities 13,415"}
+  - {name: earnings_per_share, period: Q3-2026, value: 2.69, currency: SEK, unit: units, source_id: ATT-Q3-2026, page: 18}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 381, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 18}
+  - {name: weighted_average_shares, period: Q3-2026, value: 141289, basis: basic, currency: null, unit: thousands, source_id: ATT-Q3-2026, page: 18}
+  - {name: revenues, period: Q3-2026, value: 4914, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 18}
+  - {name: operating_income, period: Q3-2026, value: 678, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 18}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 1108, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 22}
+  - {name: net_debt, period: Q3-2026, value: 15696, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 22, note: "includes real-estate lease liabilities 13,474"}
+  - {name: lease_liabilities, period: Q3-2026, value: 13474, currency: SEK, unit: millions, source_id: ATT-Q3-2026, page: 22, note: "lease liability real estate"}
+unknowns:
+  - {fact: Q4-2025, period: Q4-2025, note: "no year-end report listed on MFN; Q4 figures not extracted"}

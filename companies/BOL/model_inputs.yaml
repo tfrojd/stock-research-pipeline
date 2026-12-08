@@ -1,0 +1,213 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/BOL/runs/2026-12-07b/.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07b
+    type: other
+    title: Boliden full run, 2026-12-07
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: BOL
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 499.7
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07b
+forecast_year: 2029
+shares_m:
+  value: 283.962452
+  unit: millions
+  source: BOL-Q3-2026
+  note: shares, p16
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07b
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.2
+  source: FULL-RUN-2026-12-07b
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.1411
+  source: BOL-YE2025
+  note: FY2025
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  probability_rationale: 'Metal prices and rates turn against the company: demand is hit by rate and energy pressure, spot
+    treatment charges stay negative and the Odda ramp stays slow. Sales growth is zero from the FY2025 base, which still
+    leaves 2029 sales below the current run-rate of twelve-month revenues. EBIT margin is set near the weak end of the history
+    in the company input. Nexa, Laver and any tender offer are excluded. Probability: Three printed drivers point down:
+    rate and energy pressure on metal demand, spot treatment charges falling to negative levels, and a Odda ramp slower
+    than expected. Not higher because the same reports show metal prices still strong and output stable, so a full reversal
+    is not the central path. Drivers: Rate and inflation pressure (more likely, BOL-Q3-2026 p6); Negative spot TCs (more
+    likely, BOL-Q3-2026 p6); Slow Odda ramp (more likely, BOL-Q3-2026 p2). Exit P/E 11, inside its own range of 8.2 to 11.3:
+    Exit multiple sits inside the next-year range but near its p75 in the company input, because weak earnings in this case
+    are capitalised at a higher multiple than peak earnings. The next-year median of 10.1 and the current trailing 9.9 in
+    the input both sit below it, so the case assumes a higher multiple on lower earnings, not a rise above the historical
+    range.'
+  net_sales_m:
+    value: 93509.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+    note: FY2025 net sales 93,509.0 (BOL-YE2025) x (1 + 0) ^ 4
+  ebit_margin:
+    value: 0.1
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 1870.18
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 9.9
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 10.45
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 9.93
+  exit_multiple_before_cap:
+    value: 11.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 9.9
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  probability_rationale: 'Current metal prices and the Q3 run-rate stay broadly where they are, with stable output in mines
+    and smelters, Garpenberg ramping per plan and 2026 guidance otherwise unchanged. Sales grow modestly from the FY2025
+    base, EBIT margin sits near the mid-cycle level of the company input, and dividends follow the one-third policy. Nexa,
+    Laver and any tender offer are excluded. Probability: Unchanged guidance apart from Aitik, a Garpenberg ramp on plan
+    and stable output in mines and smelters point to the central path. Not higher because the same reports show the Aitik
+    grade cut, the slower Odda ramp and metal prices that can reverse, so the base is the largest single outcome but not
+    a majority. Drivers: Guidance otherwise unchanged (more likely, BOL-Q3-2026 p3); Garpenberg ramp on plan (more likely,
+    BOL-Q3-2026 p1); Stable mine and smelter output (more likely, BOL-Q3-2026 p1). Exit P/E 10, inside its own range of
+    8.2 to 11.3: Exit multiple sits inside the next-year range and close to its median of 10.1 in the company input, and
+    near the current trailing multiple of 9.9 in the input. Base earnings are neither peak nor trough, so no cyclical premium
+    or discount is applied. The series records prices paid over a short window, not fair value, so no return to a higher
+    range is assumed.'
+  net_sales_m:
+    value: 118053.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+    note: FY2025 net sales 93,509.0 (BOL-YE2025) x (1 + 0.06) ^ 4
+  ebit_margin:
+    value: 0.15
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 1770.79
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 9.9
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 11.55
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 12.13
+  exit_multiple_before_cap:
+    value: 10.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 9.9
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  probability_rationale: 'A copper price floor view and precious-metal exposure keep margins at the level of recent trailing
+    earnings, and the Rönnskär tankhouse and the Odda roaster reach full operation. Sales grow faster from the FY2025 base,
+    and the exit multiple is lower because earnings are then at peak-type levels. Nexa, Laver and any tender offer are excluded.
+    Probability: The copper floor view, the precious-metal share of gross profit and the tankhouse nearing ramp-up give
+    a route to the top margin band. Not higher because rate expectations and negative spot treatment charges, both in the
+    bear drivers, work against it, and the Odda ramp is already slower than expected. Drivers: Copper price floor view (more
+    likely, BOL-Q3-2026 p2); Precious-metal share of gross profit (more likely, BOL-YE2025 p2); Rönnskär tankhouse near
+    ramp-up (more likely, BOL-Q3-2026 p1). Exit P/E 8.5, inside its own range of 8.2 to 11.3: Exit multiple is inside the
+    next-year range, nearer its p25 than its median in the company input, because bull earnings are peak-type and a cyclical
+    company is valued at a lower multiple at peak earnings. The current trailing multiple of 9.9 in the input sits above
+    the bull multiple, so this case assumes some de-rating from today.'
+  net_sales_m:
+    value: 131995.6
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+    note: FY2025 net sales 93,509.0 (BOL-YE2025) x (1 + 0.09) ^ 4
+  ebit_margin:
+    value: 0.18
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 1583.95
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 8.5
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 12.65
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 14.55
+  exit_multiple_before_cap:
+    value: 8.5
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 9.9
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 5810.0
+  debt_m: 23576.0
+  customer_cash_m: 0
+  as_of: 2026-09-30
+  source: BOL-Q3-2026
+  note: cash p18; interest_bearing_debt_credit_noncurrent p18; interest_bearing_debt_other_noncurrent p18; interest_bearing_debt_credit_current
+    p18; interest_bearing_debt_other_current p18

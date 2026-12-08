@@ -1,0 +1,14 @@
+# Sourced corrections to Börsdata data for Hemnet (applied in memory to the corrected run).
+corrections:
+  - id: HEM-C1
+    type: override_value
+    scope: {report_type: quarter, period: Q3-2025, field: total_liabilities_and_equity, value: 2268.0, currency: SEK, unit: millions}
+    reason: >-
+      Börsdata's Q3-2025 total liabilities and equity (2,315.2m) does not equal its own total assets
+      (2,268.0m) or the sum of its own parts (equity 1,129.2 + non-current liabilities 798.2 +
+      current liabilities 340.6 = 2,268.0), failing V3. Hemnet prints total equity and liabilities
+      of SEK 2,268.0m at 30 September 2025 (interim report Q3 2026 p11, comparative column).
+    source_id: HEM-Q3-2026
+    page: 11
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

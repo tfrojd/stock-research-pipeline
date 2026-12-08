@@ -1,0 +1,192 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/ZZ B/.
+meta:
+  sources:
+  - source_id: ZZ-RUN-2026-11-26
+    type: other
+    title: Zinzino pipeline full run v1 (Claude, session), 2026-11-26
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: ZZ B
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 118.4
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: ZZ-RUN-2026-11-26
+forecast_year: 2029
+shares_m:
+  value: 40.5
+  unit: millions
+  source: ZZ-RUN-2026-11-26
+  tag: ASSUMPTION
+tax_rate:
+  value: 0.22
+  source: ZZ-RUN-2026-11-26
+  tag: ASSUMPTION
+  note: Q1-Q3 2026 tax 89.8 on profit before tax 422.2 (ZZ-Q3-2026 p21)
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.25
+  source: ZZ-RUN-2026-11-26
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.161
+  source: ZZ-Q3-2026
+  note: Q1-Q3 2026 operating profit / net sales, p21
+net_debt_m:
+  value: 0
+  unit: millions
+  source: ZZ-Q3-2026
+  note: no borrowings line, p22
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: ZZ-RUN-2026-11-26
+    tag: ASSUMPTION
+  probability_rationale: October 2026 revenue rose 1% while every European region except Central Europe fell; growth leans
+    on acquired North American networks that lap from February 2027.
+  net_sales_m:
+    value: 3000
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+    note: 2029, networks shrink about 5% a year from 2026
+  ebit_margin:
+    value: 0.1
+    source: ZZ-RUN-2026-11-26
+    note: deleverage back toward the FY2025 level and below
+  net_financial_cost_m:
+    value: 0
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+  shares_m:
+    value: 41.5
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+    note: more acquisitions paid in shares
+  exit_metric: pe
+  exit_multiple:
+    value: 9
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-06-15
+    amount_per_share: 4.0
+    tag: ASSUMPTION
+    source: ZZ-RUN-2026-11-26
+  - date: 2028-06-15
+    amount_per_share: 3.0
+    tag: ASSUMPTION
+    source: ZZ-RUN-2026-11-26
+  exit_multiple_before_cap:
+    value: 9
+    source: ZZ-RUN-2026-11-26
+  exit_multiple_cap:
+    value: 9.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: ZZ-RUN-2026-11-26
+    tag: ASSUMPTION
+  probability_rationale: The subscription base grows slowly, small acquisitions continue, and margins stay below the Q1-Q3
+    2026 level once the gross-margin tailwind from a weaker US dollar fades.
+  net_sales_m:
+    value: 4000
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+    note: 2029, about 4% a year from 2026 including small deals
+  ebit_margin:
+    value: 0.14
+    source: ZZ-RUN-2026-11-26
+  net_financial_cost_m:
+    value: -10
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+    note: interest income on cash
+  exit_metric: pe
+  exit_multiple:
+    value: 9.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-06-15
+    amount_per_share: 6.0
+    tag: ASSUMPTION
+    source: ZZ-RUN-2026-11-26
+  - date: 2028-06-15
+    amount_per_share: 6.0
+    tag: ASSUMPTION
+    source: ZZ-RUN-2026-11-26
+  exit_multiple_before_cap:
+    value: 11
+    source: ZZ-RUN-2026-11-26
+  exit_multiple_cap:
+    value: 9.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: ZZ-RUN-2026-11-26
+    tag: ASSUMPTION
+  probability_rationale: The company meets its 2026-2028 goal of at least 20% average growth through organic growth in Asia
+    plus acquisitions, and keeps the Q1-Q3 2026 margin.
+  net_sales_m:
+    value: 5300
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+    note: 2029, about 15% a year from 2026
+  ebit_margin:
+    value: 0.165
+    source: ZZ-RUN-2026-11-26
+  net_financial_cost_m:
+    value: -15
+    unit: millions
+    source: ZZ-RUN-2026-11-26
+  exit_metric: pe
+  exit_multiple:
+    value: 9.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-06-15
+    amount_per_share: 7.0
+    tag: ASSUMPTION
+    source: ZZ-RUN-2026-11-26
+  - date: 2028-06-15
+    amount_per_share: 8.0
+    tag: ASSUMPTION
+    source: ZZ-RUN-2026-11-26
+  exit_multiple_before_cap:
+    value: 14
+    source: ZZ-RUN-2026-11-26
+  exit_multiple_cap:
+    value: 9.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 1019.054
+  customer_cash_m: 640.106
+  as_of: 2026-09-30
+  source: ZZ-Q3-2026
+  note: p22; other current liabilities of 640.106 (such as commissions and earn-outs, not itemised) are treated as a claim
+    on the cash (ASSUMPTION)

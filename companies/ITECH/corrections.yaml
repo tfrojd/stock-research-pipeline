@@ -1,0 +1,15 @@
+# Sourced corrections to Börsdata data for I-Tech (applied in memory to the corrected run).
+corrections:
+  - id: ITECH-C1
+    type: downgrade_to_warning
+    scope: {check: V3, periods: [Q4-2025]}
+    reason: >-
+      I-Tech prints EPS with one decimal only. Its Q4-2025 result per share is 0.5 on 11,997,777
+      average outstanding shares (year-end report 2025 p11), and its Q4-2025 net result is
+      6,383 TSEK (p7), which is 0.53 per share. Börsdata holds the printed 0.5, so EPS x shares
+      (6.0m) misses profit (6.4m) by rounding in the company's own figures. No override is made
+      because no unrounded EPS is printed. Kept visible as a warning.
+    source_id: ITECH-YE2025
+    page: 11
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

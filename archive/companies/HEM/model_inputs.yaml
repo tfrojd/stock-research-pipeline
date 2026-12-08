@@ -1,0 +1,70 @@
+# Hemnet scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). Company facts used (HEM-Q3-2026 p1): LTM net sales 1,268.5 MSEK, LTM operating profit 464.0 MSEK,
+# LTM EPS SEK 3.81, paid listings -29.6% and ARPL +9.2% in Q3 2026, restructuring savings SEK 80-85m a year;
+# net debt 717.5 MSEK (p17); 89,436,236 shares outstanding (p15); dividend SEK 1.90 for 2025 (HEM-YE2025 p1).
+meta:
+  sources:
+    - source_id: HEM-RUN-2026-12-01
+      type: other
+      title: Hemnet pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: HEM
+analysis_date: {value: 2026-12-01, source: HEM-RUN-2026-12-01}
+price: {value: 50.65, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+required_return: {value: 0.10, source: HEM-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: HEM-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 88.5, unit: millions, source: HEM-RUN-2026-12-01, note: "89.4m outstanding; buyback paused in September 2026"}
+tax_rate: {value: 0.206, source: HEM-RUN-2026-12-01, tag: ASSUMPTION}
+margin_of_safety: {value: 0.30, source: HEM-RUN-2026-12-01}
+rounding_step: 0.5
+base_scenario: base
+incremental_margin: {value: 0.80, source: HEM-RUN-2026-12-01, tag: ASSUMPTION, note: "platform costs are mostly fixed"}
+current_ebit_margin: {value: 0.366, source: HEM-Q3-2026, note: "LTM operating profit 464.0 / net sales 1,268.5, p1"}
+net_debt_m: {value: 717.5, unit: millions, source: HEM-Q3-2026, note: "p17"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.35, source: HEM-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Agents keep moving listings to Booli, Boneo and their own sites; free listings cannibalise paid ones and
+      Hemnet's pricing power erodes.
+    net_sales_m: {value: 900, unit: millions, source: HEM-RUN-2026-12-01}
+    ebit_margin: {value: 0.30, source: HEM-RUN-2026-12-01}
+    net_financial_cost_m: {value: 35, unit: millions, source: HEM-RUN-2026-12-01}
+    shares_m: {value: 89.4, unit: millions, source: HEM-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 12, source: HEM-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.0, tag: ASSUMPTION, source: HEM-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.0, tag: ASSUMPTION, source: HEM-RUN-2026-12-01}
+  - name: base
+    probability: {value: 0.45, source: HEM-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      The complete-inventory strategy keeps buyers on Hemnet, paid listings stabilise at a lower level, ARPL
+      keeps rising, and the SEK 80-85m restructuring lifts the margin.
+    net_sales_m: {value: 1300, unit: millions, source: HEM-RUN-2026-12-01}
+    ebit_margin: {value: 0.42, source: HEM-RUN-2026-12-01}
+    net_financial_cost_m: {value: 30, unit: millions, source: HEM-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 15, source: HEM-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.9, tag: ASSUMPTION, source: HEM-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 2.1, tag: ASSUMPTION, source: HEM-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: HEM-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Full market coverage restores Hemnet's position, the property market recovers, and premium products and
+      B2B (banks, new construction) grow.
+    net_sales_m: {value: 1650, unit: millions, source: HEM-RUN-2026-12-01}
+    ebit_margin: {value: 0.50, source: HEM-RUN-2026-12-01}
+    net_financial_cost_m: {value: 25, unit: millions, source: HEM-RUN-2026-12-01}
+    shares_m: {value: 87, unit: millions, source: HEM-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 18, source: HEM-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 2.3, tag: ASSUMPTION, source: HEM-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 2.8, tag: ASSUMPTION, source: HEM-RUN-2026-12-01}

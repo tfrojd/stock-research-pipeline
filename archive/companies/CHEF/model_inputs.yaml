@@ -1,0 +1,70 @@
+# Cheffelo scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). Company facts used (CHEF-Q3-2026): net sales LTM 1,317,466 TSEK, EBIT LTM 117,106 TSEK (8.9%), EPS
+# LTM SEK 6.65, active customers 77.5 thousand (-9.0%) (p1); targets: net sales CAGR 7-9%, above SEK 1.5bn in 2028,
+# EBIT margin about 7-9% (p6); dividend policy at least 50% of operating cash flow less capex and lease
+# amortisation (p8); cash 155,827 TSEK, bank debt 3,381 TSEK (p14-15); 13,020,424 shares (p13); dividend SEK 7.05
+# for 2025 (CHEF-YE2025 p1, p3).
+meta:
+  sources:
+    - source_id: CHEF-RUN-2026-12-01
+      type: other
+      title: Cheffelo pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: CHEF
+analysis_date: {value: 2026-12-01, source: CHEF-RUN-2026-12-01}
+price: {value: 80.5, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+required_return: {value: 0.10, source: CHEF-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: CHEF-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 13.02, unit: millions, source: CHEF-Q3-2026, note: "weighted average Q3 2026, p13"}
+tax_rate: {value: 0.21, source: CHEF-RUN-2026-12-01, tag: ASSUMPTION}
+margin_of_safety: {value: 0.25, source: CHEF-RUN-2026-12-01}
+rounding_step: 0.5
+base_scenario: base
+incremental_margin: {value: 0.20, source: CHEF-RUN-2026-12-01, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.089, source: CHEF-Q3-2026, note: "LTM EBIT margin, p1"}
+net_debt_m: {value: -152, unit: millions, source: CHEF-Q3-2026, note: "cash 155.8 less bank debt 3.4, excluding leases 69.1"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.30, source: CHEF-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Active customers keep falling as in Q3 2026 (-9.0%), growth comes only from order value, and marketing
+      spend rises to defend volumes; the EBIT margin falls back towards 2025's 6.2%.
+    net_sales_m: {value: 1250, unit: millions, source: CHEF-RUN-2026-12-01}
+    ebit_margin: {value: 0.05, source: CHEF-RUN-2026-12-01}
+    net_financial_cost_m: {value: 0, unit: millions, source: CHEF-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 10, source: CHEF-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 4.0, tag: ASSUMPTION, source: CHEF-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 3.0, tag: ASSUMPTION, source: CHEF-RUN-2026-12-01}
+  - name: base
+    probability: {value: 0.50, source: CHEF-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Growth of about 4-5% a year, below the 7-9% target, reaches about SEK 1.5bn in 2029; the EBIT margin stays
+      at about 8%, inside the 7-9% target.
+    net_sales_m: {value: 1500, unit: millions, source: CHEF-RUN-2026-12-01}
+    ebit_margin: {value: 0.08, source: CHEF-RUN-2026-12-01}
+    net_financial_cost_m: {value: 0, unit: millions, source: CHEF-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 12, source: CHEF-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 6.5, tag: ASSUMPTION, source: CHEF-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 7.0, tag: ASSUMPTION, source: CHEF-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: CHEF-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Conversion fixes restore customer acquisition, Finland adds growth and the 7-9% growth target is met with a
+      margin near 9.5%.
+    net_sales_m: {value: 1700, unit: millions, source: CHEF-RUN-2026-12-01}
+    ebit_margin: {value: 0.095, source: CHEF-RUN-2026-12-01}
+    net_financial_cost_m: {value: 0, unit: millions, source: CHEF-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 14, source: CHEF-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 7.0, tag: ASSUMPTION, source: CHEF-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 8.0, tag: ASSUMPTION, source: CHEF-RUN-2026-12-01}

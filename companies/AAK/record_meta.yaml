@@ -1,0 +1,252 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/AAK/.
+instrument:
+  name: AAK
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, AAK, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: AAK-RUN-2026-12-01
+  type: other
+  title: AAK pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/AAK/model_inputs.yaml
+- source_id: AAK-YE2025
+  type: company_pdf
+  title: AAK AB Interim report for the fourth quarter and year-end report 2025
+  url: https://storage.mfn.se/050d3c02-0329-45f8-a9bc-8af22bfba3d6/aak-interim-report-q4-2025.pdf
+  retrieved: 2026-12-01
+  sha256: 5ab17d2093db54e00249b2cf4afa28f37c2964da1155e24f1d2cf0aedc1c5d1e
+- source_id: AAK-Q3-2026
+  type: company_pdf
+  title: AAK AB Interim report for the third quarter 2026
+  url: https://storage.mfn.se/46b85c4c-a56a-40c3-9b38-d9b4ee246267/aak-interim-report-q3-2026.pdf
+  retrieved: 2026-12-01
+  sha256: ec597ed8b4e0547213ee347cbd403a4714435cc03f77c34b7683789cb1d7723f
+- source_id: WEB-INVESTING-AAK-Q2-2026
+  type: web
+  title: Investing.com, AAK falls 11% after Q2 profit miss on Food Ingredients price pressure
+  url: https://www.investing.com/news/earnings/aak-falls-11-after-q2-profit-miss-on-food-ingredients-price-pressure-4797667
+  retrieved: 2026-12-01
+- source_id: RERUN-2026-12-08
+  type: other
+  title: AAK rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - The price fell from SEK 263.8 (2025-12-30) to SEK 169.8 (2026-11-30), about 12.9 times FY2025 EPS of SEK 13.21; the
+    price may assume a lasting fall in profit per kilo. (Written 2026-12-01, at SEK 169.8 and a 10% required return.)
+- - 2
+  - Conditional
+  - The driver is operating profit per kilo (SEK 2.27 in Q3 2026 against 2.47) times volume; the pace of margin normalisation
+    in Chocolate & Confectionery Fats cannot be judged from outside.
+- - 3
+  - Pass
+  - Co-development with customers and specialty fats give some pricing power; profit per kilo is still high by AAK's own
+    history but falling in all three business areas.
+- - 4
+  - Pass
+  - Management states that Q3 2026 fell short of the progress it aimed for and keeps the 10% EBIT growth target; capital
+    returns via a SEK 3bn three-year buyback and an extraordinary dividend.
+- - 5
+  - Pass
+  - Net debt SEK 3.1bn including leases against EBIT of about SEK 4.8bn; raw-material price swings are passed through with
+    a lag.
+- - 6
+  - Pass
+  - Base case EPS about SEK 15.0 in 2029 on volume about 2,100 kMT and profit per kilo about SEK 2.4.
+- - 7
+  - Pass
+  - Each SEK 0.1 of profit per kilo is about SEK 210m of EBIT, about 4% of base EBIT; operating leverage is moderate.
+- - 8
+  - Pass
+  - Operating cash flow SEK 3,972m in Q1-Q3 2026, close to profit; items affecting comparability are small.
+- - 9
+  - Stop
+  - Weighted value about SEK 178.7 and decision price SEK 152.0 after a 15% margin, against SEK 176.9.
+  - valuation
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities.
+    Its case against: The base case needs three things to go right together: profit per kilo has to recover, volumes have
+    to grow, and the market has to pay a higher multiple. The cited pages show none of these under way. Operating profit
+    per kilo was SEK 2.27 in Q3 2026 against 2.47 a year earlier, and it fell in all three business areas. The base case
+    needs about SEK 2.4. The trend is worsening: nine-month operating profit fell 1 percent at fixed exchange rates, while
+    Q3 fell 8 percent despite a positive currency effect. Volumes were flat in 2026 after an underlying 3 percent fall in
+    2025, yet the base case assumes about 1.5% growth a year. Management describes the Chocolate & Confectionery Fats decline
+    as a normalisation of previously favourable conditions, which suggests the earlier level was the exception. ROCE excluding
+    items affecting comparability has slid from 22.4 to 20.9 to 19.1 percent. Against this, the record lifts the P/E from
+    about 12.9 to 16 and shrinks the share count. If profit per kilo settles near the Q3 level and the multiple stays where
+    it is, most of the gap between the weighted value and the price disappears.'
+- - 12
+  - Set up
+  - The Q4 report on 2027-02-05 shows profit per kilo and the 2026 dividend proposal.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 25%.
+  drivers:
+    uncertainty: Moderate; profit per kilo down 8% in Q3 2026.
+    irreversibility: Low; net debt about 0.7 times EBIT.
+    information_asymmetry: Low; volumes and profit per kilo are reported by business area every quarter.
+macro_binary_flags:
+- variable: Raw-material prices (shea, cocoa, vegetable oils) and chocolate demand
+  type: commodity
+  treatment: Covered through the bear and bull profit-per-kilo assumptions; not forecast separately.
+risks:
+- Continued normalisation of Chocolate & Confectionery Fats margins as chocolate consumption falls.
+- Price pressure in Food Ingredients (Bakery, Dairy, Foodservice).
+- Large food producers processing fats in house.
+facts:
+- name: net_sales
+  value: 46021
+  currency: SEK
+  unit: millions
+  period: FY2025
+  source_id: AAK-YE2025
+  page: 12
+- name: ebit
+  value: 4675
+  currency: SEK
+  unit: millions
+  period: FY2025
+  source_id: AAK-YE2025
+  page: 12
+- name: eps
+  value: 13.21
+  currency: SEK
+  unit: units
+  period: FY2025
+  source_id: AAK-YE2025
+  page: 12
+- name: ebit
+  value: 1154
+  currency: SEK
+  unit: millions
+  period: Q3-2026
+  source_id: AAK-Q3-2026
+  page: 12
+- name: operating_profit_per_kilo
+  value: 2.27
+  currency: SEK
+  unit: units
+  period: Q3-2026
+  source_id: AAK-Q3-2026
+  page: 2
+- name: volumes_kmt
+  value: 509
+  unit: units
+  period: Q3-2026
+  source_id: AAK-Q3-2026
+  page: 2
+- name: net_debt
+  value: 3134
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: AAK-Q3-2026
+  page: 20
+- name: dividend_per_share
+  value: 5.5
+  currency: SEK
+  unit: units
+  period: FY2025
+  source_id: AAK-YE2025
+  page: 2
+- name: extraordinary_dividend_per_share
+  value: 3.85
+  currency: SEK
+  unit: units
+  period: FY2025
+  source_id: AAK-YE2025
+  page: 2
+claims:
+- text: The price is SEK 176.9 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Operating profit per kilo fell 8% to SEK 2.27 in Q3 2026 and declined in all three business areas.
+  tag: FACT
+  source_ids:
+  - AAK-Q3-2026
+  page: 2
+- text: AAK reports a prolonged decline in chocolate consumption and a more competitive pricing environment in Chocolate
+    & Confectionery Fats.
+  tag: FACT
+  source_ids:
+  - AAK-Q3-2026
+  page: 3
+- text: The share fell about 11% after the Q2 2026 report, which missed estimates on Food Ingredients price pressure.
+  tag: FACT
+  source_ids:
+  - WEB-INVESTING-AAK-Q2-2026
+- text: The fall in the price reflects expectations of a lasting lower profit per kilo rather than a balance-sheet problem.
+  tag: INFERENCE
+  source_ids:
+  - AAK-Q3-2026
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, multiples, share counts and dividends are Claude's estimates.
+  tag: ASSUMPTION
+  source_ids:
+  - AAK-RUN-2026-12-01
+- text: No net cash is added to the value. Net debt (SEK 3
+  tag: INFERENCE
+  source_ids:
+  - RERUN-2026-12-08
+- text: No exit P/E above 13 is used. The current P/E is 13.0, and the median of its own history is 19.3.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Weighted average share count used for EPS (only the period-end count is printed).
+  how_to_find_out: Annual report 2025, EPS note; ask investor relations.
+- text: Whether extraordinary dividends will be repeated after 2025.
+  how_to_find_out: Q4 2026 report on 2027-02-05.
+- text: Profit per kilo by customer segment within Chocolate & Confectionery Fats.
+  how_to_find_out: Capital-markets day material.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 10.5
+  contradicts_below: 9.5
+  unit: '%'
+  period: r12
+  note: Base case 10.7%; LTM about 10.4% at Q3 2026.
+qualitative_checks:
+- check: Operating profit per kilo
+  confirms: Stabilises at or above SEK 2.3
+  contradicts: Falls below SEK 2.2 for two quarters
+  source_id: AAK-Q3-2026
+- check: Volumes
+  confirms: Volume growth of 1-2% a year
+  contradicts: Volumes fall in Chocolate & Confectionery Fats and Food Ingredients
+  source_id: AAK-Q3-2026
+- check: Capital returns
+  confirms: The SEK 1bn yearly buyback continues
+  contradicts: The buyback is paused
+  source_id: AAK-YE2025
+monitoring_note: The Q4 report on 2027-02-05 shows full-year profit per kilo and the 2026 dividend and buyback plan.
+triggers:
+- type: report
+  date: 2027-02-05
+- type: rerun
+  date: 2027-02-05
+decision:
+  question_for_owner: 'Step 9 stopped: decision price SEK 152.0 against SEK 176.9 on 2026-12-04. Decide whether AAK is on
+    the watchlist with a price trigger at SEK 152.0 and a rerun after the report on 2027-02-05.'
+carried_from: 2026-12-01

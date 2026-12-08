@@ -1,0 +1,229 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/NELLY/.
+instrument:
+  name: Nelly Group
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 48
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Nelly Group, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: NELLY-RUN-2026-12-01
+  type: other
+  title: Nelly pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/NELLY/model_inputs.yaml
+- source_id: NELLY-YE2025
+  type: company_pdf
+  title: Nelly Group AB (publ) Year-end report 2025
+  url: https://storage.mfn.se/4e891e44-d495-4d9a-8809-c3409b3d6556/nelly-group-q4-2025-eng-final.pdf
+  retrieved: 2026-12-01
+  sha256: 50bef854b99f45a2c3a74279bf38567e82b9ce60e14c031cf6fa56edb736360f
+- source_id: NELLY-Q3-2026
+  type: company_pdf
+  title: Nelly Group AB (publ) Interim report for the third quarter of 2026
+  url: https://storage.mfn.se/e4f68dd5-715c-4de6-b785-ee5baf7dfa95/nelly-group-q3-2026-eng-final.pdf
+  retrieved: 2026-12-01
+  sha256: 38033ca7db32adcd1ff7dafc56670b0d87e026b57826269a01ea235d0879c68c
+- source_id: WEB-PLACERA-NELLY-Q1-2026
+  type: web
+  title: Placera, Nelly rasar 40% på rapport (2026-04-28)
+  url: https://www.placera.se/nyheter/nelly-rasar-40-pa-rapport-inte-relevant-nog-for-kunderna-2026-04-28
+  retrieved: 2026-12-01
+- source_id: RERUN-2026-12-08
+  type: other
+  title: Nelly Group rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - The price fell from SEK 134.0 (2026-01-30) to SEK 30.1 (2026-11-30), about 7.3 times R12 EPS of SEK 4.14 (which includes
+    a tax credit); the price may be wrong if 2026 is a trough. (Written 2026-12-01, at SEK 30.10 and a 10% required return.)
+- - 2
+  - Conditional
+  - Drivers are assortment fit, discounting and marketing cost; fashion relevance cannot be judged reliably from outside.
+- - 3
+  - Conditional
+  - Gross margin about 55% and a rising own-brand share, but low switching costs in online fashion; customers found the
+    assortment less relevant in 2026.
+- - 4
+  - Conditional
+  - The CEO states the effects of the assortment work are not yet evident; both the CEO and the CFO are leaving (CEO by
+    2027-02-05).
+- - 5
+  - Pass
+  - Net cash SEK 221m with unused credit facilities; lease liabilities SEK 286m.
+- - 6
+  - Pass
+  - Base case EPS about SEK 3.6 in 2029 on SEK 1.38bn net revenue at a 10% operating margin.
+- - 7
+  - Pass
+  - Each 1 point of operating margin is about SEK 14m of EBIT, about 10% of base EBIT; operating leverage on gross margin
+    is high.
+- - 8
+  - Conditional
+  - Q3 2026 operating cash flow was SEK -30.1m on seasonal stock build; R12 profit includes a tax credit from the deferred
+    tax asset (SEK 80.4m).
+- - 9
+  - Stop
+  - Weighted value about SEK 27.14 and decision price SEK 23.00 after a 15% margin, against SEK 29.60.
+  - valuation
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities.
+    Its case against: The record treats 2026 as an assortment and discounting problem that a better range can fix. The income
+    statement points to costs. In 9M 2026 the gross margin rose to 54.9% (54.4%) and gross profit rose to SEK 495.6m (486.0m),
+    yet operating profit fell to SEK 82.7m (118.6m). Administrative and other operating expenses grew to SEK 207.7m (175.6m)
+    while net revenue grew 1.1%. Marketing and warehousing costs also rose. In Q3, net revenue growth of 10.3% still came
+    with lower operating profit, SEK 42.4m (43.3m). Growth is therefore not yet turning into profit. The base case needs
+    a 10% operating margin at exit, above the 9.2% earned in 9M 2026. Its anchor, the R12 margin of 10.2%, still includes
+    Q4 2025, a quarter from before the 2026 decline. The CEO and the CFO, who would normally lead a cost reset, are both
+    leaving. A new CEO may spend more before spending less. If the higher cost level is permanent, the base margin is too
+    high, and the low multiple of R12 EPS reflects earnings that are still falling, not a trough.'
+- - 12
+  - Set up
+  - The Q4 report on 2027-02-04 and the new CEO's first statements.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 30%.
+  drivers:
+    uncertainty: High; 9M 2026 operating margin 9.2% against 13.3%.
+    irreversibility: Low; net cash and no bank debt.
+    information_asymmetry: Moderate; assortment performance is visible only with a lag.
+macro_binary_flags: []
+risks:
+- Assortment and fashion relevance (net revenue fell in Q1 and Q2 2026).
+- CEO and CFO departures.
+- Discounting and marketing cost to defend sales.
+facts:
+- name: net_revenue_r12
+  value: 1273.1
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: NELLY-Q3-2026
+  page: 10
+- name: operating_profit_r12
+  value: 130.5
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: NELLY-Q3-2026
+  page: 10
+- name: eps_r12
+  value: 4.14
+  currency: SEK
+  unit: units
+  period: Oct 2025-Sep 2026
+  source_id: NELLY-Q3-2026
+  page: 10
+- name: profit_before_tax_r12
+  value: 120.4
+  currency: SEK
+  unit: millions
+  period: Oct 2025-Sep 2026
+  source_id: NELLY-Q3-2026
+  page: 10
+- name: shares_outstanding_m
+  value: 29.3
+  unit: millions
+  period: '2026-09-30'
+  source_id: NELLY-Q3-2026
+  page: 10
+- name: cash_and_equivalents
+  value: 221.4
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: NELLY-Q3-2026
+  page: 2
+- name: deferred_tax_asset
+  value: 80.4
+  currency: SEK
+  unit: millions
+  period: '2026-09-30'
+  source_id: NELLY-Q3-2026
+  page: 11
+claims:
+- text: The price is SEK 29.6 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: The share fell about 40% on the Q1 2026 report day (2026-04-28).
+  tag: FACT
+  source_ids:
+  - WEB-PLACERA-NELLY-Q1-2026
+- text: Q3 2026 net revenue grew 10.3% to SEK 313.1m; the gross margin fell to 56.5% (56.8%) mainly from more promotions.
+  tag: FACT
+  source_ids:
+  - NELLY-Q3-2026
+  page: 2
+- text: The CEO will step down by 5 February 2027 at the latest and the CFO is leaving after a six-month notice period.
+  tag: FACT
+  source_ids:
+  - NELLY-Q3-2026
+  page: 2
+- text: Scenario sales, margins, multiples, share counts and dividends are Claude's estimates.
+  tag: ASSUMPTION
+  source_ids:
+  - NELLY-RUN-2026-12-01
+- text: 'Net cash of SEK 7.56 a share is added to each scenario''s present value: cash 221.4m less debt 0.0m and cash owed
+    to others 0.0m (SEK, 2026-09-30).'
+  tag: INFERENCE
+  source_ids:
+  - NELLY-Q3-2026
+- text: No exit P/E above 6.4 is used. The current P/E is 7.1, and the median of its own history is 6.4.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Who the new CEO will be and whether the strategy changes.
+  how_to_find_out: Company press releases; Q4 report on 2027-02-04.
+- text: How long the deferred tax asset keeps reported tax low.
+  how_to_find_out: Annual report 2025, Note 4 and tax loss carry-forwards.
+- text: Whether a dividend will be proposed for 2026.
+  how_to_find_out: Q4 report on 2027-02-04.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: Operating margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 9.5
+  contradicts_below: 7
+  unit: '%'
+  period: r12
+  note: Base case 10%; R12 operating margin 10.2% at Q3 2026.
+qualitative_checks:
+- check: Gross margin
+  confirms: Gross margin at or above the prior year with less discounting
+  contradicts: Gross margin falls on heavier promotions
+  source_id: NELLY-Q3-2026
+- check: Net revenue
+  confirms: Growth continues after Q3 2026 (+10.3%)
+  contradicts: Net revenue falls again year on year
+  source_id: NELLY-Q3-2026
+- check: Leadership
+  confirms: New CEO keeps cost discipline and assortment work
+  contradicts: New strategy with higher costs
+  source_id: NELLY-Q3-2026
+monitoring_note: The Q4 report on 2027-02-04 shows the full-year margin, any dividend proposal and the CEO succession.
+triggers:
+- type: report
+  date: 2027-02-04
+- type: rerun
+  date: 2027-02-04
+decision:
+  question_for_owner: 'Step 9 stopped: decision price SEK 23.00 against SEK 29.60 on 2026-12-04. Decide whether Nelly Group
+    is on the watchlist with a price trigger at SEK 23.00 and a rerun after the report on 2027-02-04.'
+carried_from: 2026-12-01

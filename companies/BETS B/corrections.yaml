@@ -1,0 +1,14 @@
+# Sourced corrections to Börsdata data for Betsson (applied in memory to the corrected run).
+corrections:
+  - id: BETS-C1
+    type: relabel_currency
+    scope: {from: EUR, to: SEK, report_types: [year, r12, quarter], periods: all}
+    reason: >-
+      Börsdata labels Betsson's report values EUR, but they are SEK: raw V1 finds Börsdata/company
+      ratios of 10.83 SEK per EUR (FY2025, Q4-2025) and 11.34 (Q3-2026), identical on EPS and on
+      profit attributable to the parent. Betsson reports in EUR (year-end report 2025 p1 and p16).
+    source_id: BETS-YE2025
+    page: 16
+    also_sources: [BETS-Q3-2026]
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

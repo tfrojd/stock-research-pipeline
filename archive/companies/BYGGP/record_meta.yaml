@@ -1,0 +1,133 @@
+# Byggpartner record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Byggpartner
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 1379
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Byggpartner, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: BYGGP-RUN-2026-12-01
+    type: other
+    title: Byggpartner pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/BYGGP/model_inputs.yaml
+  - source_id: BYGGP-YE2025
+    type: company_pdf
+    title: Byggpartnergruppen Bokslutskommuniké januari-december 2025 (kvartalsrapport Q4 2025)
+    url: https://storage.mfn.se/4d64ef65-d969-48bc-ab5a-c577b31926cd/kvartalsrapport-q4-2025.pdf
+    retrieved: 2026-11-25
+    sha256: 8587c54d7bfd707a7c5b4a07c7517aa3e27e6d35d8b9ffb2eb2d1638fd23f801
+  - source_id: BYGGP-Q3-2026
+    type: company_pdf
+    title: Byggpartnergruppen Delårsrapport Q3 2026
+    url: https://storage.mfn.se/41066827-d60a-4e57-86f8-165c848703d9/kvartalsrapport-q3-2026.pdf
+    retrieved: 2026-11-25
+    sha256: 8a4b4bb5b0cd89206bbc3362709a11587dccb128b2d6860d7492db1a2c398e76
+gates:
+- [1, Pass, "At SEK 36.8 the price is about 9 times trailing earnings with net cash of SEK 336m; the triage implied growth is -0.0389 despite a record order book."]
+- [2, Conditional, "Drivers are clear (order intake, project margins), but project outcomes in fixed-price contracts cannot be judged from outside."]
+- [3, Conditional, "Regional builder with three segments and long customer relationships, but contracting has thin margins and no structural moat."]
+- [4, Pass, "Reports order intake, order book and segment margins each quarter; candid about the weak segment Flodéns."]
+- [5, Conditional, "Net cash, but contractor net cash is partly customer advances, and the group made operating losses in 2022 and 2023."]
+- [6, Pass, "Base case EPS about SEK 4.4 in 2029 on SEK 7.0bn net sales at a 3.5% margin."]
+- [7, Conditional, "A 1 pt change in margin moves base EPS by about 28%; project margin is the key sensitivity."]
+- [8, Conditional, "Strong cash flow in 2026 rests partly on working capital from a growing order book, which reverses when growth slows."]
+- [9, Stop, "Weighted value about SEK 35.6 and decision price SEK 25.0 after a 30% margin, against SEK 36.8.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): a record order book booked in a competitive market can carry thin or negative margins, as 2022-2023 showed."]
+- [12, Set up, "The year-end report on 2027-02-11 shows Q4 margins and the dividend."]
+margin_of_safety:
+  rationale: >-
+    One 30% margin on final value. Thin contracting margins mean small project errors swing profit, and the
+    group made losses only three years ago.
+  drivers:
+    uncertainty: Moderate; margins have improved but are thin.
+    irreversibility: Moderate; project losses are realised over long contracts.
+    information_asymmetry: Moderate; project-level margins are not disclosed.
+macro_binary_flags: []
+risks:
+  - Fixed-price project risk in a record order book.
+  - Housing and construction cycle in central Sweden.
+  - Net cash supported by customer advances.
+  - Losses in 2022 and 2023.
+facts:
+  - {name: order_book, value: 7241, currency: SEK, unit: millions, period: "2026-09-30", source_id: BYGGP-Q3-2026, page: 1}
+  - {name: order_intake, value: 7234, currency: SEK, unit: millions, period: Q1-Q3 2026, source_id: BYGGP-Q3-2026, page: 1}
+  - {name: net_sales, value: 4532, currency: SEK, unit: millions, period: Q1-Q3 2026, source_id: BYGGP-Q3-2026, page: 1}
+  - {name: net_cash, value: 336, currency: SEK, unit: millions, period: "2026-09-30", source_id: BYGGP-Q3-2026, page: 1}
+  - {name: eps, value: 3.00, currency: SEK, unit: units, period: Q1-Q3 2026, source_id: BYGGP-Q3-2026, page: 1}
+  - {name: eps, value: 2.78, currency: SEK, unit: units, period: FY2025, source_id: BYGGP-YE2025, page: 13}
+  - {name: dividend_per_share, value: 0.75, currency: SEK, unit: units, period: FY2025, source_id: BYGGP-YE2025, page: 2}
+  - {name: shares, value: 45342434, unit: units, period: Q3-2026, source_id: BYGGP-Q3-2026, page: 12}
+claims:
+  - text: The price is SEK 36.8 at the 2026-11-30 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: The order book rose to about SEK 7.2bn, an increase of 60% since year-end 2025, with large projects in all three segments.
+    tag: FACT
+    source_ids: [BYGGP-Q3-2026]
+    page: 2
+  - text: The ByggPartner segment's EBITA margin was 5.2% (4.8%) in Q3 2026; Flodéns improved but remains at a low margin.
+    tag: FACT
+    source_ids: [BYGGP-Q3-2026]
+    page: 2
+  - text: Part of the net cash is customer advances tied to the order book.
+    tag: INFERENCE
+    source_ids: [BYGGP-Q3-2026]
+  - text: Scenario sales, margins, multiples and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [BYGGP-RUN-2026-12-01]
+unknowns:
+  - text: Margins on the large projects in the order book.
+    how_to_find_out: Not disclosed; watch segment margins quarter by quarter.
+  - text: Share of net cash that is customer advances.
+    how_to_find_out: Balance-sheet note on contract liabilities in the annual report.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    Construction booms in order intake are often bought with thin margins. Byggpartner lost money in 2022-2023 and
+    has since tripled its order book; if a few projects slip, the low P/E is deserved.
+  changes_made: Kept a 30% bear weight and a 30% margin. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 3.5
+  contradicts_below: 2
+  unit: '%'
+  period: r12
+  note: 'LTM EBIT margin at Q3 2026 was about 3.7%.'
+qualitative_checks:
+- check: Project margins
+  confirms: Segment margins stay steady as large projects start
+  contradicts: Write-downs on projects
+  source_id: BYGGP-Q3-2026
+- check: Order book
+  confirms: Order intake keeps the book above SEK 6bn
+  contradicts: Order book shrinks quickly
+  source_id: BYGGP-Q3-2026
+- check: Cash
+  confirms: Net cash holds as the order book is worked off
+  contradicts: Net cash falls sharply as advances unwind
+  source_id: BYGGP-Q3-2026
+monitoring_note: >-
+  The year-end report on 2027-02-11 shows Q4 margins and the first effects of the large new projects.
+triggers:
+- type: report
+  date: 2027-02-11
+- type: rerun
+  date: 2027-02-11
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 25.0 against SEK 36.8 on 2026-11-30. Decide whether Byggpartner goes on the
+    watchlist with a price trigger at SEK 25.0 and a rerun after the year-end report on 2027-02-11.

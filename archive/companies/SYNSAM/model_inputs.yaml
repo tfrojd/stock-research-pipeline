@@ -1,0 +1,71 @@
+# Synsam scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). Company facts used (SYNSAM-Q3-2026): net sales LTM 7,509 MSEK (p2), EBIT Q3 2026 231 MSEK (12.0%),
+# organic growth 7.6%, about 945,000 subscription customers (p3); net financial items 2025 -272 MSEK
+# (income 321, expenses -593, p21); net debt 3,205 MSEK (p29); average shares 141,308,404 in Q3 2026 (p29);
+# dividend SEK 2.60 for 2025 paid as 256 MSEK in 2026 (p22, SYNSAM-YE2025 p2).
+meta:
+  sources:
+    - source_id: SYNSAM-RUN-2026-12-01
+      type: other
+      title: Synsam pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: SYNSAM
+analysis_date: {value: 2026-12-01, source: SYNSAM-RUN-2026-12-01}
+price: {value: 58.8, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+required_return: {value: 0.10, source: SYNSAM-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: SYNSAM-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 138, unit: millions, source: SYNSAM-RUN-2026-12-01, note: "141.3m less buybacks (ASSUMPTION)"}
+tax_rate: {value: 0.21, source: SYNSAM-RUN-2026-12-01, tag: ASSUMPTION}
+margin_of_safety: {value: 0.25, source: SYNSAM-RUN-2026-12-01}
+rounding_step: 0.5
+base_scenario: base
+incremental_margin: {value: 0.25, source: SYNSAM-RUN-2026-12-01, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.123, source: SYNSAM-RUN-2026-12-01, tag: ASSUMPTION, note: "LTM EBIT about 921 on net sales 7,509"}
+net_debt_m: {value: 2712, unit: millions, source: SYNSAM-Q3-2026, note: "loans from financial institutions, p22"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.25, source: SYNSAM-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Intense competition in Denmark and Finland and a shrinking Swedish optical market cap growth; margins fall
+      as new stores mature slowly.
+    net_sales_m: {value: 7800, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    ebit_margin: {value: 0.095, source: SYNSAM-RUN-2026-12-01}
+    net_financial_cost_m: {value: 300, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    shares_m: {value: 141, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 11, source: SYNSAM-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.5, tag: ASSUMPTION, source: SYNSAM-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.2, tag: ASSUMPTION, source: SYNSAM-RUN-2026-12-01}
+  - name: base
+    probability: {value: 0.55, source: SYNSAM-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      The subscription base keeps growing about 7% a year, the 2024-2026 store openings mature, and the EBIT
+      margin stays near the LTM level.
+    net_sales_m: {value: 9000, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    ebit_margin: {value: 0.125, source: SYNSAM-RUN-2026-12-01}
+    net_financial_cost_m: {value: 280, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 15, source: SYNSAM-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 2.8, tag: ASSUMPTION, source: SYNSAM-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 3.0, tag: ASSUMPTION, source: SYNSAM-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: SYNSAM-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Lifestyle subscriptions keep growing double digits, Denmark and Finland catch up with Sweden's margins, and
+      buybacks continue.
+    net_sales_m: {value: 9800, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    ebit_margin: {value: 0.14, source: SYNSAM-RUN-2026-12-01}
+    net_financial_cost_m: {value: 260, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    shares_m: {value: 135, unit: millions, source: SYNSAM-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 17, source: SYNSAM-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 3.0, tag: ASSUMPTION, source: SYNSAM-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 3.4, tag: ASSUMPTION, source: SYNSAM-RUN-2026-12-01}

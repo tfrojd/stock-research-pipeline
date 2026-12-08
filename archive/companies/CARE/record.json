@@ -1,0 +1,412 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "CARE-2026-11-04",
+  "instrument": {
+    "ticker": "CARE",
+    "name": "Careium",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-04",
+  "data_cutoff": "2026-11-04",
+  "price": {
+    "value": 28.1,
+    "currency": "SEK",
+    "date": "2026-11-03",
+    "source_id": "CARE-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "From the CLAUDE.md record draft; finding not transcribed."
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "From the CLAUDE.md record draft; finding not transcribed."
+    },
+    "step3": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    },
+    "step4": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-11-04",
+      "reason": "From the CLAUDE.md record draft; finding not transcribed."
+    },
+    "step6": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    },
+    "step7": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    },
+    "step8": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-04",
+      "reason": "From the CLAUDE.md record draft: no margin of safety at the run price.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    },
+    "step12": {
+      "status": "not_run",
+      "reason": "not transcribed"
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "horizon_years": 2.1574264202600957,
+      "inputs": {
+        "net_sales_m": 980.0,
+        "ebit_margin": 0.055,
+        "net_financial_cost_m": 12.0,
+        "cumulative_dividends_per_share": 0.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 1.3231578947368423,
+        "value_pv": 12.92680643839752,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "horizon_years": 2.1574264202600957,
+      "inputs": {
+        "net_sales_m": 1170.0,
+        "ebit_margin": 0.095,
+        "net_financial_cost_m": 10.0,
+        "cumulative_dividends_per_share": 1.5
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 13.0,
+      "outputs": {
+        "eps": 3.1942105263157896,
+        "value_pv": 35.168612184296755,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "horizon_years": 2.1574264202600957,
+      "inputs": {
+        "net_sales_m": 1300.0,
+        "ebit_margin": 0.12,
+        "net_financial_cost_m": 8.0,
+        "cumulative_dividends_per_share": 2.3
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 15.0,
+      "outputs": {
+        "eps": 4.673684210526316,
+        "value_pv": 59.163372877325635,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 33.295022599132764,
+    "margin_of_safety": {
+      "value": 0.25,
+      "drivers": {},
+      "rationale": "25% margin of safety, as in the run doc and the CLAUDE.md record draft; the doc's full rationale is not transcribed."
+    },
+    "decision_price": 25.0,
+    "rounding_step": 0.1,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/CARE/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 30.0% / current EBIT margin 6.5% (% change in EBIT per 1% change in sales)",
+      "value": 4.615384615384615,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 30.0% / 9.5%",
+      "value": 3.1578947368421053,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 7.7142857142857135,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 3.4736842105263164,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.034700939199209246,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.0348243945848663,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.11566979733069704,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.11608131528288723,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 33.30)",
+      "value": 33.38267034648924,
+      "unit": "SEK"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value, vega case 'tilt_up': probabilities bear/base/bull = 20%/55%/25%",
+      "value": 36.71894120837413,
+      "unit": "SEK"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value, vega case 'tilt_down': probabilities bear/base/bull = 40%/45%/15%",
+      "value": 29.871103989891395,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.018994807107971523,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 190m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.06000000000000001,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.01878398418190806,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [],
+  "facts": [],
+  "monitoring_checks": [
+    {
+      "metric": "gross margin",
+      "source_field": "gross_income / revenues",
+      "operator": ">=",
+      "threshold": 44.0,
+      "contradicts_below": 43.0,
+      "unit": "%",
+      "period": "quarter",
+      "status": "open",
+      "note": "Step 12: 'near or above 44-45%' / 'falls back toward 42-43%'; 43 is the upper end of the stated contradiction range, as in the CLAUDE.md draft"
+    },
+    {
+      "metric": "net debt",
+      "source_field": "net_debt",
+      "operator": "<",
+      "threshold": 170.0,
+      "unit": "SEK m",
+      "period": "quarter",
+      "status": "open",
+      "note": "Step 12: 'Net debt falls below SEK 170m'; no numeric contradiction threshold stated"
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Connections",
+      "confirms": "Growth stays near or above 8%",
+      "contradicts": "Growth slows without better pricing",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Recurring services",
+      "confirms": "Company separates recurring revenue from project revenue",
+      "contradicts": "Growth depends on installations",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "UK sales",
+      "confirms": "Holds up after the A2D deadline",
+      "contradicts": "Product and project sales fall sharply",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Gross margin",
+      "confirms": "Stays near or above 44–45%",
+      "contradicts": "Falls back toward 42–43%",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Operating costs",
+      "confirms": "Scale improves while the platform investment continues",
+      "contradicts": "Margin depends on delayed spending",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Cash flow",
+      "confirms": "FCF improves without help from lease receivables",
+      "contradicts": "EBITDA rises but cash lags",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Debt",
+      "confirms": "Net debt falls below SEK 170m",
+      "contradicts": "Rises without contract-driven reasons",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Contracts",
+      "confirms": "Major wins or renewals are disclosed",
+      "contradicts": "Large tender losses",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    },
+    {
+      "check": "Dividend",
+      "confirms": "Policy reflects cash generation",
+      "contradicts": "Dividend is paid while debt rises",
+      "status": "open",
+      "source_id": "CARE-RUN"
+    }
+  ],
+  "monitoring_note": "The February 11, 2027 report is the next test. It matters because Q4 2025 was a very weak comparison, so strong growth alone will prove little. Also watch reliability incidents. In this business, trust and service continuity are part of the moat.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-11"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-11"
+    },
+    {
+      "type": "price_below",
+      "value": 25.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "CARE-RUN",
+      "type": "other",
+      "title": "Careium manual 12-step run doc (Claude Docs), analysis 2026-11-04; model sections transcribed in companies/CARE/model_inputs.yaml",
+      "url": "https://claude.ai/artifact/TAenT7wQ1iVG8NocRD2h3x",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "Dividend schedule (equal May 2027 and May 2028 payments) is an assumption; the doc gives totals only.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "CARE-RUN"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Step results other than 1, 2, 5 and 9.",
+      "how_to_find_out": "Transcribe the run doc's step-result table."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: model decision price SEK 25.0 vs SEK 28.1 at the run. The rerun is scheduled for the report on 2027-02-11."
+  }
+}

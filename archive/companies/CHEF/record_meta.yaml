@@ -1,0 +1,135 @@
+# Cheffelo record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Cheffelo
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2119
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Cheffelo, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: CHEF-RUN-2026-12-01
+    type: other
+    title: Cheffelo pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/CHEF/model_inputs.yaml
+  - source_id: CHEF-YE2025
+    type: company_pdf
+    title: Cheffelo AB (publ) Delårsrapport för fjärde kvartalet och helåret 2025
+    url: https://storage.mfn.se/4eba787e-e25e-4a3f-a4f3-872cf03cda6f/q4-2025-cheffelo-swe.pdf
+    retrieved: 2026-12-01
+    sha256: afe8cd4a94c69ae2d47e3522400c372362630cd370ed57ddcd69de8cf65361f0
+  - source_id: CHEF-Q3-2026
+    type: company_pdf
+    title: Cheffelo AB (publ) Interim Report January-September 2026
+    url: https://storage.mfn.se/9d501f9e-a440-400c-89ca-9c31a192396e/q3-2026-cheffelo-eng.pdf
+    retrieved: 2026-12-01
+    sha256: 85b4df851e87d9fe2845f207c829f398a309af0d2bf16f74f3d857e95112f942
+gates:
+- [1, Pass, "At SEK 80.5 the price is about 12.1 times LTM EPS of SEK 6.65 after falling from SEK 121.4 (2026-07-31); the price may assume that customer losses continue."]
+- [2, Conditional, "Drivers are active customers, order value and marketing cost per new customer; whether the Q3 2026 fall in acquisitions is temporary cannot be judged yet."]
+- [3, Conditional, "Meal kits have low switching costs and high churn (cohort chart, p2); contribution margin rose to 31.5% LTM but the moat is thin."]
+- [4, Pass, "The CEO names the controllable causes of weaker acquisition (checkout rebuild, brand refresh) and keeps the stated 7-9% growth and EBIT margin targets."]
+- [5, Pass, "Net cash of about SEK 152m excluding leases; the business is small (13.0m shares) and seasonal."]
+- [6, Pass, "Base case EPS about SEK 7.3 in 2029 on SEK 1.5bn net sales at an 8% EBIT margin."]
+- [7, Pass, "Contribution margin about 31%: each SEK 100m of sales is about SEK 20m of EBIT at the assumed incremental margin; customer volume is the main lever."]
+- [8, Pass, "Operating cash flow LTM SEK 146m above EBIT of SEK 117m; few adjustments."]
+- [9, Stop, "Weighted value about SEK 78.5 and decision price SEK 59.0 after a 25% margin, against SEK 80.5.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): 2025 growth came from one-off partnerships (SAS EuroBonus) and the Norway expansion; without new channels active customers may keep shrinking."]
+- [12, Set up, "The Q4 report on 2027-02-17 shows active customers and the 2026 dividend proposal."]
+margin_of_safety:
+  rationale: >-
+    One 25% margin on final value. Net cash limits irreversible risk, but customer churn and a short record of
+    profits make outcomes wide.
+  drivers:
+    uncertainty: High; active customers -9.0% in Q3 2026.
+    irreversibility: Low; net cash.
+    information_asymmetry: Moderate; small company with limited coverage.
+macro_binary_flags: []
+risks:
+  - Falling active customers and weaker customer acquisition.
+  - Food-cost inflation and competition from grocery delivery.
+  - Small size and low trading volume.
+facts:
+  - {name: net_sales_ltm, value: 1317466, currency: SEK, unit: thousands, period: Oct 2025-Sep 2026, source_id: CHEF-Q3-2026, page: 1}
+  - {name: ebit_ltm, value: 117106, currency: SEK, unit: thousands, period: Oct 2025-Sep 2026, source_id: CHEF-Q3-2026, page: 1}
+  - {name: eps_ltm, value: 6.65, currency: SEK, unit: units, period: Oct 2025-Sep 2026, source_id: CHEF-Q3-2026, page: 1}
+  - {name: active_customers_thousands, value: 77.5, unit: units, period: Q3-2026, source_id: CHEF-Q3-2026, page: 1}
+  - {name: cash_and_equivalents, value: 155827, currency: SEK, unit: thousands, period: "2026-09-30", source_id: CHEF-Q3-2026, page: 14}
+  - {name: dividend_per_share, value: 7.05, currency: SEK, unit: units, period: FY2025, source_id: CHEF-YE2025, page: 1}
+claims:
+  - text: The price is SEK 80.5 at the 2026-11-30 close, against SEK 121.4 at the 2026-07-31 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: Q3 2026 net sales grew 3.6% in local currency; new customers acquired were 34% lower than a year earlier and active customers fell 9.0%.
+    tag: FACT
+    source_ids: [CHEF-Q3-2026]
+    page: 2
+  - text: Cheffelo targets net sales CAGR of 7-9% (above SEK 1.5bn in 2028) and a long-term EBIT margin of about 7-9%.
+    tag: FACT
+    source_ids: [CHEF-Q3-2026]
+    page: 6
+  - text: The price fall since July 2026 reflects slower growth rather than lower profitability.
+    tag: INFERENCE
+    source_ids: [CHEF-Q3-2026, BORSDATA-PRICE]
+  - text: The P/E method does not add the net cash of about SEK 11.7 a share (SEK 152m on 13.02m shares) on top of the exit value.
+    tag: ASSUMPTION
+    source_ids: [CHEF-RUN-2026-12-01]
+  - text: Scenario sales, margins, multiples and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [CHEF-RUN-2026-12-01]
+unknowns:
+  - text: Customer acquisition cost and lifetime value by market.
+    how_to_find_out: Capital-markets presentations; ask investor relations.
+  - text: Whether the Finland pilot will be scaled and at what cost.
+    how_to_find_out: Q4 2026 report on 2027-02-17.
+  - text: Short record as a listed company (fiscal years since listing) is a limit on the history used.
+    how_to_find_out: Prospectus and annual reports before listing.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    Meal kits have struggled globally once the first customer surge ends. Cheffelo's 2025 growth came from a
+    partnership and a regional expansion, and Q3 2026 shows what happens without them.
+  changes_made: Kept a 30% bear weight and a 25% margin. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 7.5
+  contradicts_below: 6
+  unit: '%'
+  period: r12
+  note: 'Base case 8%; LTM EBIT margin 8.9% at Q3 2026.'
+qualitative_checks:
+- check: Active customers
+  confirms: Active customers stop falling year on year
+  contradicts: A second quarter of decline near 9%
+  source_id: CHEF-Q3-2026
+- check: Growth target
+  confirms: Local-currency growth returns to 7-9%
+  contradicts: Growth stays below 4%
+  source_id: CHEF-Q3-2026
+- check: Dividend
+  confirms: Dividend in line with the policy
+  contradicts: Dividend cut
+  source_id: CHEF-Q3-2026
+monitoring_note: >-
+  The Q4 report on 2027-02-17 shows active customers and the 2026 dividend proposal.
+triggers:
+- type: report
+  date: 2027-02-17
+- type: rerun
+  date: 2027-02-17
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 59.0 against SEK 80.5 on 2026-11-30. Decide whether Cheffelo goes on the
+    watchlist with a price trigger at SEK 59.0 and a rerun after the Q4 report on 2027-02-17.

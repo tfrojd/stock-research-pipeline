@@ -1,0 +1,133 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "10d9b73ac078df8c5c0b5425f3257211ff1340d7ed5398e4eb25daf3146dcf68",
+  "prompt_sha256": "70a33dbc43667154a1a174527afaf3ee4328022b2301d12f8365bcf2ed4e400c",
+  "numbers_not_in_input": [
+    "11.9",
+    "5.27",
+    "4.09",
+    "19.3",
+    "17.1"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "SHOT-2026-12-01",
+    "strongest_case": "Scandic goes from net cash (interest-bearing net debt of SEK -648m) to an assumed SEK 5.7bn of net debt to acquire leased hotel operations whose revenue and profit the record lists as unknown. The base case still assumes the combined group earns a 7.5% pre-IFRS 16 EBIT margin on SEK 30bn of sales, against LTM sales of SEK 23,140m. Growth has not reliably reached the bottom line: in 2025 organic growth was 3.9 percent and occupancy rose, yet adjusted EBITDA fell to SEK 2,425m from 2,495m and EPS excluding IFRS 16 fell to 4.93 from 5.23. The LTM base is flattered by a strong summer: Q3 2026 alone gave SEK 828m of the 1,314m LTM net profit excluding IFRS 16. Total equity is SEK 3,742m beneath about SEK 45bn of lease liabilities, measured before Dalata was consolidated. If demand softens while Dalata is being integrated, rents, staff costs and new interest all fall on a thin margin. The bear case understates this, because its margin is milder than the record's own operating leverage implies. Even the base value of about SEK 95 is below the SEK 106.4 price, so the price already needs more than the base case.",
+    "challenges": [
+      {
+        "text": "The bear case is milder than the record's own sensitivity. With a 35.0% incremental margin, the -10% sales shock from a 7.5% margin already gives an EBIT margin below the bear's 5%. Bear sales of 26,000 are more than 10% below base sales of 30,000, so the bear margin should be lower still if the gap is lost demand. The bull margin of 9% is roughly in line with the same leverage, so the inconsistency flatters only the downside. If the gap instead reflects a smaller Dalata contribution, the record should say so. The bear margin should move down or be justified.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SHOT-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "The base rationale says the pre-IFRS 16 margin stays 'near the LTM level', but no fact in the record and no cited page states an LTM pre-IFRS 16 EBIT. Page 2 gives adjusted EBITDA (2,744, margin 11.9%) and net profit excluding IFRS 16 (1,314). Page 20 gives only IFRS operating profit (2,900). The 7.5% anchor may be reasonable, but it cannot be checked from the evidence supplied, and every scenario and the operating leverage figure depend on it.",
+        "tag": "FACT",
+        "source_ids": [
+          "SHOT-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The debt check confirms the thesis if net debt / adjusted EBITDA stays below 2x. The record's own net debt assumption of SEK 5.7bn is already more than two times LTM adjusted EBITDA of SEK 2,744m before any Dalata contribution. Passing therefore depends on Dalata's earnings, which the record lists as unknown. The record also gives no bridge from net debt of -648 and a price of about EUR 500m to SEK 5.7bn, so the debt figure could be wrong in either direction.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SHOT-Q3-2026",
+          "SHOT-RUN-2026-12-01"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The lease exposure is a pre-deal number. The SEK 45bn is the 30 September 2026 balance (42,163 non-current plus 2,867 current), while Dalata's operations were consolidated from 2 November. The Q4 2025 report says the carve-out separates Dalata's property business from its hotel operations, so the acquired hotels probably come with rent obligations. The record names integration and loans as deal risks but never says lease commitments are likely to rise. Their size and terms are UNKNOWN in the input.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SHOT-Q3-2026",
+          "SHOT-Q4-2025"
+        ],
+        "page": 21
+      },
+      {
+        "text": "The 35.0% incremental margin has no cited source and the reported history is unstable. In 2025 net sales rose to 22,289 from 21,959 while adjusted EBITDA fell to 2,425 from 2,495. In January-September 2026 sales rose to 17,564 from 16,713 and adjusted EBITDA rose strongly to 2,231 from 1,912. Cost inflation and timing appear to matter as much as volume. A single leverage ratio gives false precision to the sensitivity the record calls its main one.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SHOT-Q4-2025",
+          "SHOT-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Room counts and sales are on different bases. The 68,853 rooms already include Dalata hotels run under a management agreement since November 2025, and year-end 2025 already showed 68,592. Their hotel revenue is consolidated only from 2 November 2026. 'Dalata adds about a fifth to rooms' therefore describes growth already in the room count and does not support a sales figure. LTM profit may also include management fees that disappear on consolidation. The cited pages do not disclose them.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "SHOT-Q3-2026",
+          "SHOT-Q4-2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The next checkpoint is weaker than the record suggests. Step 12 says the 2027-02-17 report shows the first Dalata quarter, but consolidation began on 2 November, so it covers only part of a quarter. Q4 is also seasonally thin: Q4 2025 net profit excluding IFRS 16 was SEK 181m, against 828m in Q3 2026. The only numeric check, RevPAR growth at or above zero, will be distorted by Dalata's mix and currency unless measured like for like. It can also pass while margins fall, as in 2025.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SHOT-Q3-2026",
+          "SHOT-Q4-2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The record may also be too cautious. January-September 2026 EPS excluding IFRS 16 rose to 5.27 from 4.09, and the Q3 adjusted EBITDA margin rose to 19.3 from 17.1. Base EPS of about 7.3 is a modest step up from LTM 6.13, given an acquisition of about EUR 500m and a few percent of yearly RevPAR growth. The base also cuts the multiple to 15 from about 17 without a stated reason. If Dalata earns well above its financing cost, base EPS should move up. The evidence to settle this is missing.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SHOT-Q3-2026",
+          "SHOT-RUN-2026-12-01"
+        ],
+        "page": 2
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The combined group, including Dalata's 57 hotels, earns a 7.5% pre-IFRS 16 EBIT margin on SEK 30bn of sales in the exit year.",
+      "why_weak": "By the record's own sensitivity, one point of EBIT margin moves weighted value by almost 15%, far more than one point of required return. Yet the margin is tagged as Claude's estimate, the LTM figure it is anchored to is not on any cited page, and Dalata's revenue and profit are listed as unknown. The split between fixed and turnover-based rents, which decides how the margin behaves in a downturn, is also unknown. The assumption extends a strong LTM period for the old perimeter to a different business in Ireland and the UK.",
+      "how_to_test": "Add LTM pre-IFRS 16 EBIT as a sourced fact from the company's IFRS 16 reconciliation. Obtain Dalata's revenue, rent and EBITDA from the acquisition documents or pro forma disclosure. Then track the Other Europe segment, where Dalata is consolidated, over several quarters including a summer, and compare its margin with the old perimeter. Take the rent split from the lease note in the 2025 annual report."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_spread",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "Half the weight sits on a base case whose sales and margin depend on two items the record lists as unknown: Dalata's contribution and the fixed share of rents. That does not support so much confidence in the middle. The evidence points both ways: 2025 showed profit falling despite organic growth, while January-September 2026 showed strong profit growth. Some weight should move from base to both tails. The record's own test shows this barely changes weighted value (88.10 to about 87.69), so the probabilities are not the main fault. The larger fault is the bear inputs: the bear margin looks too mild for the stated operating leverage, and correcting it would matter more than reweighting."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Interest-bearing net debt / adjusted EBITDA is reported above 2x once a full year of Dalata earnings is included, showing that the acquired profit does not carry the debt taken on.",
+        "where_to_see_it": "Key ratios table on page 2 of the interim reports, from the first report with a full twelve months of Dalata."
+      },
+      {
+        "criterion": "Rolling twelve-month EPS excluding IFRS 16 falls below the FY2025 level of SEK 4.93 with Dalata consolidated, meaning the larger group earns less per share than before the deal.",
+        "where_to_see_it": "Key ratios table in the interim reports, rolling twelve-month column, earnings per share excluding IFRS 16."
+      },
+      {
+        "criterion": "Like-for-like RevPAR grows but the group's pre-IFRS 16 EBIT margin still falls clearly below 7.5% over a rolling twelve months, repeating the 2025 pattern of growth without profit.",
+        "where_to_see_it": "RevPAR and organic growth disclosure together with the IFRS 16 reconciliation in the interim reports."
+      },
+      {
+        "criterion": "Occupancy falls year on year for two quarters in a row on the old perimeter while rent and staff costs do not fall with sales, confirming that the cost base is as fixed as the bear case fears.",
+        "where_to_see_it": "Segment occupancy figures and the rent and personnel cost lines in the consolidated income statement."
+      },
+      {
+        "criterion": "The company writes down acquired Dalata assets, reports large integration items, or cuts the dividend below SEK 2.60 per share to protect the balance sheet.",
+        "where_to_see_it": "Items affecting comparability and impairment lines in the income statement, and the Board's dividend proposal in the Q4 report."
+      },
+      {
+        "criterion": "In the other direction: rolling EPS excluding IFRS 16 passes the base exit-year level of about SEK 7.3 well before the exit year without a one-off gain, showing that the cautious valuation is wrong.",
+        "where_to_see_it": "Key ratios table in the 2027 interim reports, rolling twelve-month column, checked against items affecting comparability."
+      }
+    ]
+  }
+}

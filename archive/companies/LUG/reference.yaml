@@ -1,0 +1,32 @@
+# Company-reported reference facts used by validation (V1, V4).
+# Extracted 2026-11-18 by Claude from the release below; page numbers not available
+# for the press-release text. The owner to spot-check against the PDF.
+ticker: LUG
+borsdata_ins_id: 595
+price_currency: SEK  # traded on Nasdaq Stockholm
+report_currency: USD
+sources:
+  - source_id: LUG-FY2025
+    type: press_release
+    title: Lundin Gold Reports Fourth Quarter and Full Year 2025 Results (2026-02-19)
+    url: https://www.placera.se/pressmeddelanden/lundin-gold-lundin-gold-reports-fourth-quarter-and-full-year-2025-results-20260220
+    retrieved: 2026-11-18
+  - source_id: LUG-Q3-2026
+    type: press_release
+    title: Lundin Gold Reports Third Quarter 2026 Results (2026-11-04)
+    url: https://www.inderes.se/releases/lundin-gold-inc-lundin-gold-reports-third-quarter-2026-results
+    retrieved: 2026-11-19
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 3.29, currency: USD, unit: units, source_id: LUG-FY2025, page: null}
+  - {name: profit_to_equity_holders, period: FY2025, value: 792151, currency: USD, unit: thousands, source_id: LUG-FY2025, page: null,
+     note: "net income; the release table is in $'000"}
+  - {name: revenues, period: FY2025, value: 1782940, currency: USD, unit: thousands, source_id: LUG-FY2025, page: null}
+  - {name: cash_and_equivalents, period: FY2025, value: 630181, currency: USD, unit: thousands, source_id: LUG-FY2025, page: null}
+  - {name: interest_bearing_debt, period: FY2025, value: 0, currency: USD, unit: thousands, source_id: LUG-FY2025, page: null,
+     note: "CEO quote \"With no debt\"; no debt figure in the release"}
+  - {name: earnings_per_share, period: Q3-2026, value: 1.21, currency: USD, unit: units, source_id: LUG-Q3-2026, page: null,
+     note: "\"Net income was $294 million, or $1.21 per share\""}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 293800, currency: USD, unit: thousands, source_id: LUG-Q3-2026, page: null,
+     note: "net income per the release table; the release does not say 'attributable'"}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 573614, currency: USD, unit: thousands, source_id: LUG-Q3-2026, page: null}
+  # No debt figure for Q3-2026 in the release (it states only a "strong financial position").

@@ -1,0 +1,115 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-haiku-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "a0db7cacdf063e9472be0611f196a7be2546b16cd9f0e017a577da7632b732e4",
+  "prompt_sha256": "eff8b32c7e451702011d7ecc0c4f4e0964cab27650f1687537b9c67cafbff04a",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "BOL-2026-12-07",
+    "strongest_case": "The base case rests on earnings that are elevated by price and timing. FY2025 headline operating profit includes a 2,499 revaluation gain and nine months 2026 includes 1,659. Copper averaged 13,434 USD/t in nine months 2026 against 9,556 in nine months 2025, and spot treatment charges are negative. The base EBIT margin of 0.14 is anchored to the FY2025 headline, and base sales growth of 0.08 a year extrapolates the cyclical lift that page 12 says the scenarios must not extrapolate unchanged. The price of 499.7 is above both the base-scenario value and the weighted value of 453.20, so at the record's own weights the price needs outcomes better than the base case. Printed operating risks are open: Aitik grade cut from 0.18 to 0.16, a Garpenberg halt with a 700 write-down, a fatality with cause undetermined, open Laver and Nautanen legal challenges, and a Nexa share issue of about 7.0% with added debt and unknown pro forma figures. The valuation excludes Nexa and legal outcomes, and its financing cost is tied to sales rather than debt.",
+    "challenges": [
+      {
+        "text": "The base EBIT margin of 0.14 is tied to FY2025 reported operating profit, which includes a 2,499 revaluation gain. The same page prints operating profit ex-revaluation of 10,693 against 13,192 headline, and the record's own step 8 calls revaluation a timing item. The base margin is therefore anchored on a headline that includes timing, and the record does not show what margin the ex-revaluation figure implies. The base scenario carries the largest weight of the three.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BOL-YE2025"
+        ],
+        "page": 12
+      },
+      {
+        "text": "Page 12 says the nine-month lift from prices and terms (+7,955) is 'a cyclical lift that the scenarios must not extrapolate unchanged'. Base (0.08 a year) and bull (0.15 a year) compound growth from the FY2025 base of 93,509, which the record concedes is a limitation of the convention. Copper averaged 13,434 USD/t in nine months 2026 against 9,556 in nine months 2025 (p6). A printed volume support for the bull is the 2027 Garpenberg estimate of 2.3 Mtonnes (p3), which the bull does not cite.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BOL-Q3-2026"
+        ],
+        "page": 12
+      },
+      {
+        "text": "The price of 499.7 is above the base-scenario value and above the weighted value of 453.20. Read the other way, the price is consistent only with outcomes better than the base case, which the record gives 0.2 weight as the bull. The bear at 0.3 pulls the weighted value below the base value. The record does not say which of these the market is pricing. The decision price of 385 is the weighted value less a 15% margin.",
+        "tag": "INFERENCE",
+        "source_ids": []
+      },
+      {
+        "text": "Net financial cost is modelled as a share of sales (0.015 base, 0.02 bear, 0.012 bull), not from debt. The bear rationale says borrowing rises, but a sales-linked cost does not capture that. Printed net debt of 18,335 and net reclamation liability of 6,190 do not enter the valuation, and Nexa debt or any cash tender are excluded, so post-closing financing cost is missing from every scenario. The net debt monitoring limit of 20,000 is measured on standalone Boliden and would not see Nexa-related borrowing.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BOL-YE2025",
+          "BOL-Q3-2026"
+        ],
+        "page": 12
+      },
+      {
+        "text": "The extraordinary general meeting was set for November 23, 2026, before the analysis date of 2026-12-07, yet the record lists its outcome as unknown. Votorantim would own about 7.0% of Boliden through a 0.250x share exchange, with closing expected in Q1 2027. The per-share value uses the printed 283,962,452 shares, so it is pre-dilution and excludes any Nexa earnings. Whether the meeting approved and what the pro forma share count is are checkable facts that should be sourced before the value is used.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "BOL-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The record's quarterly EPS monitoring limit is 10 SEK, but printed second-quarter 2026 EPS is 7.81 (p16). That check would have been breached in that quarter and is still shown as open, so the limit is either mis-set or not tested. The free cash flow r12 check rests on FY2025 free cash flow of -9,250, which includes a 14,391 acquisition outflow (BOL-YE2025 p21), so it mixes deal cash with operations. The nine-month 2026 free cash flow of 680 cited in step 8 is to page 20, which was not supplied.",
+        "tag": "FACT",
+        "source_ids": [
+          "BOL-Q3-2026",
+          "BOL-YE2025"
+        ],
+        "page": 16
+      },
+      {
+        "text": "Several citations do not match their pages. The Garpenberg mid-March to end-April halt is cited to p12, but that extract gives only the 700 write-down and 'abnormal seismic activity'. The Odda slowdown is cited to p2 with no source ID, and no supplied p2 extract mentions Odda. The EPS gap is said to reflect metal prices and volumes, but p12 also prints exchange effects of -1,535. The price (BORSDATA-PRICE) has no saved page, and the net-cash exclusion cites FULL-RUN-2026-12-07, which is the pipeline's own prior output.",
+        "tag": "FACT",
+        "source_ids": [
+          "BOL-Q3-2026",
+          "BORSDATA-PRICE",
+          "FULL-RUN-2026-12-07"
+        ],
+        "page": 12
+      },
+      {
+        "text": "The bear is labelled a metal-price reversion to FY2025 averages with sales flat at the FY2025 base, yet its EBIT margin of 0.08 is well below the FY2025 headline margin of 14.1%. A reversion to 2025 prices does not by itself explain that cut, so the bear mixes a price mechanism with an unexplained margin input. It also omits other printed downside events: Laver and Nexa are excluded from every scenario, legal outcomes are not modelled separately, and Aitik grade effects enter only through sales. The bear may be too harsh on margin and too narrow in scope at once. The record should say which.",
+        "tag": "INFERENCE",
+        "source_ids": []
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base exit P/E of 12 on 2029 EPS, with bear at 8 and bull at 14, is a fair multiple for the cycle-level earnings it is applied to.",
+      "why_weak": "The multiple has no source and is labelled an ASSUMPTION. It rises with scenario EPS, so the highest multiple sits on the highest earnings, which compounds the cycle rather than discounting it. No sensitivity to the exit multiple is printed, though margin and sales sensitivities are, so the judgement that moves value most has the least visible test.",
+      "how_to_test": "Print the weighted value and the gap to price across exit multiples for each scenario. Recompute each scenario on EPS ex revaluation timing with a lower multiple, and check whether the price stays above the weighted value."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "base",
+        "bull"
+      ],
+      "reasoning": "Move weight from base and bull toward bear. Base uses a headline margin that includes a timing gain and sales growth that page 12 says not to extrapolate. Bull adds 15% growth and a higher multiple on peak-cycle earnings. The bear is harsh on margin relative to its stated mechanism and narrow in scope, so its weight should be set after its inputs are reconciled. The base-scenario value already sits below the price."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "The 2027 guidance or the Q4 2026 report shows sales or ex-revaluation operating profit running below the nine-month 2026 level, so the cyclical lift is not persisting and the base sales path is unsupported.",
+        "where_to_see_it": "Boliden 2027 guidance release due December 8, 2026; Q4 2026 interim report due February 3, 2027."
+      },
+      {
+        "criterion": "Full-year 2026 Aitik copper grade printed below 0.16%, or milled volume below 42 Mt.",
+        "where_to_see_it": "Q4 2026 and annual report 2026; BOL-Q3-2026 p3 guidance table."
+      },
+      {
+        "criterion": "Quarterly average LME copper falls back toward the Q3-2025 level of 9,797 USD/t, with spot treatment charges still negative.",
+        "where_to_see_it": "BOL-Q3-2026 p6 average metal prices table; next quarterly report."
+      },
+      {
+        "criterion": "Nexa closing terms show a pro forma share count or added debt that takes net debt above the 20,000 SEK m monitoring limit, or the EGM is not approved.",
+        "where_to_see_it": "EGM outcome and closing announcement; BOL-Q3-2026 p3 and p25."
+      },
+      {
+        "criterion": "An adverse Supreme Administrative Court ruling on the Laver or Nautanen concession, or an upheld Garpenberg permit appeal.",
+        "where_to_see_it": "Supreme Administrative Court decisions; BOL-Q3-2026 p14; BOL-YE2025 p2 on the Garpenberg permit appeal."
+      }
+    ]
+  }
+}

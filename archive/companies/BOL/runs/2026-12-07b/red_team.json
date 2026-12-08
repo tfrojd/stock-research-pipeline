@@ -1,0 +1,115 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-haiku-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "d9f92ed6446aeb036beaff881aa026da63d3a8b487170a27b51cb4f5535322cc",
+  "prompt_sha256": "448e1b6062dd282a4bfd98009ba2ce000b2d792fa47cdd50c53979b00a4e12e4",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "BOL-2026-12-07",
+    "strongest_case": "Against the business: earnings are metal-price driven. The nine-month analysis puts metal prices at 9,403 against volumes at 654 (BOL-Q3-2026 p12). Trailing EPS of 50.25 includes 3,396 of revaluation of process inventory over 12 months, which the cash flow statement deducts as non-cash (p20). Cash lags profit: nine-month free cash flow is 680 against net profit of 9,925, PP&E investment is 10,999, net debt rose from 15,205 to 18,335, and a dividend of 3,123 was paid in the nine months alongside loans raised of 1,996. Operations are weaker than the headline: Aitik's grade guidance was cut, Garpenberg output in Q3 was about a third of Q3 2025, Odda is slower than planned, and the October fatality occurred at the tailings facility (p14). Reclamation liability of 6,190 sits outside net debt and rose. Against the base: its rationale assumes metal prices stay broadly where they are, yet base exit EPS of 44.56 is below trailing 50.25, while base sales of 118,053 are above trailing revenue of 112,128. The base therefore embeds an earnings decline its rationale does not describe, and its 15% margin has no printed history. Nexa's share issue and cash tender sit outside every scenario.",
+    "challenges": [
+      {
+        "text": "The Garpenberg qualitative check is already triggered by printed text. Its 'contradicts' condition ('significantly lower than the third quarter of 2025') matches this page: Garpenberg milled volume was significantly lower than Q3 2025, and zinc and silver output was only about a third of that level. The check is still 'open', and the base driver 'Garpenberg ramp on plan' cites p1 only. The year-end report also prints a 2027 Garpenberg milled volume of 2.3 Mtonnes in the Q3 report (p3) against 3.7 Mtonnes for 2026 in the year-end report (BOL-YE2025 p3). The record does not mention this gap.",
+        "tag": "FACT",
+        "source_ids": [
+          "BOL-Q3-2026",
+          "BOL-YE2025"
+        ],
+        "page": 9
+      },
+      {
+        "text": "Step 4 says headline measures exclude items affecting comparability, and Step 8 says the SEK 700 m write-down is 'adjusted out'. Page 12 supports neither. The 12,198 operating profit excluding revaluation is reported without adjustment; items affecting comparability of -639 sit inside its analysis of change, and the company prints an ICA-adjusted comparison separately. Reported EPS of 50.25 therefore carries the write-down. The record's own adjustment basis is wrong, and the reader cannot tell which earnings base the P/E uses.",
+        "tag": "FACT",
+        "source_ids": [
+          "BOL-Q3-2026"
+        ],
+        "page": 12
+      },
+      {
+        "text": "Trailing EPS of 50.25 and the trailing P/E of 9.9 include revaluation of process inventory of 3,396 over 12 months, a gain that the cash flow statement reverses (p20). The dividend policy pays one third of net profit including that gain (BOL-YE2025 p5). Step 1 reads the trailing multiple as low against its own history, but that history is not adjusted for how much of each year's earnings is revaluation. The low multiple may be pricing earnings that cash does not yet confirm.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BOL-Q3-2026",
+          "BOL-YE2025"
+        ],
+        "page": 20
+      },
+      {
+        "text": "The valuation uses EPS and a P/E exit only. Nine-month free cash flow is 680 against net profit of 9,925 (p16); PP&E investment is 10,999; 2026 capex guidance is 15.5 billion (p3); inventories rose to 31,383 at 30 Sep 2026 from 24,078 at 31 Dec 2025 (p18). A dividend payment of 3,123 and loans raised of 1,996 appear in the nine-month cash flow (p20). The base cumulative dividend of 23.68 is a model estimate (ASSUMPTION) and is not checked against cash. The method cannot show whether earnings turn into cash.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BOL-Q3-2026"
+        ],
+        "page": 20
+      },
+      {
+        "text": "The bear leans on negative spot treatment charges and a slow Odda ramp, but both are weakly printed. Nine-month TC/RC terms were -240 SEK m against a metal price effect of 9,403 (p12). Note 6 prints a 10% copper TC move at 10 SEK m, and that sensitivity excludes hedging and process inventory revaluation (p24). Benchmark Chinese contracts stayed at zero TC/RC (p6). Page 2 says the Odda roaster's availability 'increased significantly' and the ramp 'is now gathering pace', which the bear omits. The nine-month currency effect of -1,535 (p12) is absent from the bear drivers.",
+        "tag": "FACT",
+        "source_ids": [
+          "BOL-Q3-2026"
+        ],
+        "page": 24
+      },
+      {
+        "text": "The bear may be harsher than the record's own printed history. Bear exit EPS of 20.9 is below printed full-year EPS for both 2024 (36.65) and 2025 (33.39) (BOL-YE2025 p1, p17). Bear EBIT margin of 10% is below the 14.1% current margin in the sensitivities, which the record does not tie to any period. Bear net financial cost of 1,870 compares with FY2025 net financial items of -1,291 (BOL-YE2025 p12). The phrase 'near the weak end of the history' cites no printed margin history, so that history is UNKNOWN. With a 0.35 weight, the bear's severity matters as much as its probability.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BOL-YE2025",
+          "BOL-Q3-2026"
+        ]
+      },
+      {
+        "text": "The record treats the extraordinary general meeting as pending, but the Q3 report says it is to be held on November 23, 2026, before the analysis date of 2026-12-07 (BOL-Q3-2026 p3). Its outcome is not in the input and is UNKNOWN. The share count of 283,962,452 (p16) is pre-issue. Votorantim's roughly 7.0% stake from new shares is not in any scenario, and Nexa's earnings, debt and cash are in neither EPS nor value. The 2027 guidance release on December 8, 2026 falls one day after the analysis date, and the record's triggers list only February 3, 2027 with no rerun before it.",
+        "tag": "FACT",
+        "source_ids": [
+          "BOL-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The exit multiples (range 8.2 to 11.3, median 10.1) come from a P/E history whose sources, BORSDATA-PRICE and BORSDATA-REPORTS, have no saved extract, so they cannot be checked from the input (UNKNOWN). The Step 1 gate calls the series 'trailing history', but the claim describes next-four-quarter EPS, and the record compares that with the trailing 9.9. The inverse rule (bear 11 on trough EPS, bull 8.5 on peak EPS) is asserted; no page tests whether Boliden's multiple moves inversely with earnings. No metal price path appears in the input (UNKNOWN), so scenario margins cannot be traced to any price assumption.",
+        "tag": "ASSUMPTION",
+        "source_ids": [
+          "BORSDATA-PRICE",
+          "BORSDATA-REPORTS"
+        ]
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base EBIT margin of 15% is a mid-cycle level from the company's own history, and the 10% bear and 18% bull margins span its weak and strong ends.",
+      "why_weak": "No margin history is printed in any cited page. The only margin figures are the 14.1% current margin in the sensitivities and the printed results. Margin is the record's largest sensitivity among the operating drivers. Base exit EPS of 44.56 sits below trailing 50.25 under a rationale that says prices stay where they are, so the margin carries the gap, and the record does not explain it.",
+      "how_to_test": "Pull reported and ex-revaluation operating margins for each full year from the annual reports (BORSDATA-REPORTS extract is absent). Name the period behind the 14.1% sensitivity input. Rerun the base with margin at trailing ex-revaluation and reported levels, and check where 15% falls between them."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_spread",
+      "scenarios": [
+        "base",
+        "bear"
+      ],
+      "reasoning": "The base carries the largest weight (0.45) on a premise that prices stay where they are, yet its exit EPS is below trailing and its margin has no printed history. The risks list metal price reversal from a high base, so probability mass should move toward the tails, not the middle. The bear's magnitude is harsher than printed full-year EPS, and its drivers are partly contradicted by the pages on Odda and treatment charges. Shift weight outward and check both tails; do not add to the base."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "The 2027 guidance release (December 8, 2026) or the Q4 report (February 3, 2027) puts 2027 Garpenberg milled volume above the 2.3 Mtonnes printed in Q3 2026, with Garpenberg output back toward its Q3 2025 level. The base volume path would then be too low.",
+        "where_to_see_it": "BOL-Q3-2026 p3 (2027 Garpenberg line) and p9; Boliden 2027 guidance release; Q4 2026 interim report."
+      },
+      {
+        "criterion": "Full-year 2026 free cash flow is reported above the 12-month level of 3,369 SEK m, with net debt at or below 18,335 before any Nexa financing. That would show cash catching up with profit and weaken the cash-conversion critique.",
+        "where_to_see_it": "BOL-Q3-2026 p1 and p20; Q4 2026 interim report on 2027-02-03."
+      },
+      {
+        "criterion": "The EGM result or closing announcement shows a Nexa share issue or cash tender that differs from the printed 64.68% stake and about 7.0% Votorantim stake, or closing slips past Q1 2027.",
+        "where_to_see_it": "BOL-Q3-2026 p3; Boliden EGM notice and closing announcement; Q1 2027 interim report."
+      },
+      {
+        "criterion": "Two consecutive reports show 12-month EPS above 50.25 while revaluation of process inventory falls, meaning earnings are cash-supported and above the base path. That would challenge the base margin and the stop conclusion.",
+        "where_to_see_it": "BOL-Q3-2026 p16 and p20; BOL-YE2025 p17; subsequent interim reports."
+      }
+    ]
+  }
+}

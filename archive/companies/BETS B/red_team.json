@@ -1,0 +1,120 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "a0a1d2d107184a2a2c060d707c93cfd46961ef2726c2457b3f6cc6a84f245879",
+  "prompt_sha256": "02eaf429a89220fc3fdd19fa854ad4fde17afab01c52a47155814cb0a7f23242",
+  "numbers_not_in_input": [
+    "450"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "BETS B-2026-11-26",
+    "strongest_case": "Betsson is growing revenue while earning less from it. In Q3 2026 revenue rose 10%, but gross profit fell 5%, EBIT fell 31% and net income fell 44%. Active customers rose 40%, so the added customers bring in less revenue each. Revenue from locally regulated markets rose 35%, while B2B licence revenue fell to EUR 46.7m from 76.9m. The company blames the higher cost of services on gaming taxes and payment providers, which it does not control and which grow with the very markets that drive growth. On this reading the 2025 EBIT margin of 21.1% came from a revenue mix that is disappearing, and 13.3% is closer to normal than to a trough. The base scenario needs the margin to rise to 15% and revenue to reach EUR 1,450m together, yet the cited pages show no mechanism for the margin gain. Net cash has also fallen to EUR 98.3m from 220.0m after the Rhino acquisition, so there is less room to purchase growth. Brazil, Chile, Argentina and Lithuania all show governments acting on or debating tighter rules or higher taxes. If each new licence brings tax and payment costs like those of 2026, revenue growth may add little profit, and even a P/E of 10 on recovered earnings is generous.",
+    "challenges": [
+      {
+        "text": "The base rationale says the margin recovers 'as marketing in Latin America matures'. Page 8 does not support marketing as the cause of the fall. Marketing was 15% of B2C revenue, down from 16% a year earlier. The damage was in gross margin, 55.5% against 64.2%, which the company attributes to gaming taxes and payment-provider costs. The base case also assumes taxes stay at the 2026 level, so the main cause of the fall is not reversed. The stated recovery mechanism addresses the wrong cost line.",
+        "tag": "FACT",
+        "source_ids": [
+          "BETS-Q3-2026"
+        ],
+        "page": 8
+      },
+      {
+        "text": "The record leaves out a decisive Brazil date. Page 11 says all existing authorisations were scheduled to expire on 25 October 2026 unless the ban was suspended or modified before then. The analysis is dated 2026-11-26, after that date, yet the record treats the January 2027 congressional deadline as the next test and lists 'licences are kept' as an open outcome. Whether the licence had already lapsed should have been checked before the scenarios were weighted. The input does not say what happened.",
+        "tag": "FACT",
+        "source_ids": [
+          "BETS-Q3-2026"
+        ],
+        "page": 11
+      },
+      {
+        "text": "The record may overstate Brazil, which argues against too harsh a bear case. The margin-of-safety text says a large share of earnings can be removed by one decision, 'as Brazil showed', but Brazilian revenue is listed as unknown. Page 7 credits Argentina, Peru and Colombia for Latin American growth, not Brazil. Page 3 shows daily revenue to 18 October 11.0% above the Q4 2025 average, after Brazilian deposits were suspended. This suggests Brazil was small for the Group. It shows regulatory risk in kind, not a proven large earnings loss.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BETS-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The Step 4 reason says 'dividends cut when earnings fell' and uses it as evidence of good capital allocation. Page 15 of the year-end report shows the ordinary dividend was EUR 0.66 against 0.657 the year before. The total fell only because the earlier year included an extra EUR 0.10. The ordinary dividend was not cut. The real test comes with the next proposal, after Jan-Sep 2026 EPS fell to EUR 0.59 from 1.04.",
+        "tag": "FACT",
+        "source_ids": [
+          "BETS-YE2025"
+        ],
+        "page": 15
+      },
+      {
+        "text": "Profit is leaking below EBIT and the record does not examine it. In Q3 2026 EBIT fell 31% but net income fell 44%, with EBIT of EUR 46.1m becoming net income of 28.2m. The cited pages do not split this between financial items, currency effects and tax. The base case assumes only EUR 6.0m of net financial cost for the whole exit year and the bear case 9.0m. Without the income statement and tax note, the step from EBIT to EPS is unverified in every scenario.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "BETS-Q3-2026"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The B2B claim omits a sentence that changes its meaning. Page 8 says the fall against last year is mainly one customer, but the fall against the previous quarter is mainly a lower sportsbook margin. The latest sequential drop is therefore not evidence that the customer 'keeps shrinking', as the bear rationale says. The monitoring level of EUR 45m a quarter could also be breached by sports results alone, especially as page 3 reports a significantly lower sportsbook margin early in Q4. The check needs to separate the two causes.",
+        "tag": "FACT",
+        "source_ids": [
+          "BETS-Q3-2026"
+        ],
+        "page": 8
+      },
+      {
+        "text": "Chile is missing from the claims and named risks. Page 11 describes court-ordered blocking of unauthorised gambling sites, a 19 percent digital VAT regime under which Betsson is registered, and no licensing framework in force. That combines new tax with possible loss of access in the region that carries the growth story: Latin American revenue was EUR 116.1m, up 51.8%. Chilean revenue is not disclosed in the input, so the size of the exposure is UNKNOWN.",
+        "tag": "FACT",
+        "source_ids": [
+          "BETS-Q3-2026"
+        ],
+        "page": 11
+      },
+      {
+        "text": "The balance sheet comfort is dated. Net cash of EUR 98.3m is at 30 September, while the record assumes the second dividend instalment was paid before the analysis date, so current net cash is probably lower. Net cash was 220.0m a year earlier. Page 10 adds that regulations require part of the cash to be reserved for customer balances and jackpots, and that EUR 99.6m of bonds mature in September 2027. None of this signals distress, but 'net cash limits financial risk' is stated with too little qualification.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BETS-Q3-2026",
+          "BETS-RUN-2026-11-26"
+        ],
+        "page": 10
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The exit-year EBIT margin recovers to 15% in the base case and 19% in the bull case, from 13.3% in Jan-Sep 2026, while revenue growth keeps coming from locally taxed markets.",
+      "why_weak": "The record calculates that one point of EBIT margin moves weighted value by about 6.5%, so this input carries much of the value. Its support is a marketing argument that page 8 does not back up. The record's own inference says part of the margin fall is structural, which conflicts with a bull case returning toward 21.1%. Q3 2026 at 14.1% was above the nine-month average, but gross margin was 55.5% against 56.7% for the nine months, so the cost line that caused the fall was still weakening.",
+      "how_to_test": "Split the change in cost of services into gaming taxes, payment costs and other items using the annual report notes. Then compare gross margin and operating expenses as a share of revenue over the next reports. The assumption gains support if gross margin stabilises near 56% while operating expenses grow more slowly than revenue. It fails if EBIT margin gains depend only on a favourable sportsbook margin or on higher capitalised development."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bull",
+        "bear"
+      ],
+      "reasoning": "The bull case looks too easy at its current weight. It needs revenue growth near 8%, a B2B recovery, a margin of 19% and a higher multiple all at once, while the record itself calls part of the margin fall structural. The base case already contains a recovery without a supported mechanism, so it is not a neutral midpoint. The bear margin of 11% is not far below the current 13.3%, and lower sales alone could explain much of that gap, leaving little room for further tax increases. The counterweight is real: revenue growth continued after Brazilian deposits stopped, and the bear case puts sales below the 2025 level. That argues for a modest shift away from the bull case, not for a collapse scenario."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Gross margin falls below 54% while revenue from locally regulated markets keeps growing, showing that growth itself dilutes profit.",
+        "where_to_see_it": "Key data table and the Expenses section of the Q4 report on 2027-02-04 and later interim reports."
+      },
+      {
+        "criterion": "Quarterly EBIT margin falls below 12.0% without an unusually low sportsbook margin or a one-off cost to explain it.",
+        "where_to_see_it": "Key data table in the quarterly reports, read against the sportsbook margin and its eight-quarter rolling average."
+      },
+      {
+        "criterion": "B2B licence revenue falls below EUR 45m a quarter and the company attributes it to customer volume or a lost contract, not to the sportsbook margin.",
+        "where_to_see_it": "Group revenue section of the quarterly reports, in the paragraph on licence revenue for system delivery to B2B customers."
+      },
+      {
+        "criterion": "Another significant Latin American market, such as Argentina, Peru, Colombia or Chile, closes, blocks access or raises gaming taxes materially, and regional revenue or Group gross margin then declines.",
+        "where_to_see_it": "Regulatory update and Latin America sections of the quarterly reports; government and regulator announcements."
+      },
+      {
+        "criterion": "The Brazilian ban is confirmed or the licences have lapsed, and Betsson reports a write-down or revenue loss large enough to reduce Group earnings visibly.",
+        "where_to_see_it": "Brazilian congress and Federal Supreme Court decisions; regulatory update and income statement in the report on 2027-02-04."
+      }
+    ]
+  }
+}

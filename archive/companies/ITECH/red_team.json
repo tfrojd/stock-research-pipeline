@@ -1,0 +1,119 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "29c36f6370fa6c0a142ba48998c2111a95229798af4e4f4525d62b1dca2c7068",
+  "prompt_sha256": "15d6f452b14fe4d1050edec731543205730ce4b34805af2ff46da17fa1b63fcd",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "ITECH-2026-12-01",
+    "strongest_case": "I-Tech has one commercial product, a few large paint makers as customers, and a regulator that has just voted against its active substance. The record treats the EU vote as a 4% sales event, but the paint makers are global and decide formulations centrally. An endocrine-disruption finding could change their product choices without any further ban. The only support for the 4% figure is a web article with no saved text, and the record itself lists sales by region as unknown.\n\nThe base case then extrapolates a rebound year. Net sales fell 6.3% in 2025 and 33% in Q4 2025, so 2026 growth is measured against a weak base. It is also helped by a financially troubled customer whose purchases rebounded 123%, which the record omits. The 2025 decline happened without any regulatory loss, so volumes can drop for ordinary customer reasons.\n\nOn top of this, the base case applies 16 times earnings plus SEK 10 of cash a share, while the market pays about 15 times with all the cash included. The base value therefore needs sustained growth and a higher rating soon after an adverse regulatory decision. The bear case still gives a product losing approvals 12 times earnings and the same cash.",
+    "challenges": [
+      {
+        "text": "The claim that limits the EU damage (EU about 4% of sales, about 95% of the fleet unaffected) is tagged FACT but rests on one web article reporting a broker's view, with no saved text to check. None of the supplied company pages gives a regional split, and the record lists sales by customer and region as unknown. The same figure supports the step 2 gate, the binary-flag treatment and the base rationale. It should be treated as an unverified third-party estimate until the company confirms it.",
+        "tag": "FACT",
+        "source_ids": [
+          "WEB-BORSVARLDEN-ITECH"
+        ]
+      },
+      {
+        "text": "The base rationale cites 2026 growth at CMP (15%), Jotun (18%) and PPG (63%) but omits the next sentence on the same page: the significant customer that reported financial difficulties in Q2 2025 grew 123% in the first nine months of 2026. Part of 2026 growth is therefore recovery at a customer with recent financial trouble, not new adoption. The omission makes the growth look broader and more repeatable than the page supports.",
+        "tag": "FACT",
+        "source_ids": [
+          "ITECH-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The record has no 2025 sales facts, so the weak comparison base is invisible. Net sales fell 6.3% in 2025 to SEK 168,116 thousand, and Q4 2025 fell 33% to SEK 38,676 thousand with an operating result of SEK 7,553 thousand against 16,763 a year earlier. This shows that sales and profit can drop sharply without any lost approval. A base case of mid-teens growth with no down year needs to explain why 2025 will not recur.",
+        "tag": "FACT",
+        "source_ids": [
+          "ITECH-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The base case contains a hidden re-rating. Step 1 puts today's price at about 15 times LTM earnings with net cash of about SEK 14.8 a share included. The base exit uses 16 times earnings and then adds SEK 10 a share of cash, so the operating business is valued well above today's level. No source or peer evidence supports this, and it would have to occur after an adverse EU decision. The multiple should move down, or the re-rating should be stated and defended.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ITECH-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "Cash is partly counted twice. Net financial cost is negative in every scenario (-3.0 or -4.0), so financial income raises EPS and is capitalised at the exit multiple, while SEK 10 a share of excess cash is also added. Either the income or the added cash should be reduced. In the other direction, SEK 10 is below today's cash of about SEK 14.8 a share and may ignore cash retained before exit. The same SEK 10 in bear, base and bull shows it was not modelled by scenario.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ITECH-RUN-2026-12-01",
+          "ITECH-Q3-2026"
+        ]
+      },
+      {
+        "text": "The bear case is mild for the event it describes. It has other regulators following the EU or paint makers cutting use, plus weaker shipping, yet sales are SEK 140m against SEK 168,116 thousand in 2025, a year with no lost approval. It also keeps a 22% margin, a 12 times multiple and full excess cash. With one commercial product, real spill-over could remove a large part of sales and compress the multiple further. The scenario looks more like a cyclical dip than a regulatory failure.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ITECH-YE2025",
+          "ITECH-RUN-2026-12-01"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The bull case relies on aquaculture adding revenue at higher margins within a horizon of about two years. The Q3 report says the acquired antifouling technology 'remains under development and validation', with aquaculture only its most mature potential application. The Titanium Technology licence is an agreement to develop and commercialise. No supplied page gives a launch date, approval or revenue. The bull sales of SEK 330m therefore need to come almost entirely from Selektope.",
+        "tag": "FACT",
+        "source_ids": [
+          "ITECH-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The exit year is unclear. Step 6 places base EPS of about SEK 5.4 and sales of SEK 260m in 2029, but the horizon of about 2.08 years from 2026-12-01 ends before 2029 begins. Either the exit multiple is applied to forward earnings, which is not disclosed, or the year label is wrong. The two readings require different growth rates to reach SEK 260m, so the 'mid-teens' rationale cannot be checked until this is settled.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "ITECH-RUN-2026-12-01"
+        ]
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The EU non-renewal stays confined to about 4% of sales, and global paint makers keep raising Selektope volumes at mid-teens rates to reach SEK 260m in the base exit year.",
+      "why_weak": "The base and bull cases both depend on it. The containment figure comes from one unsaved secondary source, and the record admits that regional and customer sales are unknown. All the growth evidence predates the vote outcome: the Q3 report covers the period to September 2026 and describes the vote as pending. No customer reaction to the decision is in the input. The growth rates also follow a 2025 sales decline and include a rebound at a troubled customer.",
+      "how_to_test": "Obtain the regional and customer sales split from the annual report or investor relations, including whether the EU share is measured by paint maker, shipyard or vessel. Ask whether CMP, Jotun and PPG have changed formulation plans since the vote. Check the status of medetomidine reviews in the main shipbuilding countries. Then compare Q4 2026 and early 2027 volumes by customer with the same periods in both 2025 and 2024."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "bull"
+      ],
+      "reasoning": "The bull weight looks too high because its aquaculture leg is still under development and the exit is about two years away. The bear weight looks too low because an adverse EU vote has already happened, containment rests on an unverified figure, and 2025 showed that sales can fall without a regulatory cause. Strong evidence on the other side limits the shift: nine-month 2026 sales grew 24% and the operating margin was 33%, above the 30% used in the base case. Moving weight evenly to both tails would miss the point, since the record's own test shows that barely changes the weighted value. The severity of the bear inputs matters at least as much as its weight."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "A regulator in a major shipbuilding or dry-docking country outside the EU opens a formal review citing the EU endocrine-disruption finding, or restricts or refuses medetomidine.",
+        "where_to_see_it": "I-Tech press releases, the regulatory section of interim reports, and notices from national biocide regulators."
+      },
+      {
+        "criterion": "CMP, Jotun or PPG removes Selektope from a main product line, launches a replacement without it, or shows falling year-to-date organic sales for I-Tech.",
+        "where_to_see_it": "Customer growth figures in the CEO comments of I-Tech's interim reports, and paint makers' product announcements."
+      },
+      {
+        "criterion": "Net sales decline year on year in the Q4 2026 report despite the weak Q4 2025 comparison of SEK 38,676 thousand.",
+        "where_to_see_it": "Year-end report due 2027-02-04, financial summary."
+      },
+      {
+        "criterion": "Full-year 2027 sales growth falls clearly below the mid-teens rate the base case needs. The record's current check counts anything above 10% as confirmation and only a sales fall as contradiction, which is too lenient.",
+        "where_to_see_it": "Interim reports during 2027 and the 2027 year-end report, net sales and turnover growth."
+      },
+      {
+        "criterion": "The rolling twelve-month operating margin drops below the 27% monitoring level while sales are flat or growing, which would point to lost pricing power or rising regulatory and development costs. The existing 22% contradiction level equals the bear-case margin, so it would trigger too late.",
+        "where_to_see_it": "Operating result and net sales in the interim report financial summaries."
+      },
+      {
+        "criterion": "The company discloses that sales exposed to the EU decision, including paint made, applied or approved through the EU, are materially larger than about 4%.",
+        "where_to_see_it": "Annual report segment or geographic notes, the company's statement on the formal EU decision, or an investor relations reply."
+      }
+    ]
+  }
+}

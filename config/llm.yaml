@@ -1,0 +1,8 @@
+# Model for every LLM step. Chosen by the owner, 2026-12-07: Haiku for everything.
+model: claude-haiku-5-5
+backend: cli            # cli: signed-in Claude Code CLI; sdk: ANTHROPIC_API_KEY in .env
+workers: 4              # parallel triage calls
+effort:
+  triage: medium
+  red_team: high
+  full_run: high

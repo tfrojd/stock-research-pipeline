@@ -1,0 +1,42 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+# Avtech prints profit in 0.1 MSEK and quarterly EPS with two (Q3 2026) or three (Q4 2025) decimals,
+# so EPS comparisons on these small figures carry rounding of several per cent.
+# No minority interests: "Periodens resultat" is the parent's profit.
+ticker: AVT B
+borsdata_ins_id: 264
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: AVT-YE2025
+    type: company_pdf
+    title: Avtech Sweden AB (publ) Bokslutskommuniké januari-december 2025
+    url: https://storage.mfn.se/0f66de5d-5be4-455d-8fcc-2e0ea8dd7507/avtech-bokslutskommunike-kvartal-4-2025.pdf
+    retrieved: 2026-11-25
+    sha256: 540beaec9b228ad15ec108dd605002aee8556fc31a749879e5956ead24136081
+  - source_id: AVT-Q3-2026
+    type: company_pdf
+    title: Avtech Sweden AB (publ) Delårsrapport januari-september 2026
+    url: https://storage.mfn.se/fb7d335c-95fd-484b-8a02-d17f8869dec6/avtech-delarsrapport-kvartal-3-2026-sv.pdf
+    retrieved: 2026-11-25
+    sha256: bd5a23618f277b0985d4bd1617837914661a1fba1afb6bce172b1790c5a87115
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 0.30, currency: SEK, unit: units, source_id: AVT-YE2025, page: 11, note: "nettoresultat per aktie före utspädning"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 17.0, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 11, note: "periodens resultat"}
+  - {name: weighted_average_shares, period: FY2025, value: 56480, basis: basic, currency: null, unit: thousands, source_id: AVT-YE2025, page: 11}
+  - {name: revenues, period: FY2025, value: 47.4, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 11, note: "omsättning; summa intäkter 54,4 incl capitalised development"}
+  - {name: operating_income, period: FY2025, value: 16.5, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 11}
+  - {name: cash_and_equivalents, period: FY2025, value: 33.9, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 12}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.070, currency: SEK, unit: units, source_id: AVT-YE2025, page: 11}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 4.0, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 11}
+  - {name: weighted_average_shares, period: Q4-2025, value: 56480, basis: basic, currency: null, unit: thousands, source_id: AVT-YE2025, page: 11}
+  - {name: revenues, period: Q4-2025, value: 12.9, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 11}
+  - {name: operating_income, period: Q4-2025, value: 3.7, currency: SEK, unit: millions, source_id: AVT-YE2025, page: 11}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.06, currency: SEK, unit: units, source_id: AVT-Q3-2026, page: 10}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 3.1, currency: SEK, unit: millions, source_id: AVT-Q3-2026, page: 10}
+  - {name: weighted_average_shares, period: Q3-2026, value: 56480, basis: basic, currency: null, unit: thousands, source_id: AVT-Q3-2026, page: 10}
+  - {name: revenues, period: Q3-2026, value: 10.3, currency: SEK, unit: millions, source_id: AVT-Q3-2026, page: 10}
+  - {name: operating_income, period: Q3-2026, value: 3.0, currency: SEK, unit: millions, source_id: AVT-Q3-2026, page: 10}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 42.8, currency: SEK, unit: millions, source_id: AVT-Q3-2026, page: 11}
+unknowns:
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "balance sheet p11 shows no long-term liabilities and 9,8 MSEK short-term liabilities, not itemised; no borrowings or leases printed"}

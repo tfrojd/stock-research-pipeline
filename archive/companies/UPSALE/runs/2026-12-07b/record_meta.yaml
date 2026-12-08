@@ -1,0 +1,541 @@
+# Written by src/analysis/full_run.py (claude-haiku-5-5, full-run-v2), 2026-12-07.
+instrument:
+  name: Upsales
+  report_currency: SEK
+  price_currency: SEK
+  borsdata_ins_id: 1790
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-07
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  retrieved: *id001
+  title: Börsdata daily price, Upsales, close 2026-12-04
+extra_sources:
+- source_id: FULL-RUN-2026-12-07b
+  type: other
+  title: Upsales full run (claude-haiku-5-5, full-run-v2), 2026-12-07
+- source_id: BORSDATA-REPORTS
+  type: borsdata_api
+  title: Börsdata fiscal years, Upsales, after corrections
+  retrieved: *id001
+- source_id: UPSALE-YE2025
+  type: company_pdf
+  title: Upsales Technology AB (publ) Year-end report Q4 2025
+  url: https://storage.mfn.se/1f08b83d-e487-412e-a32d-f289b1d653f7/year-end-report-q4-2025.pdf
+  retrieved: 2026-11-25
+  sha256: 0a46249239348caed029ac8b97385b3704f37e3a9558ac790ddbacdcd3f89200
+- source_id: UPSALE-Q3-2026
+  type: company_pdf
+  title: Upsales Technology AB (publ) Interim report Q3 2026
+  url: https://storage.mfn.se/3f7727f4-d7f7-484a-8f17-fdccb8adc90f/interim-report-q3-2026.pdf
+  retrieved: 2026-11-25
+  sha256: e2d883adce2497cf65d452c761f9fca1ddf5801cccc32a30e137be86cbd9cc85
+gates:
+- - 1
+  - Pass
+  - 'The latest close is in the company input, not in the reports. The input gives a current trailing P/E of 15.7 against
+    a trailing median of 26.0 and a next-year median of 35.6, so the stock trades well below its own history. The earnings
+    base changed: Aira was distributed in May 2026 and Q3 margins are flattered by timing and one-off income. The price
+    could be wrong either way, so the record continues. (UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p2)'
+- - 2
+  - Pass
+  - Earnings move with the ARR line and with cost timing. ARR rose MSEK 0.6 in the quarter, and personnel costs were KSEK
+    -48,412 for Jan-Sep 2026 against KSEK -51,443 a year earlier. Operating leverage is high on a cost base with a large
+    personnel line; the CEO attributes Q3 margins to vacation timing and MSEK 1.6 of one-off partnership income. The drivers
+    are observable from the reports, so there is no binary stop. (UPSALE-Q3-2026 p1, UPSALE-Q3-2026 p7, UPSALE-Q3-2026 p2)
+- - 3
+  - Conditional
+  - 'Returns on capital look high in the printed figures: total equity is KSEK 16,967 and net cash is MSEK 36.4 at 30 September
+    2026. The moat evidence is mostly company statements, such as a strong LTV/CAC ratio and an AI-native product. The CEO
+    links slow growth to a slow market, many no-decisions and strong competition. Durability depends on ARR growth, which
+    was 4.7% over twelve months. Conditional, not a stop. (UPSALE-Q3-2026 p8, UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p3, UPSALE-Q3-2026
+    p2, UPSALE-Q3-2026 p1)'
+- - 4
+  - Conditional
+  - The year-end letter expected revenue growth to accelerate through 2026, but Q3 ARR growth was 4.7% over twelve months.
+    A new CEO from 31 July 2026 will switch the primary earnings metric to EBITDAC for 2027, a metric the pack does not
+    define. Q3 excludes Aira while the prior comparatives include it. Warrant transfer deadlines for the CEO were extended
+    during a closed period. Reported figures reconcile internally; the forecast gap and the metric switch need watching.
+    (UPSALE-YE2025 p3, UPSALE-Q3-2026 p1, UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p6)
+- - 5
+  - Conditional
+  - 'No borrowings line is printed, and the CEO describes the company as debt free. Cash is MSEK 36.4 and non-current lease
+    liabilities are KSEK 1,332. Prepaid and accrued income is KSEK 61,345, and changes in current liabilities were KSEK
+    -17,101 for Jan-Sep 2026, so an unwind of prepayments would draw on cash. Customer and product concentration and churn
+    are not printed. One risk needs watching: the prepaid-income unwind. No single event is shown to permanently impair
+    the equity. (UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p8, UPSALE-Q3-2026 p10)'
+- - 6
+  - Pass
+  - 'Each scenario uses five inputs: sales growth from the FY2025 base, EBIT margin, net financial cost, exit P/E on next-year
+    EPS and dividend growth. The starting points are the printed FY2025 EBIT margin of 18.6% and ARR growth of 4.7% over
+    twelve months; the Q3 EBIT margin of 38.7% is flagged as timing-affected. Margins and growth are ASSUMPTIONS and no
+    private facts are inferred. Probabilities are judgments tied to scenario drivers. (UPSALE-YE2025 p12, UPSALE-Q3-2026
+    p1, UPSALE-Q3-2026 p11, UPSALE-Q3-2026 p2)'
+- - 7
+  - Pass
+  - 'Incremental margin is an ASSUMPTION at 0.5. The printed FY2025 figures show EBIT rising faster than net sales: operating
+    income went from KSEK 22,913 to KSEK 28,223 while net sales went from KSEK 144,769 to KSEK 152,031. That supports a
+    high incremental margin on a largely fixed cost base. The model computes the option-style measures; the exit multiple
+    and the EBIT margin are likely the most sensitive inputs because the exit is on next-year EPS. (UPSALE-YE2025 p8)'
+- - 8
+  - Conditional
+  - Cash from operations for Jan-Sep 2026 was KSEK 23,681 against net income of KSEK 21,413. Income tax paid was KSEK -4,458
+    against income tax of KSEK -6,753. Capitalised development costs of KSEK 7,023 in Jan-Sep 2026 sit inside operating
+    income, and were KSEK 17,057 in FY2025. Dividend paid is KSEK -17,229 in the cash flow but KSEK -23,144 in the equity
+    statement, and the pack does not explain the gap. Conditional until the gap and the Aira accounting are checked. (UPSALE-Q3-2026
+    p10, UPSALE-Q3-2026 p7, UPSALE-Q3-2026 p9, UPSALE-YE2025 p8)
+- - 9
+  - Pass
+  - Weighted value SEK 34.95 and decision price SEK 29.70 after a 15% margin, against SEK 25.40.
+- - 10
+  - Not run
+  - The separate red team has not reviewed this run yet.
+- - 12
+  - Set up
+  - Checks and triggers are listed under monitoring.
+margin_of_safety:
+  rationale: Flat 15%, the default in config/valuation.yaml.
+  drivers:
+    uncertainty: Whether the earnings base after the Aira distribution is comparable, whether Q3 margins persist, and whether
+      ARR growth turns up as the year-end report expected.
+    irreversibility: Product headcount cuts and the change of CEO are largely done. Lost ARR from churn is hard to recover
+      quickly, and the small equity base means one weak year matters.
+    information_asymmetry: The Aira effect on comparatives, the EBITDAC definition and the dividend gap cannot be verified
+      from the pack. The company's own investment case page is referred to in the year-end report but is not in the pack.
+macro_binary_flags:
+- variable: EU-US data framework and US CLOUD Act access
+  type: political
+  treatment: Not in any scenario's drivers. The company describes it as a possible tailwind; it is treated as an unmodelled
+    political risk.
+- variable: Swedish tax treatment of the Aira distribution
+  type: legal
+  treatment: Not modelled. No tax amounts are printed in the pack, so any tax exposure is UNKNOWN.
+- variable: European procurement shift toward domestic providers
+  type: political
+  treatment: Company view only. Not forced into the base case; no scenario relies on it.
+risks:
+- ARR growth has slowed to 4.7% over twelve months after a year-end outlook of acceleration; the Q3 quarter added MSEK 0.6
+  of ARR.
+- Reported margins are not comparable across the Aira distribution, and Q3 margins are timing-affected and include one-off
+  income.
+- Prepaid and accrued income is printed above cash; a fall in prepayments would reduce cash.
+- The switch to EBITDAC as the primary metric for 2027 may make earnings harder to compare with earlier reports.
+- Warrant programmes, including a CEO programme of about 2.1% dilution, add to the share count over time.
+- Management and product headcount changed in 2026; delivery risk for the Q4 product release and the vertical solutions.
+- A slow market in key segments and strong competition, as described by the CEO, could keep ARR growth low.
+- Demand for European data-sovereign providers is presented as a tailwind but depends on political decisions.
+facts:
+- name: revenues
+  value: 152031.0
+  unit: thousands
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 8
+  currency: SEK
+- name: operating_income
+  value: 28223.0
+  unit: thousands
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 8
+  currency: SEK
+- name: profit_to_equity_holders
+  value: 22455.0
+  unit: thousands
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 8
+  currency: SEK
+- name: earnings_per_share
+  value: 1.33
+  unit: units
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 8
+  currency: SEK
+- name: capitalised_development_costs
+  value: 17057.0
+  unit: thousands
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 8
+  currency: SEK
+- name: operating_cash_flow
+  value: 35205.0
+  unit: thousands
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 11
+  currency: SEK
+- name: dividend_per_share
+  value: 0.75
+  unit: units
+  period: FY2025
+  source_id: UPSALE-YE2025
+  page: 6
+  currency: SEK
+- name: revenues
+  value: 42308.0
+  unit: thousands
+  period: Q3-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: operating_income
+  value: 16388.0
+  unit: thousands
+  period: Q3-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: profit_to_equity_holders
+  value: 13057.0
+  unit: thousands
+  period: Q3-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: earnings_per_share
+  value: 0.78
+  unit: units
+  period: Q3-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: revenues
+  value: 124516.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: operating_income
+  value: 27890.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: profit_to_equity_holders
+  value: 21413.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: earnings_per_share
+  value: 1.27
+  unit: units
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: capitalised_development_costs
+  value: 7023.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: income_tax
+  value: -6753.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+  currency: SEK
+- name: operating_cash_flow
+  value: 23681.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 10
+  currency: SEK
+- name: income_tax_paid
+  value: -4458.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 10
+  currency: SEK
+- name: changes_in_current_liabilities
+  value: -17101.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 10
+  currency: SEK
+- name: dividend_paid
+  value: -17229.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 10
+  currency: SEK
+- name: dividend_equity_statement
+  value: -23144.0
+  unit: thousands
+  period: 9M-2026
+  source_id: UPSALE-Q3-2026
+  page: 9
+  currency: SEK
+- name: cash
+  value: 36371.0
+  unit: thousands
+  period: '2026-09-30'
+  source_id: UPSALE-Q3-2026
+  page: 8
+  currency: SEK
+- name: lease_liabilities_noncurrent
+  value: 1332.0
+  unit: thousands
+  period: '2026-09-30'
+  source_id: UPSALE-Q3-2026
+  page: 8
+  currency: SEK
+- name: accrued_expenses_and_prepaid_income
+  value: 61345.0
+  unit: thousands
+  period: '2026-09-30'
+  source_id: UPSALE-Q3-2026
+  page: 8
+  currency: SEK
+- name: total_equity
+  value: 16967.0
+  unit: thousands
+  period: '2026-09-30'
+  source_id: UPSALE-Q3-2026
+  page: 8
+  currency: SEK
+- name: shares
+  value: 16838375.0
+  unit: units
+  period: Q3-2026
+  source_id: UPSALE-Q3-2026
+  page: 7
+- name: arr
+  value: 154593.0
+  unit: thousands
+  period: '2026-09-30'
+  source_id: UPSALE-Q3-2026
+  page: 11
+  currency: SEK
+- name: ebitda
+  value: 19489.0
+  unit: thousands
+  period: Q3-2026
+  source_id: UPSALE-Q3-2026
+  page: 11
+  currency: SEK
+- name: employees
+  value: 48.0
+  unit: units
+  period: '2026-09-30'
+  source_id: UPSALE-Q3-2026
+  page: 4
+claims:
+- text: The price is SEK 25.4 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Q3-2026 net sales were MSEK 42.3 (38.2), up 10.9%, and EBIT was MSEK 16.4 (10.9). These Q3 figures exclude Aira,
+    which was distributed in May 2026.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 4
+- text: ARR at 30 September 2026 was MSEK 154.6, an increase of 4.7% over the last 12 months, and ARR rose MSEK 0.6 during
+    the quarter.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 1
+- text: The year-end letter said the conditions for continued acceleration in revenue growth were clearly in place. ARR
+    growth for FY2025 was 7.8%. (UPSALE-YE2025 p3, UPSALE-YE2025 p12)
+  tag: FACT
+  source_ids:
+  - UPSALE-YE2025
+  page: 3
+- text: Aira was distributed on 22 May 2026 through the Lex ASEA route. Jan-Sep 2026 results include Aira up to 21 May 2026,
+    and prior period comparatives include Aira for the full periods presented. (UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4)
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 2
+- text: The CEO letter reports a Q3 EBITDA margin of 46%, the highest in a quarter, and says Q3 margins are higher than
+    expected for other quarters because of vacation timing. Q3 includes MSEK 1.6 of non-recurring partnership income.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 2
+- text: The CEO says management will switch the primary earnings metric to EBITDAC for 2027.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 2
+- text: Johan Kallblad became CEO on 31 July 2026; founder Daniel Wikberg remains on the Board. A CEO warrant programme
+    of up to 348,132 warrants, about 2.1% dilution, was resolved on 22 September 2026. (UPSALE-Q3-2026 p6, UPSALE-Q3-2026
+    p5)
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 6
+- text: The Board extended the CEO warrant deadlines because the CEO was in a closed period. The warrants are to be transferred
+    at market value no later than 26 October 2026.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 6
+- text: The board proposed a FY2025 dividend below the prior year's amount, and the CEO wrote that growth should be prioritized
+    over dividends.
+  tag: FACT
+  source_ids:
+  - UPSALE-YE2025
+  page: 4
+- text: A December 2025 product reorganisation phased out about 14 positions. The company says the process was negotiated
+    with the union and was not driven by cost reduction. (UPSALE-YE2025 p4, UPSALE-YE2025 p6, UPSALE-YE2025 p7)
+  tag: FACT
+  source_ids:
+  - UPSALE-YE2025
+  page: 4
+- text: Employees at period end were 48, against 69 a year earlier.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 4
+- text: Net cash at 30 September 2026 was MSEK 36.4 (20.5). Net cash is defined as cash and bank balances minus interest-bearing
+    liabilities, excluding lease liabilities. (UPSALE-Q3-2026 p4, UPSALE-Q3-2026 p16)
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 4
+- text: Accrued expenses and prepaid income were KSEK 61,345 at 30 September 2026, against KSEK 76,421 at 31 December 2025.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 8
+- text: Prepaid income is printed above cash, so part of the liquidity may be needed to deliver services already billed.
+    Whether any cash is owed to customers or restricted is not printed.
+  tag: INFERENCE
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 8
+- text: Subscription revenue was 92.4% of net sales in Jul-Sep 2026, against 95.9% a year earlier.
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 11
+- text: Cash flow from operating activities for Jan-Sep 2026 was KSEK 23,681 against net income of KSEK 21,413, and changes
+    in current liabilities were KSEK -17,101. (UPSALE-Q3-2026 p10, UPSALE-Q3-2026 p7)
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 10
+- text: The cash flow statement shows dividend paid of KSEK -17,229 for Jan-Sep 2026, while the equity statement shows KSEK
+    -23,144. The pack does not explain the difference. (UPSALE-Q3-2026 p10, UPSALE-Q3-2026 p9)
+  tag: FACT
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 10
+- text: Capitalised development costs were KSEK 17,057 in FY2025 and KSEK 7,023 in Jan-Sep 2026, shown within operating
+    income. (UPSALE-YE2025 p8, UPSALE-Q3-2026 p7)
+  tag: FACT
+  source_ids:
+  - UPSALE-YE2025
+  - UPSALE-Q3-2026
+  page: 8
+- text: The size of Aira in the comparatives and in 2026 before 21 May is not printed, so the CEO's organic growth statement
+    of 11% cannot be checked from the pack. (UPSALE-Q3-2026 p2, UPSALE-Q3-2026 p4)
+  tag: UNKNOWN
+  source_ids:
+  - UPSALE-Q3-2026
+  page: 2
+- text: The Jan-Sep 2026 EBIT margin is not printed. Scenario EBIT margins are ASSUMPTIONS, using the printed FY2025 EBIT
+    margin as context. (UPSALE-Q3-2026 p7, UPSALE-YE2025 p12)
+  tag: ASSUMPTION
+  source_ids:
+  - UPSALE-Q3-2026
+  - UPSALE-YE2025
+  page: 7
+- text: Net cash from the 2026-09-30 balance sheet is SEK 36.4 million. SEK 2.16 a share is added to each scenario.
+  tag: INFERENCE
+  source_ids:
+  - UPSALE-Q3-2026
+- text: 'Own P/E history on the next four quarters'' EPS, 52 month-ends from 2021-09 to 2025-12: median 35.6, middle half
+    27.1 to 41.9. The current trailing P/E is 15.7.'
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+  - BORSDATA-REPORTS
+- text: Scenario growth, margins, multiples, dividends and probabilities are the model's estimates.
+  tag: ASSUMPTION
+  source_ids:
+  - FULL-RUN-2026-12-07b
+unknowns:
+- text: Aira's net sales and EBIT in the 2025 comparatives and in 2026 up to 21 May 2026 are not printed, so organic growth
+    cannot be checked.
+  how_to_find_out: Q2-2026 interim report and the group note on the Aira distribution; neither is in the pack.
+- text: Quarterly figures for Q1-2026 and Q2-2026 are not in the pack, so a four-quarter history cannot be built from the
+    record.
+  how_to_find_out: 'Q1 and Q2 2026 interim reports (dates in the financial calendar: 22 April 2026 and 22 July 2026).'
+- text: Customer concentration, churn rate and customer count are not printed.
+  how_to_find_out: Annual report 2026 (28 April 2027 per the financial calendar) and the year-end report 2026 (17 February
+    2027).
+- text: Whether any cash is restricted or belongs to customers (customer_cash) is not printed.
+  how_to_find_out: Cash and liquidity note in the annual report 2026.
+- text: No borrowings line is printed in the balance sheet; the current lease liability is not printed separately.
+  how_to_find_out: Year-end report 2026 balance sheet and lease note.
+- text: EBITDAC is named as the primary earnings metric for 2027 but is not defined in the pack.
+  how_to_find_out: Definitions section of the year-end report 2026 (17 February 2027).
+- text: Dividend paid in Jan-Sep 2026 differs between the cash flow statement, the equity statement and the parent company
+    statements.
+  how_to_find_out: Notes on dividends in the annual report 2026 and the annual general meeting resolution of 15 May 2026.
+- text: Tax treatment and any tax exposure from the Aira distribution under the Lex ASEA route are not printed.
+  how_to_find_out: Tax note in the annual report 2026 and company tax disclosures.
+- text: Long-term financial goals that the CEO says will be published with the year-end 2026 report are not yet available.
+  how_to_find_out: Year-end report 2026 (17 February 2027).
+validation:
+  status: pass
+  failed_checks: []
+run_meta:
+  models:
+  - claude-haiku-5-5
+monitoring_checks:
+- metric: ARR at period end
+  source_field: arr
+  operator: '>='
+  threshold: 154593.0
+  unit: thousands SEK
+  period: quarter
+- metric: Operating income in the quarter
+  source_field: operating_income
+  operator: '>='
+  threshold: 7399.0
+  unit: thousands SEK
+  period: quarter
+- metric: Cash and cash equivalents
+  source_field: cash
+  operator: '>='
+  threshold: 36371.0
+  unit: thousands SEK
+  period: quarter
+qualitative_checks:
+- check: Net sales growth against ARR growth
+  confirms: Reported net sales growth of 11.5% for nine months
+  contradicts: ARR growth of 4.7% over twelve months
+- check: Churn language against ARR additions
+  confirms: Churn rates have continued to decline
+  contradicts: ARR increased by MSEK 0.6 during the quarter
+- check: Q3 margin language against run rate
+  confirms: Highest margin ever in a quarter
+  contradicts: Margins in Q3 are higher than what should be expected for other quarters
+triggers:
+- type: report
+  date: 2027-02-17
+- type: rerun
+  date: 2027-02-17
+decision:
+  question_for_owner: The price of SEK 25.40 on 2026-12-04 is at or below the decision price of SEK 29.70. Read the red
+    team's challenges, then decide what further checks Upsales needs.
+separate_red_team: true

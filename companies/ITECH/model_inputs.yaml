@@ -1,0 +1,182 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/ITECH/.
+meta:
+  sources:
+  - source_id: ITECH-RUN-2026-12-01
+    type: other
+    title: I-Tech pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: ITECH
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 69.0
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: ITECH-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 12.0
+  unit: millions
+  source: ITECH-Q3-2026
+  note: 11,997,777, p11
+tax_rate:
+  value: 0.206
+  source: ITECH-RUN-2026-12-01
+  tag: ASSUMPTION
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 0.5
+base_scenario: base
+incremental_margin:
+  value: 0.5
+  source: ITECH-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: gross margin about 60% with a small fixed cost base
+current_ebit_margin:
+  value: 0.333
+  source: ITECH-Q3-2026
+  note: Q1-Q3 2026 operating result 53,311 on net sales 160,156 TSEK, p2
+net_debt_m:
+  value: 0
+  unit: millions
+  source: ITECH-Q3-2026
+  note: net cash 177.2 MSEK
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: ITECH-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Regulators outside the EU follow the EU non-renewal, or paint makers reduce use of medetomidine
+    to avoid regulatory risk, while shipping demand weakens.
+  net_sales_m:
+    value: 140
+    unit: millions
+    source: ITECH-RUN-2026-12-01
+    note: 2029 net sales, MSEK
+  ebit_margin:
+    value: 0.22
+    source: ITECH-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -3
+    unit: millions
+    source: ITECH-RUN-2026-12-01
+    note: interest income
+  exit_metric: pe
+  exit_multiple:
+    value: 12
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 1.0
+    tag: ASSUMPTION
+    source: ITECH-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 1.0
+    tag: ASSUMPTION
+    source: ITECH-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 12
+    source: ITECH-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 16.1
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.5
+    source: ITECH-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: The EU decision stays limited to the EU (about 4% of sales); adoption by the large paint makers
+    keeps growing at mid-teens rates as in 2026 (organic growth 15% at CMP, 18% at Jotun, 63% at PPG).
+  net_sales_m:
+    value: 260
+    unit: millions
+    source: ITECH-RUN-2026-12-01
+  ebit_margin:
+    value: 0.3
+    source: ITECH-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -4
+    unit: millions
+    source: ITECH-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 16
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 1.6
+    tag: ASSUMPTION
+    source: ITECH-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 2.0
+    tag: ASSUMPTION
+    source: ITECH-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 16
+    source: ITECH-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 16.1
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: ITECH-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: More paint makers move to commercial use (seven of nine are active) and new applications (aquaculture)
+    add revenue at higher margins.
+  net_sales_m:
+    value: 330
+    unit: millions
+    source: ITECH-RUN-2026-12-01
+  ebit_margin:
+    value: 0.35
+    source: ITECH-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -4
+    unit: millions
+    source: ITECH-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 16.1
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 1.8
+    tag: ASSUMPTION
+    source: ITECH-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 2.5
+    tag: ASSUMPTION
+    source: ITECH-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 18
+    source: ITECH-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 16.1
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 177.216
+  as_of: 2026-09-30
+  source: ITECH-Q3-2026
+  note: p8; no borrowings printed

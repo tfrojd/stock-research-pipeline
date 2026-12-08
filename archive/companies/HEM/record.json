@@ -1,0 +1,658 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "HEM-2026-12-01",
+  "instrument": {
+    "borsdata_ins_id": 2127,
+    "ticker": "HEM",
+    "name": "Hemnet",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-01",
+  "data_cutoff": "2026-12-01",
+  "price": {
+    "value": 50.65,
+    "currency": "SEK",
+    "date": "2026-11-30",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "At SEK 50.65 the price is about 13 times LTM EPS of SEK 3.81, after earnings fell; the price assumes the platform keeps much of its position (triage implied growth 0.0322)."
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Drivers are clear (paid listings times ARPL), but the outcome depends on whether agents and sellers keep listing on Hemnet as competitors gain listings, which is hard to judge from outside."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Brand awareness of 97% among sellers and twice the sessions of the nearest competitor, but the listing moat is weakening: paid listings fell 29.6% in Q3 2026."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "A new board was elected in September 2026 and the buyback paused; management is candid about the pivot but the strategy is changing fast."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Net debt 717.5 MSEK (1.3 times LTM EBITDA) taken on for buybacks while revenue falls."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Base case EPS about SEK 4.6 in 2029 on SEK 1.3bn net sales at a 42% margin."
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Very high operating leverage: most costs are fixed, so listing volume moves profit far more than sales."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Operating cash flow SEK 340.9m in Jan-Sep 2026; revenue recognition for 'Sell first, pay later' shifts timing."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-12-01",
+      "reason": "Weighted value about SEK 57.6 and decision price SEK 40.5 after a 30% margin, against SEK 50.65.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Red team complete (separate call, fresh context): The base case is a recovery presented as stabilisation. It needs net sales of 1300 against LTM 1268.5, yet that LTM figure still contains a Q4 2025 quarter of 348.1, while the latest quarter was 301.5 and falling 17.8%. Since then Hemnet has launched a free listing tier, folded the previous Plus features into Bas at no extra cost, and begun to index agency websites. Each step lowers the reason to pay for a basic listing, and no reported quarter yet shows the effect. Giving away the entry product suggests that full inventory no longer comes to Hemnet by default, which was the basis of its pricing. If paid volume shrinks and ARPL stalls together, the cost base offers little protection: the record uses an 80.0% incremental margin, and Jan-Sep 2026 operating profit fell 38.6% on a 21.9% sales decline. Net debt rose to 717.5 from 516.4 at year-end while SEK 413.6 million went to share repurchases, so the company enters this test with less room. The weighted value also leans on a bull case with sales above the FY2025 peak and an EBIT margin above any full-year level on the cited pages.",
+      "model": "claude-opus-5-5"
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "The Q4 report on 2027-01-28 shows the first months of free listings and the new agent compensation model."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "shares_m",
+      "name": "Shares, exit year (scenario-specific)",
+      "unit": "millions"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.35,
+      "probability_rationale": "Agents keep moving listings to Booli, Boneo and their own sites; free listings cannibalise paid ones and Hemnet's pricing power erodes.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 900.0,
+        "ebit_margin": 0.3,
+        "net_financial_cost_m": 35.0,
+        "cumulative_dividends_per_share": 2.0,
+        "shares_m": 89.4
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 2.087136465324385,
+        "value_pv": 22.36325640638786,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "probability_rationale": "The complete-inventory strategy keeps buyers on Hemnet, paid listings stabilise at a lower level, ARPL keeps rising, and the SEK 80-85m restructuring lifts the margin.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 1300.0,
+        "ebit_margin": 0.42,
+        "net_financial_cost_m": 30.0,
+        "cumulative_dividends_per_share": 4.0,
+        "shares_m": null
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 15.0,
+      "outputs": {
+        "eps": 4.62942372881356,
+        "value_pv": 60.58281946065706,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "Full market coverage restores Hemnet's position, the property market recovers, and premium products and B2B (banks, new construction) grow.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 1650.0,
+        "ebit_margin": 0.5,
+        "net_financial_cost_m": 25.0,
+        "cumulative_dividends_per_share": 5.1,
+        "shares_m": 87.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 18.0,
+      "outputs": {
+        "eps": 7.301149425287357,
+        "value_pv": 112.39192545594564,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 57.567793590720555,
+    "margin_of_safety": {
+      "value": 0.3,
+      "drivers": {
+        "uncertainty": "High; paid listings fell 29.6% in Q3 2026.",
+        "irreversibility": "Moderate; lost network position is hard to win back.",
+        "information_asymmetry": "Moderate; competitor listing shares are reported only by third parties."
+      },
+      "rationale": "One 30% margin on final value. The listing moat is under attack from agent-owned and other portals while the company has taken on debt, and the new strategy is untested."
+    },
+    "decision_price": 40.5,
+    "rounding_step": 0.5,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "da69e308e0b75c38d8473a470eb25fb1f47994ae",
+      "xlsx_path": "companies/HEM/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 80.0% / current EBIT margin 36.6% (% change in EBIT per 1% change in sales)",
+      "value": 2.185792349726776,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 80.0% / 42.0%",
+      "value": 1.9047619047619049,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.5174825174825175,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 1.9730941704035876,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.020155038759689825,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.018971810972583603,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.025193798449612226,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.023714763715729337,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 57.57)",
+      "value": 58.24727073777152,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.018116950579719737,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 717.5m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.0643723163841808,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.013905038759689922,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [
+    "Agents moving listings to Booli, Boneo and their own sites.",
+    "Free listings cannibalising paid listings.",
+    "Debt taken on for buybacks while earnings fall.",
+    "Swedish housing market volumes."
+  ],
+  "facts": [
+    {
+      "name": "net_sales_ltm",
+      "value": 1268.5,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "HEM-Q3-2026",
+      "page": 1
+    },
+    {
+      "name": "operating_profit_ltm",
+      "value": 464.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "HEM-Q3-2026",
+      "page": 1
+    },
+    {
+      "name": "eps_ltm",
+      "value": 3.81,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "HEM-Q3-2026",
+      "page": 1
+    },
+    {
+      "name": "paid_listings_growth_pct",
+      "value": -29.6,
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "HEM-Q3-2026",
+      "page": 1
+    },
+    {
+      "name": "arpl",
+      "value": 8986.0,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "Q3-2026",
+      "source_id": "HEM-Q3-2026",
+      "page": 1
+    },
+    {
+      "name": "net_debt",
+      "value": 717.5,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "HEM-Q3-2026",
+      "page": 17
+    },
+    {
+      "name": "shares_outstanding",
+      "value": 89436236.0,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "HEM-Q3-2026",
+      "page": 15
+    },
+    {
+      "name": "dividend_per_share",
+      "value": 1.9,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "HEM-YE2025",
+      "page": 1
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "Paid listings growth",
+      "source_field": "company report (paid listings)",
+      "operator": ">=",
+      "threshold": -10.0,
+      "contradicts_below": -25.0,
+      "unit": "%",
+      "period": "quarter",
+      "status": "open",
+      "note": "Q3 2026 was -29.6%; Börsdata has no listings field."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Listings",
+      "confirms": "Published and paid listings stabilise in 2027",
+      "contradicts": "Paid listings keep falling after free listings launch",
+      "status": "open",
+      "source_id": "HEM-Q3-2026"
+    },
+    {
+      "check": "Agents",
+      "confirms": "More agent chains join partnerships such as 'Under the radar'",
+      "contradicts": "Large chains move exclusively to competitors",
+      "status": "open",
+      "source_id": "WEB-OLM-BOOLI"
+    },
+    {
+      "check": "Restructuring",
+      "confirms": "SEK 80-85m of savings show in costs",
+      "contradicts": "Costs stay flat",
+      "status": "open",
+      "source_id": "HEM-Q3-2026"
+    },
+    {
+      "check": "Debt",
+      "confirms": "Net debt falls with the buyback paused",
+      "contradicts": "Net debt/EBITDA rises above 2x",
+      "status": "open",
+      "source_id": "HEM-Q3-2026"
+    }
+  ],
+  "monitoring_note": "The Q4 report on 2027-01-28 is the first test of free listings and the new agent compensation model.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-01-28"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-01-28"
+    },
+    {
+      "type": "news"
+    },
+    {
+      "type": "price_below",
+      "value": 40.5,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Hemnet, close 2026-11-30 (snapshot 2026-12-01)",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "HEM-RUN-2026-12-01",
+      "type": "other",
+      "title": "Hemnet pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/HEM/model_inputs.yaml",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "HEM-YE2025",
+      "type": "company_pdf",
+      "title": "Hemnet Group AB (publ) Quarterly report Q4 2025 (January-December 2025)",
+      "url": "https://storage.mfn.se/829de8ce-642f-4286-b129-9697ed025da0/hemnet-quarterly-report-q4-2025-eng.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "38619635a08b8554641dfeb0c111bab551901484b04cdeb94260aa9dcc5c247c",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "HEM-Q3-2026",
+      "type": "company_pdf",
+      "title": "Hemnet Group AB (publ) Quarterly report Q3 2026",
+      "url": "https://storage.mfn.se/756c70d9-d5ab-418d-b1be-c0392061788f/hemnet-quarterly-report-q3-2026-eng.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "5cf8113fd9ff685446ef580a94529d676fc1177fd6e16eec3da32bbe251bc1f5",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-REALTID-HEM",
+      "type": "web",
+      "title": "Realtid: Konkurrenterna visar fler annonser än Hemnet – trendbrott",
+      "url": "https://www.realtid.se/fastigheter/konkurrenterna-visar-fler-annonser-an-hemnet-trendbrott/",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-OLM-BOOLI",
+      "type": "web",
+      "title": "Online Marketplaces: Swedish challenger Booli secures powerful partnership ahead of Hemnet showdown",
+      "url": "https://www.onlinemarketplaces.com/articles/swedish-challenger-booli-secures-powerful-partnership-ahead-of-hemnet-showdown/",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 50.65 at the 2026-11-30 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Hemnet launched a free entry-level listing option on 20 October 2026, will index listings from agency websites, introduced a new agent compensation model on 1 November, and announced a restructuring with SEK 80-85m of annual savings.",
+      "tag": "FACT",
+      "source_ids": [
+        "HEM-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "A new board was elected on 2 September 2026 and the buyback was paused from 14 September.",
+      "tag": "FACT",
+      "source_ids": [
+        "HEM-Q3-2026"
+      ],
+      "page": 1
+    },
+    {
+      "text": "Competing portals showed more listings than Hemnet, and Booli signed a partnership with a large agent chain in 2026.",
+      "tag": "FACT",
+      "source_ids": [
+        "WEB-REALTID-HEM",
+        "WEB-OLM-BOOLI"
+      ]
+    },
+    {
+      "text": "Hemnet's pricing power over listings is weakening.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "HEM-Q3-2026",
+        "WEB-REALTID-HEM"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, multiples and dividends are Claude's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "HEM-RUN-2026-12-01"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Share of Swedish listings on Hemnet versus competitors.",
+      "how_to_find_out": "Third-party listing counts (Booli, Boneo, Hemnet) month by month."
+    },
+    {
+      "text": "How the free listing option affects paid conversion.",
+      "how_to_find_out": "Q4 2026 and Q1 2027 reports."
+    }
+  ],
+  "validation": {
+    "status": "warn",
+    "failed_checks": []
+  },
+  "red_team": {
+    "model": "claude-opus-5-5",
+    "fresh_context": true,
+    "strongest_case": "The base case is a recovery presented as stabilisation. It needs net sales of 1300 against LTM 1268.5, yet that LTM figure still contains a Q4 2025 quarter of 348.1, while the latest quarter was 301.5 and falling 17.8%. Since then Hemnet has launched a free listing tier, folded the previous Plus features into Bas at no extra cost, and begun to index agency websites. Each step lowers the reason to pay for a basic listing, and no reported quarter yet shows the effect. Giving away the entry product suggests that full inventory no longer comes to Hemnet by default, which was the basis of its pricing. If paid volume shrinks and ARPL stalls together, the cost base offers little protection: the record uses an 80.0% incremental margin, and Jan-Sep 2026 operating profit fell 38.6% on a 21.9% sales decline. Net debt rose to 717.5 from 516.4 at year-end while SEK 413.6 million went to share repurchases, so the company enters this test with less room. The weighted value also leans on a bull case with sales above the FY2025 peak and an EBIT margin above any full-year level on the cited pages.",
+    "changes_made": "None. The scenarios are as they were before this review.",
+    "backend": "cli",
+    "prompt_version": "red-team-v1",
+    "run_date": "2026-12-07",
+    "challenges": [
+      {
+        "text": "The base case exits at net sales of 1300, above LTM 1268.5. The LTM figure is flattered by Q4 2025 at 348.1; Q3 2026 was 301.5, down 17.8%, and Jan-Sep was down 21.9%. The rationale says paid listings 'stabilise at a lower level', but sales above LTM require growth from the current quarterly pace. That growth must come from ARPL or B2B, and 'Other services' revenue also fell in Q3, to 44.1 from 46.9. The base sales input should move down or be justified by an explicit paid listings times ARPL build, which the record does not show.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEM-Q3-2026",
+          "HEM-YE2025"
+        ],
+        "page": 15
+      },
+      {
+        "text": "The record leans on the 29.6% fall in paid listings as proof of a weakening moat but omits context that softens it. Published listings fell 13.0% in Q3. Page 2 says net sales and paid listings were partly affected by the deferred-payment option, where revenue is recognised only when the property changes hands. Point-in-time revenue rose to 102.1 from 5.7. The published decline also eased from 18.9% for Jan-Sep. Part of the headline drop is therefore timing, not lost share. This cuts against an overly harsh reading of Q3, and the record should show both listing measures.",
+        "tag": "FACT",
+        "source_ids": [
+          "HEM-Q3-2026"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The bull case is too easy at a probability of 0.2. It needs sales of 1650, above the FY2025 figure of 1,526.8, and an EBIT margin of 0.5, when FY2025 operating margin was 44.1%. A margin near that level appears on the cited pages only as EBITDA margin (50.3% in FY2025). It also assumes an exit multiple of 18 and fewer shares (87.0) although repurchases are paused. New highs in sales and margin just over two years after introducing free listings is a stack of favourable outcomes, and its value of 112.39 lifts the weighted value materially.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEM-Q3-2026",
+          "HEM-YE2025"
+        ],
+        "page": 17
+      },
+      {
+        "text": "The bear case is not fully bad. It describes agents leaving and pricing power eroding, yet applies a multiple of 12, close to the roughly 13 times LTM EPS at today's price. A platform that has lost its network position would probably not keep nearly the same multiple. The 0.3 margin on sales of 900 also looks generous beside the record's own 80.0% incremental margin: it appears to need most or all of the SEK 80-85m savings to be retained, with no extra agent compensation or marketing to defend share. Multiple and margin should both be tested lower.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEM-Q3-2026",
+          "HEM-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "The record contradicts itself on pricing. One claim infers that pricing power over listings is weakening, while the base rationale says 'ARPL keeps rising'. Page 1 shows ARPL up 9.2% in Q3, slower than 11.3% for Jan-Sep. ARPL was redefined in Q1 2026 to count only paid listings, so it can rise while more listings generate no revenue. Page 2 adds that Bas now includes the previous Plus feature set at no extra cost, which may weaken the case for upgrading. The record omits both the redefinition and the Bas change.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEM-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The competitor evidence cannot be verified. The claim that rival portals show more listings and that Booli signed a large agent chain is tagged FACT, but neither web source has a saved document. Listing counts, dates, counting method and any exclusivity terms are all missing. This is the central question for the moat, the bear probability and the 'Agents' check. Until the pages are saved and read, the claim deserves lower confidence, and Hemnet's share of listings stays unknown, as the record's own unknowns list admits.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "WEB-REALTID-HEM",
+          "WEB-OLM-BOOLI"
+        ]
+      },
+      {
+        "text": "Dividend inputs look high. The year-end report describes the SEK 1.90 dividend as in line with policy and approximately one third of EPS, set when EPS was 5.49. LTM EPS is now 3.81. Base cumulative dividends of 4.0 over a horizon of just over two years imply payouts at or above the FY2025 level from lower earnings, while the board paused repurchases to preserve 'full financial flexibility during a transformative phase'. The base and bull dividend inputs should move down unless a higher payout ratio is argued.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEM-YE2025",
+          "HEM-Q3-2026"
+        ],
+        "page": 1
+      },
+      {
+        "text": "Some model details are unclear. Gate step6 dates base EPS to 2029, but the horizon is just over two years from 2026-12-01, so it is not clear whether the 15 multiple applies to trailing or forward earnings; the 13 times quoted for today's price is trailing. Base shares_m is null, so the share count behind base EPS is not visible, and with repurchases paused it should not sit below the 89,436,236 outstanding. Separately, the SEK 80-85m savings figure is cited to page 2 but appears on page 1.",
+        "tag": "FACT",
+        "source_ids": [
+          "HEM-Q3-2026",
+          "HEM-RUN-2026-12-01"
+        ],
+        "page": 15
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "Base exit-year net sales of 1300: after a free tier is introduced, enough property owners still pay, at a rising ARPL, for revenue to end above the LTM level of 1268.5.",
+      "why_weak": "No reported period includes the free tier, launched on 20 October, or the agent compensation model of 1 November. The current trend points the other way, with Q3 net sales down 17.8% and listing services revenue at 257.4 against 319.8. The only support is management's stated strategy and an input the record itself labels as Claude's estimate. Base carries the largest probability, and with an 80.0% incremental margin a sales shortfall also undermines the 0.42 margin, so one error hits both drivers. The base margin is better supported, through the announced savings, but only if sales arrive.",
+      "how_to_test": "Build base sales from published listings, the paid share of published listings, and ARPL, plus other services. Then compare each element with the Q4 2026 and Q1 2027 reports. Check whether paid listings fall relative to published listings beyond what the deferred-payment option explains, whether ARPL still grows after the Bas change, and whether listing services revenue stops declining year on year."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "Base at 0.45 describes a recovery in sales and margin that no reported quarter yet supports, and bull at 0.2 needs sales and EBIT margin above any full-year level on the cited pages. Weight should move from bull, and to a lesser extent base, towards bear. There is a real counterweight: part of the paid listings decline is revenue timing, the fall in published listings eased in Q3, ARPL still grew, and the savings plan is concrete. That argues for a moderate shift, not an extreme one. If the base sales input is lowered to match a true stabilisation, less probability needs to move. The bear inputs should be reviewed at the same time, since the multiple of 12 softens that outcome."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Paid listings keep falling at a rate below the record's -25.0% contradiction level in the first full quarter after the free tier launch, while published listings are stable or rising. That would show free listings replacing paid ones, not a weak market or revenue timing.",
+        "where_to_see_it": "Paid and published listings in the key figures table of the Q1 2027 report, with an early reading in the Q4 report on 2027-01-28."
+      },
+      {
+        "criterion": "ARPL declines year on year while paid listings are also still declining. The base case needs price to offset lower volume, so both falling together removes its revenue path.",
+        "where_to_see_it": "ARPL and paid listings on page 1 of the quarterly reports, checked for any further change in the ARPL definition."
+      },
+      {
+        "criterion": "A large agent chain stops publishing on Hemnet or moves its listings exclusively to a competitor, so that Hemnet depends on indexing agency websites for that inventory.",
+        "where_to_see_it": "Announcements from agent chains, Booli or Boneo; monthly third-party listing counts; company comments on the share of agent-published listings."
+      },
+      {
+        "criterion": "Administration and commission compensation rises as a share of net sales after the 1 November model, absorbing the SEK 80-85m savings so that operating margin fails to improve on the LTM level of 36.6%.",
+        "where_to_see_it": "Note 3 (other external expenses) and operating margin in the group key ratios of the 2027 quarterly reports."
+      },
+      {
+        "criterion": "Net debt/EBITDA rises above 2x even though share repurchases are paused, showing that falling earnings and not capital returns are driving leverage.",
+        "where_to_see_it": "Group key ratios table in the quarterly reports (1.3 times at 2026-09-30)."
+      }
+    ],
+    "numbers_not_in_input": []
+  },
+  "run_meta": {
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: decision price SEK 40.5 against SEK 50.65 on 2026-11-30. Decide whether Hemnet goes on the watchlist with a price trigger at SEK 40.5 and a rerun after the Q4 report on 2027-01-28."
+  }
+}

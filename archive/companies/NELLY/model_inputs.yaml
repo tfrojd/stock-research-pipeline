@@ -1,0 +1,69 @@
+# Nelly scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). Company facts used (NELLY-Q3-2026 p10): net revenue R12 1,273.1 MSEK, operating profit R12 130.5
+# (10.2%), profit before tax R12 120.4, tax R12 +3.9 (deferred tax asset), EPS R12 SEK 4.14, 29.3m shares at the end
+# of Q3 2026; 836,000 shares repurchased for SEK 30m in Q3 2026 (p2); cash SEK 221.4m, credit facilities unused (p2);
+# deferred tax asset SEK 80.4m (p11). No dividend was paid in 2025 or 2026 (cash-flow statements).
+meta:
+  sources:
+    - source_id: NELLY-RUN-2026-12-01
+      type: other
+      title: Nelly pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: NELLY
+analysis_date: {value: 2026-12-01, source: NELLY-RUN-2026-12-01}
+price: {value: 30.1, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+required_return: {value: 0.10, source: NELLY-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: NELLY-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 28.5, unit: millions, source: NELLY-RUN-2026-12-01, note: "29.3m less further small buybacks (ASSUMPTION)"}
+tax_rate: {value: 0.206, source: NELLY-RUN-2026-12-01, tag: ASSUMPTION, note: "Swedish statutory rate; reported tax is distorted by the deferred tax asset"}
+margin_of_safety: {value: 0.30, source: NELLY-RUN-2026-12-01}
+rounding_step: 0.5
+base_scenario: base
+incremental_margin: {value: 0.25, source: NELLY-RUN-2026-12-01, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.102, source: NELLY-Q3-2026, note: "R12 operating margin, p10"}
+net_debt_m: {value: -221, unit: millions, source: NELLY-Q3-2026, note: "cash 221.4, no bank debt; lease liabilities 285.7 excluded"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.35, source: NELLY-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      The assortment problems of 2026 persist through a CEO and CFO change, discounting rises, and net revenue
+      drifts lower with an operating margin near 5%.
+    net_sales_m: {value: 1200, unit: millions, source: NELLY-RUN-2026-12-01}
+    ebit_margin: {value: 0.05, source: NELLY-RUN-2026-12-01}
+    net_financial_cost_m: {value: 10, unit: millions, source: NELLY-RUN-2026-12-01}
+    shares_m: {value: 29.3, unit: millions, source: NELLY-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 8, source: NELLY-RUN-2026-12-01}
+    dividends: []
+  - name: base
+    probability: {value: 0.45, source: NELLY-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Growth of about 3% a year and an operating margin of about 10%, close to the R12 level, with a small dividend
+      from 2027.
+    net_sales_m: {value: 1380, unit: millions, source: NELLY-RUN-2026-12-01}
+    ebit_margin: {value: 0.10, source: NELLY-RUN-2026-12-01}
+    net_financial_cost_m: {value: 10, unit: millions, source: NELLY-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 10, source: NELLY-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.0, tag: ASSUMPTION, source: NELLY-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.2, tag: ASSUMPTION, source: NELLY-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: NELLY-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      The new assortment process works, own-brand share keeps rising and the margin returns to the 2025 level of
+      about 13% on growing sales.
+    net_sales_m: {value: 1550, unit: millions, source: NELLY-RUN-2026-12-01}
+    ebit_margin: {value: 0.13, source: NELLY-RUN-2026-12-01}
+    net_financial_cost_m: {value: 8, unit: millions, source: NELLY-RUN-2026-12-01}
+    shares_m: {value: 28, unit: millions, source: NELLY-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 12, source: NELLY-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.5, tag: ASSUMPTION, source: NELLY-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.8, tag: ASSUMPTION, source: NELLY-RUN-2026-12-01}

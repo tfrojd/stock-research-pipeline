@@ -1,0 +1,181 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/GULD/.
+meta:
+  sources:
+  - source_id: GULD-RUN-2026-12-01
+    type: other
+    title: Guldbrev pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: GULD
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 14.6
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: GULD-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 20.5
+  unit: millions
+  source: GULD-RUN-2026-12-01
+  note: about 20.85m in 2025 less the synthetic buyback (ASSUMPTION)
+tax_rate:
+  value: 0.206
+  source: GULD-RUN-2026-12-01
+  tag: ASSUMPTION
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 0.5
+base_scenario: base
+incremental_margin:
+  value: 0.35
+  source: GULD-RUN-2026-12-01
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.203
+  source: GULD-Q3-2026
+  note: Q1-Q3 2026 operating margin, p1
+net_debt_m:
+  value: 0
+  unit: millions
+  source: GULD-Q3-2026
+  note: net cash 34.8 MSEK, p3
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: GULD-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Volumes fall back as gold-price attention fades (the CEO notes lower gold volume per customer than
+    in Q1 when media focus on the gold price peaked) and marketing costs stay high.
+  net_sales_m:
+    value: 200
+    unit: millions
+    source: GULD-RUN-2026-12-01
+    note: 2029 net sales, MSEK
+  ebit_margin:
+    value: 0.08
+    source: GULD-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 0
+    unit: millions
+    source: GULD-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 4.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 0.8
+    tag: ASSUMPTION
+    source: GULD-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 0.5
+    tag: ASSUMPTION
+    source: GULD-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 6
+    source: GULD-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 4.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: GULD-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Germany keeps growing and Sweden normalises; net sales stay near the 2025-2026 level with a 15%
+    margin as in Q3 2026.
+  net_sales_m:
+    value: 380
+    unit: millions
+    source: GULD-RUN-2026-12-01
+  ebit_margin:
+    value: 0.15
+    source: GULD-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 0
+    unit: millions
+    source: GULD-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 4.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 1.6
+    tag: ASSUMPTION
+    source: GULD-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 1.6
+    tag: ASSUMPTION
+    source: GULD-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 8
+    source: GULD-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 4.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: GULD-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: The model works in more markets (the company is evaluating new ones) and gold stays high, lifting
+    net sales with margins near 20%.
+  net_sales_m:
+    value: 550
+    unit: millions
+    source: GULD-RUN-2026-12-01
+  ebit_margin:
+    value: 0.2
+    source: GULD-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -1
+    unit: millions
+    source: GULD-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 4.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 2.2
+    tag: ASSUMPTION
+    source: GULD-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 2.6
+    tag: ASSUMPTION
+    source: GULD-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 10
+    source: GULD-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 4.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 43.569
+  customer_cash_m: 8.744
+  as_of: 2026-09-30
+  source: GULD-Q3-2026
+  note: cash p8; reduced to the net cash of 34.825 the company prints on p15

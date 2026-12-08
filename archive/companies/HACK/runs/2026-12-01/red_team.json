@@ -1,0 +1,118 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "b530367599a9ac66bc6befeeefefb60ee814c9410c6f4c30fc1df4e8c2f3d451",
+  "prompt_sha256": "0cdaebb738c605130f4a4c8e502374bfbf5418f2e15efd82564bc2df6a38d009",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "HACK-2026-12-01",
+    "strongest_case": "Growth has stalled, and the record does not say so. It leads with 12% year-over-year growth, but page 16 shows quarterly revenue of EUR 57,610 thousand, 59,294 thousand and 58,105 thousand through 2026, so Q3 fell against Q2. A year earlier Q3 rose strongly on Q2, which gives no sign that Q3 is a seasonally weak quarter. The stall came while output surged: 19 (12) in-house and 26 (15) third-party games were launched and the portfolio reached 399 (268) titles. More games and 19% more rounds produced less revenue than the quarter before. The top 10 games' share of GGR rose to 52% from 45%, so newer titles are not replacing the hits. Q3 also came before Brazil's regulated market closed in early October, and management warns that the current mix may affect short-term performance. Against this, the base case needs EUR 290m of revenue, an 80% margin and an exit multiple of 10, while the record puts the current price at about 8.5 times LTM EPS. It therefore needs renewed growth and a higher multiple together, supported mainly by a newly appointed CEO's view that the problem is temporary. If revenue only stays flat, neither the base nor the bull case describes the business.",
+    "challenges": [
+      {
+        "text": "The record omits that revenue fell sequentially, from EUR 59,294 thousand in Apr-Jun 2026 to EUR 58,105 thousand in Jul-Sep 2026. Adjusted EBIT and profit for the period also slipped slightly. The 12% growth figure reflects gains made in earlier quarters, not current momentum. This changes the meaning of the base rationale that growth 'slows to about 8% a year': from the recent quarterly run-rate, that would be a re-acceleration.",
+        "tag": "FACT",
+        "source_ids": [
+          "HACK-Q3-2026"
+        ],
+        "page": 16
+      },
+      {
+        "text": "The concentration risk is mislabelled and lacks its trend. The record says the top 10 games gave 52% of revenue. Page 3 says 52% (45) of total gross gaming revenue (GGR), which is not Hacksaw's own revenue. The prior-year figure of 45 is left out, so a clear rise in hit dependence appears as a static risk. The record's own qualitative check lists 'Share keeps rising' as contradicting the thesis, and year over year the share has already risen.",
+        "tag": "FACT",
+        "source_ids": [
+          "HACK-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The base exit multiple of 10 is above the roughly 8.5 times LTM EPS in Step 1, and the record gives no reason for a higher multiple on a slower-growing business. Step 6 dates the base EPS to 2029, while the stated horizon appears to end before that year's earnings are complete. The exit multiple would then be a forward one, and the re-rating against today's trailing multiple is larger than it looks. The base multiple should move down or be justified explicitly.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HACK-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "Release productivity appears to be weakening. Launches rose to 19 (12) in-house and 26 (15) third-party games, and the portfolio grew to 399 (268) titles, yet revenue rose only 12% and top-10 concentration increased. This fits a structural decline in the value of each new title at least as well as a temporary mix issue. The record notes the structural possibility in one line but still gives 50% to a base case that assumes the mix normalises as management says.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HACK-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "Brazil's contribution to revenue is not disclosed in the pages provided. The market closed in early October, so Q3 still includes whatever Brazil earned and the LTM base of EUR 230,106 thousand is not adjusted for it. The macro flag says regulation is 'not forced into the base case', but this closure has already happened and is not a tail risk. The base starting revenue should move down by the Brazil exposure once it is known.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "HACK-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Key inputs cannot be audited. Tax rate is null for base and bull, and share count is null for base, so the defaults behind most of the weighted value are not visible. The 5.5% tax rate is cited to page 3, but that extract contains no tax rate. Even the bear case uses 287.0m shares, below the 289,195,987 in issue, although the repurchase is only 'up to' EUR 20 million and LTIP dilution is listed as unknown. The run file has no saved document to check.",
+        "tag": "FACT",
+        "source_ids": [
+          "HACK-Q3-2026",
+          "HACK-RUN-2026-12-01"
+        ],
+        "page": 16
+      },
+      {
+        "text": "Every scenario value scales with EUR/SEK 11.34, which the record describes as implied from data-vendor figures and 'not a market rate'. It is dated 2026-09-30, while the price is from 2026-11-30. The actual market rate at the price date is not in the input. The sensitivities include no currency line, although earnings are in EUR and the price is in SEK. A stronger krona would lower the weighted value and the decision price directly.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "HACK-FX-IMPLIED",
+          "BORSDATA-PRICE"
+        ]
+      },
+      {
+        "text": "In the other direction, the record may be too harsh on the balance sheet. Page 9 shows cash of EUR 148,192 thousand with only small lease liabilities. The scenarios appear to value the company as an exit P/E plus dividends, with no line for cash left at exit. Cash not paid out as dividends would get little credit, which matters most in the bear case with its low multiple and low dividends. If confirmed, the bear value should move up somewhat. This does not repair the base growth assumption.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HACK-Q3-2026"
+        ],
+        "page": 9
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "Base-case exit-year net sales of EUR 290m, meaning growth of about 8% a year from LTM revenue of EUR 230,106 thousand, because the game mix normalises as management says.",
+      "why_weak": "Step 7 calls revenue the swing factor, and the sensitivities show weighted value moving almost one for one with sales. The support is mainly management's statement that the headwind is temporary. The evidence points the other way: revenue fell from Q2 to Q3 2026, revenue lagged 19% rounds growth, top-10 concentration rose to 52% from 45%, and Brazil closed after the quarter. Public history is short, so there is no earlier mix setback and recovery to use as a reference.",
+      "how_to_test": "In the Q4 report on 2027-02-16, check whether revenue exceeds the Q2 2026 level of EUR 59,294 thousand, not only the weaker Q3 level, with Brazil gone. Compare revenue growth with rounds growth and the top-10 GGR share with 52%. Ask investor relations for Brazil's share of revenue and for GGR from games released in 2026. Run a flat-revenue case in the pipeline."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "Base and bull together carry 70% weight, and both need revenue well above a quarterly level that stopped rising in Q3 2026. There is no flat-revenue scenario between bear sales of EUR 190m and base sales of EUR 290m, although flat is what the latest quarters most resemble and Step 1 says the price assumes slow decline. The bear case is adverse but not extreme: its sales are only modestly below full-year 2025 revenue of EUR 197,481 thousand, and it keeps a 74% margin. The bull case leans on a 23% pace that Q3 has already broken and on new verticals with no disclosed revenue. Spreading weight evenly to both tails would raise the weighted value, per the record's own vega line, so that is the wrong correction. Weight should move from base and bull toward bear, or toward an added flat case."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Q4 2026 revenue is at or below the Q3 2026 level of EUR 58,105 thousand, a second sequential decline. The record's check passes on any figure above 58.1; a result still below the Q2 level of EUR 59,294 thousand should count as unproven, not as confirmation.",
+        "where_to_see_it": "Q4 report on 2027-02-16, consolidated key financials by quarter."
+      },
+      {
+        "criterion": "Game rounds keep growing clearly faster than revenue in the reports after management's roadmap correction, showing that the fall in revenue per game is structural and not the temporary headwind described.",
+        "where_to_see_it": "CEO comments and the revenue section of the Q4 2026 report and the following interim reports."
+      },
+      {
+        "criterion": "The top 10 games' share of GGR rises further above 52% while the number of released titles keeps growing, showing that new games are not replacing older hits.",
+        "where_to_see_it": "Revenue section and the GGR per game title chart in each quarterly report."
+      },
+      {
+        "criterion": "Another significant locally licensed market closes or sharply restricts online games, or the company discloses that Brazil was a material share of revenue with no offsetting growth elsewhere.",
+        "where_to_see_it": "Company press releases, CEO comments, annual report notes on revenue by market, and regulator announcements."
+      },
+      {
+        "criterion": "Adjusted EBIT margin falls toward the bear-case 74% without revenue growth, showing that more releases and new verticals cost more without paying back, contrary to the claim that they fit within the current cost base.",
+        "where_to_see_it": "Key financials by quarter and the cash flow line for acquisition of intangible assets in quarterly reports."
+      }
+    ]
+  }
+}

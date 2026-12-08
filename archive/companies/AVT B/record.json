@@ -1,0 +1,628 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "AVT B-2026-12-01",
+  "instrument": {
+    "borsdata_ins_id": 264,
+    "ticker": "AVT B",
+    "name": "Avtech",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-01",
+  "data_cutoff": "2026-12-01",
+  "price": {
+    "value": 3.145,
+    "currency": "SEK",
+    "date": "2026-11-30",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "At SEK 3.145 the market value is about SEK 178m with SEK 42.8m cash, about 12 times trailing earnings; the triage implied growth is 0.0117."
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Drivers are few (airline subscriptions to flight-optimisation services), but one larger customer's usage moves results and new-customer timing is unpredictable."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Technically validated products (Aventus used in an aircraft maker's FMS test campaign) and EU research projects, but a very small company with a concentrated customer base."
+    },
+    "step4": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Candid about the larger customer's lower usage and the cost of new hires; reports ARR."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "No debt and cash of SEK 42.8m, but ARR fell from 51.2 to 43.2 MSEK in 2026 and staff rose from 16 to 28."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Base case EPS about SEK 0.22 in 2029 on SEK 60m net sales at a 25% margin."
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "High operating leverage on a small revenue base; one customer win or loss swings profit."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Operating cash flow SEK 14.5m in Q1-Q3 2026 includes a SEK 3.2m EU project advance that is not revenue."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-12-01",
+      "reason": "Weighted value about SEK 3.29 and decision price SEK 2.30 after a 30% margin, against SEK 3.145.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Red team complete (separate call, fresh context): The base case needs a reversal that the cited pages do not yet show. ARR fell from 51.2 to 43.2 MSEK in 2026 and Q3 sales fell 15.9 percent, while employees rose from 16 to 28. Base assumes 60 MSEK in sales, against a best reported full year of 47.4. The support is a pipeline of dialogues and evaluations; no cited page reports a new signed airline contract in 2026, and management says the timing of customer decisions is hard to predict.\n\nReported profit also looks stronger than the underlying economics. In Q3 2026 capitalised development and similar items were 3.2 MSEK, more than the whole operating result of 3.0. Cash flow before working capital was 1.5 MSEK against a net result of 3.1. The strong operating cash flow came mostly from collected overdue receivables and an EU advance.\n\nIf usage at the larger customer keeps falling, the new cost base meets shrinking revenue and losses are plausible, yet no scenario contains a loss. The counter-evidence is real: nine-month sales were level with last year, cash is 42.8 MSEK, and sales grew from 34.3 to 47.4 MSEK in 2025. That shows growth is possible, not that it is under way again.",
+      "model": "claude-opus-5-5"
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "The year-end report on 2027-02-05 shows ARR and whether any trial converted."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "extra_value_per_share",
+      "name": "Extra value per share at exit (sum of parts)",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.35,
+      "probability_rationale": "The larger customer keeps cutting usage (ARR fell from 51.2 to 43.2 MSEK in 2026), new airline trials do not convert, and the doubled staff base erodes profit.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 35.0,
+        "ebit_margin": 0.05,
+        "net_financial_cost_m": -0.5,
+        "cumulative_dividends_per_share": 0.05,
+        "extra_value_per_share": 0.6
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 0.03163066572237961,
+        "value_pv": 0.8509731894146212,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "probability_rationale": "Some of the about 40 airline dialogues convert (ClearPath, Dispatch), restoring growth from 2027 at a 25% margin after the investment phase.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 60.0,
+        "ebit_margin": 0.25,
+        "net_financial_cost_m": -0.5,
+        "cumulative_dividends_per_share": 0.22,
+        "extra_value_per_share": 0.6
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 15.0,
+      "outputs": {
+        "eps": 0.21790014164305951,
+        "value_pv": 3.371762753306466,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "A large international airline signs, aircraft-maker and ATM projects lead to commercial deals, and revenue nearly doubles with operating leverage.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 90.0,
+        "ebit_margin": 0.35,
+        "net_financial_cost_m": -0.5,
+        "cumulative_dividends_per_share": 0.27,
+        "extra_value_per_share": 0.6
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 18.0,
+      "outputs": {
+        "eps": 0.4498583569405099,
+        "value_pv": 7.376208981373211,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 3.290375651557669,
+    "margin_of_safety": {
+      "value": 0.3,
+      "drivers": {
+        "uncertainty": "High; ARR fell 16% in 2026.",
+        "irreversibility": "Low; no debt.",
+        "information_asymmetry": "Moderate; customer names and contract values are not disclosed."
+      },
+      "rationale": "One 30% margin on final value. Net cash limits ruin risk, but the company is very small, revenue depends on a few airlines, and ARR is falling while costs rise."
+    },
+    "decision_price": 2.3,
+    "rounding_step": 0.05,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "da69e308e0b75c38d8473a470eb25fb1f47994ae",
+      "xlsx_path": "companies/AVT B/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 70.0% / current EBIT margin 30.0% (% change in EBIT per 1% change in sales)",
+      "value": 2.3333333333333335,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 70.0% / 25.0%",
+      "value": 2.8,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.739130434782609,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.081081081081081,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.02709677419354839,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.021480314420290636,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.03870967741935494,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.03068616345755837,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 3.29)",
+      "value": 3.3645584847664143,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.0181929199497598,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 0m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.0,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.0,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [
+    "Customer concentration (a larger customer cut usage in 2026).",
+    "Cost base expanded (28 employees vs 16).",
+    "Slow, unpredictable airline sales cycles.",
+    "Very small size and low share liquidity."
+  ],
+  "facts": [
+    {
+      "name": "net_sales",
+      "value": 10.3,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Q3-2026",
+      "source_id": "AVT-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "net_sales",
+      "value": 34.7,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Q1-Q3 2026",
+      "source_id": "AVT-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "net_result",
+      "value": 11.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Q1-Q3 2026",
+      "source_id": "AVT-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "arr",
+      "value": 43.2,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "AVT-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "arr",
+      "value": 51.2,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2025-12-31",
+      "source_id": "AVT-YE2025",
+      "page": 11
+    },
+    {
+      "name": "cash",
+      "value": 42.8,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "AVT-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "employees",
+      "value": 28.0,
+      "unit": "units",
+      "period": "2026-09-30",
+      "source_id": "AVT-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "shares_thousands",
+      "value": 56480.0,
+      "unit": "thousands",
+      "period": "Q3-2026",
+      "source_id": "AVT-Q3-2026",
+      "page": 10
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "ARR",
+      "source_field": "company report (ARR)",
+      "operator": ">=",
+      "threshold": 43.2,
+      "contradicts_below": 40.0,
+      "unit": "SEK m",
+      "period": "quarter",
+      "status": "open",
+      "note": "ARR at Q3 2026 was 43.2 MSEK; Börsdata has no ARR field."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Customer wins",
+      "confirms": "A new airline contract is signed",
+      "contradicts": "No conversion by mid-2027",
+      "status": "open",
+      "source_id": "AVT-Q3-2026"
+    },
+    {
+      "check": "Largest customer",
+      "confirms": "Usage stabilises",
+      "contradicts": "Further decline or loss of the customer",
+      "status": "open",
+      "source_id": "AVT-Q3-2026"
+    },
+    {
+      "check": "Costs",
+      "confirms": "Profit stays positive with the larger team",
+      "contradicts": "Losses",
+      "status": "open",
+      "source_id": "AVT-Q3-2026"
+    }
+  ],
+  "monitoring_note": "The year-end report on 2027-02-05 shows ARR and whether the 2026 investments start to bring customers.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-05"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-05"
+    },
+    {
+      "type": "price_below",
+      "value": 2.3,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Avtech B, close 2026-11-30 (snapshot 2026-12-01)",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "AVT-RUN-2026-12-01",
+      "type": "other",
+      "title": "Avtech pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/AVT B/model_inputs.yaml",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "AVT-YE2025",
+      "type": "company_pdf",
+      "title": "Avtech Sweden AB (publ) Bokslutskommuniké januari-december 2025",
+      "url": "https://storage.mfn.se/0f66de5d-5be4-455d-8fcc-2e0ea8dd7507/avtech-bokslutskommunike-kvartal-4-2025.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "540beaec9b228ad15ec108dd605002aee8556fc31a749879e5956ead24136081",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "AVT-Q3-2026",
+      "type": "company_pdf",
+      "title": "Avtech Sweden AB (publ) Delårsrapport januari-september 2026",
+      "url": "https://storage.mfn.se/fb7d335c-95fd-484b-8a02-d17f8869dec6/avtech-delarsrapport-kvartal-3-2026-sv.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "bd5a23618f277b0985d4bd1617837914661a1fba1afb6bce172b1790c5a87115",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 3.145 at the 2026-11-30 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "The Q3 2026 sales decline is mainly explained by lower use of Avtech's services at one larger customer.",
+      "tag": "FACT",
+      "source_ids": [
+        "AVT-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "Avtech is in qualified dialogues with about 40 airlines, and a larger aircraft manufacturer chose Aventus Full-Flight Winds for an 18-month flight-test campaign.",
+      "tag": "FACT",
+      "source_ids": [
+        "AVT-Q3-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "Revenue depends heavily on a few customers.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "AVT-Q3-2026"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, multiples, excess cash and dividends are Claude's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "AVT-RUN-2026-12-01"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Revenue share of the largest customer.",
+      "how_to_find_out": "Annual report; ask investor relations."
+    },
+    {
+      "text": "Outcome of the international airline evaluation in Q3 2026.",
+      "how_to_find_out": "Q4 2026 report on 2027-02-05."
+    }
+  ],
+  "validation": {
+    "status": "warn",
+    "failed_checks": []
+  },
+  "red_team": {
+    "model": "claude-opus-5-5",
+    "fresh_context": true,
+    "strongest_case": "The base case needs a reversal that the cited pages do not yet show. ARR fell from 51.2 to 43.2 MSEK in 2026 and Q3 sales fell 15.9 percent, while employees rose from 16 to 28. Base assumes 60 MSEK in sales, against a best reported full year of 47.4. The support is a pipeline of dialogues and evaluations; no cited page reports a new signed airline contract in 2026, and management says the timing of customer decisions is hard to predict.\n\nReported profit also looks stronger than the underlying economics. In Q3 2026 capitalised development and similar items were 3.2 MSEK, more than the whole operating result of 3.0. Cash flow before working capital was 1.5 MSEK against a net result of 3.1. The strong operating cash flow came mostly from collected overdue receivables and an EU advance.\n\nIf usage at the larger customer keeps falling, the new cost base meets shrinking revenue and losses are plausible, yet no scenario contains a loss. The counter-evidence is real: nine-month sales were level with last year, cash is 42.8 MSEK, and sales grew from 34.3 to 47.4 MSEK in 2025. That shows growth is possible, not that it is under way again.",
+    "changes_made": "None. The scenarios are as they were before this review.",
+    "backend": "cli",
+    "prompt_version": "red-team-v1",
+    "run_date": "2026-12-07",
+    "challenges": [
+      {
+        "text": "The record never mentions capitalised development. In Q3 2026 the line for capitalised development and similar items was 3.2 MSEK, against an operating result of 3.0 and depreciation of 1.2. For Q1-Q3 it was 7.4 against depreciation of 3.3. In full-year 2025 the two were close, 5.6 against 5.8. So 2026 profit is supported by capitalisation running well ahead of depreciation, which was not the case in 2025. The current margin of about 30% used in the sensitivities, and the earnings multiple in step 1, inherit this. The base margin input should move down, or be restated with capitalisation separated out.",
+        "tag": "FACT",
+        "source_ids": [
+          "AVT-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The step 8 pass on cash flow is too generous. The gate adjusts only for the 3.2 MSEK EU advance. Page 10 shows that 7.6 of the 14.5 MSEK operating cash flow in Q1-Q3 2026 came from working capital, and page 2 says most previously overdue customer receivables were also paid in Q3. Cash flow before working capital was 7.0 MSEK, down from 13.2 a year earlier, and below the 11.0 net result. The recurring cash trend is sharply down, which the gate text does not say.",
+        "tag": "FACT",
+        "source_ids": [
+          "AVT-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The aircraft-manufacturer claim is not supported by the page it cites. Page 3 supports the dialogues with about 40 airlines, but its extract contains nothing about a manufacturer choosing Aventus Full-Flight Winds or an 18-month flight-test campaign. The statement may be on another page that was not supplied. Until the citation is corrected it should not be tagged FACT, and it should carry no weight in step 3 or in the bull rationale. Its commercial value is also not given.",
+        "tag": "FACT",
+        "source_ids": [
+          "AVT-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The bear case is not a true downside. It assumes a positive 5% EBIT margin on 35 MSEK of sales. Q3 2026 operating costs alone were 11.7 MSEK for one quarter, up from 9.3, and personnel costs were 6.7 against 3.3. At bear-level sales, staying profitable would need cost cuts or continued heavy capitalisation, and the record assumes neither openly. The record's own check lists losses as a contradicting outcome, yet no scenario includes them. The bear margin should move down, or a loss-making scenario should be added.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "AVT-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "Cash is treated too kindly and partly counted twice. Every scenario adds the same 0.6 per share of extra value, so the bear case keeps as much cash as the bull case despite weak profit. That item makes up most of the bear value. Every scenario also includes 0.5 MSEK of net financial income in EPS, which is then multiplied by the exit multiple, although the cash earning it is already added separately. Part of the cash balance is also an EU advance tied to project work still to be done. The bear extra value should move down, and the financial income should be excluded from the multiplied earnings.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "AVT-RUN-2026-12-01",
+          "AVT-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "ARR may be less recurring than the name suggests. The company explains the Q3 decline mainly by lower usage at one larger customer, and ARR was 43.2 MSEK against 48.9 a year earlier. This suggests that ARR moves with usage and is not a contracted floor. The definition (note 3) is not in the supplied pages, and neither are contract terms, minimum volumes or renewal dates. The record uses ARR as its main monitoring metric without establishing what it measures.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "AVT-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The monitoring check cannot test the base case. It treats ARR at or above 43.2 MSEK as confirmation and only below 40.0 as contradiction. Flat ARR at 43.2 would therefore count as a pass, although base requires 60 MSEK in sales. A stagnating company with a larger cost base would pass this check. The confirming level should move up over time along the path the base case needs.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "AVT-Q3-2026",
+          "AVT-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "One point may run the other way. The company reports zero tax in 2024, 2025 and Q1-Q3 2026, while scenario EPS is lower than the pre-tax inputs imply, so the model appears to apply tax. If usable tax losses remain, the scenarios understate near-term cash earnings. If they are nearly used up, the step 1 figure of about 12 times trailing earnings flatters the price, because it rests on untaxed profit. Note 1 is not in the supplied pages and the record does not list tax losses as an unknown.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "AVT-Q3-2026",
+          "AVT-YE2025"
+        ],
+        "page": 10
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "Base net sales reach 60 MSEK in the exit year because some of the about 40 airline dialogues convert and growth returns from 2027, while the larger customer's decline does not continue.",
+      "why_weak": "No cited page gives a conversion rate, contract size, trial-to-contract time or a new signed airline in 2026. Page 3 describes dialogues and evaluations and says the timing of customer decisions is hard to predict. The starting point is ARR of 43.2 MSEK and falling, and the largest customer's revenue share is unknown, so new contracts must first replace lost usage. The timing is also tight: the gate refers to 2029 EPS, while the valuation horizon is slightly over two years from 2026-12-01 and so ends before 2029. The exit multiple would then be paid on earnings not yet delivered.",
+      "how_to_test": "Ask investor relations for the largest customer's revenue share, past trial-to-contract conversion, typical annual contract value and time from evaluation to revenue. Then check whether a plausible number of contracts bridges ARR of 43.2 MSEK to sales of 60 MSEK. In the report on 2027-02-05, separate ARR change into new customers, existing-customer usage and losses, if disclosed."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "Weight should move from base and bull towards bear. The bear drivers are already visible: ARR fell from 51.2 to 43.2 MSEK, Q3 sales fell, and personnel costs rose to 6.7 from 3.3 MSEK. The base and bull drivers, signed contracts, are not visible on the cited pages. Bull at 0.2 looks easy for a case that needs 90 MSEK in sales, against a best full year of 47.4, plus a large airline win and commercial deals from projects. Spreading weight evenly to both tails would not address this, since the record shows that raises the weighted value to about 3.36. The case against a larger shift is that nine-month sales were level with last year, the company is still profitable, and 2025 showed strong growth."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "ARR falls below 40.0 MSEK, showing that lost usage is not being replaced by new customers.",
+        "where_to_see_it": "Key figures table (ARR, note 3) in the year-end report on 2027-02-05 and in each later quarterly report."
+      },
+      {
+        "criterion": "No new commercial airline contract is signed by mid-2027, despite the dialogues with about 40 airlines and the enlarged organisation.",
+        "where_to_see_it": "Company press releases and the CEO comment in the quarterly reports through mid-2027."
+      },
+      {
+        "criterion": "The larger customer ends its agreement, or the company again names lower usage at that customer as the main reason for falling sales.",
+        "where_to_see_it": "CEO comment on sales development in the quarterly reports; press releases on customer agreements."
+      },
+      {
+        "criterion": "The operating result stays below capitalised development, as in Q3 2026 (3.0 against 3.2 MSEK), in consecutive reports while sales do not grow. Profit would then depend on capitalisation.",
+        "where_to_see_it": "Group income statement: compare the operating result with the line for capitalised development expenditure."
+      },
+      {
+        "criterion": "Cash flow before changes in working capital turns negative, showing that the larger team is being funded from the cash balance and not from customers.",
+        "where_to_see_it": "Group cash flow statement in the quarterly reports, the line before changes in working capital (1.5 MSEK in Q3 2026)."
+      }
+    ],
+    "numbers_not_in_input": [
+      "15.9",
+      "1.5",
+      "7.6",
+      "11.7",
+      "6.7",
+      "48.9"
+    ]
+  },
+  "run_meta": {
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: decision price SEK 2.30 against SEK 3.145 on 2026-11-30. Decide whether Avtech goes on the watchlist with a price trigger at SEK 2.30 and a rerun after the year-end report on 2027-02-05."
+  }
+}

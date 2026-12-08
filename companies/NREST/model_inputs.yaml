@@ -1,0 +1,211 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/NREST/runs/2026-12-07b/.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07b
+    type: other
+    title: Nordrest full run, 2026-12-07
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: NREST
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 270.0
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07b
+forecast_year: 2029
+shares_m:
+  value: 13.005926
+  unit: millions
+  source: NREST-Q2-2026
+  note: shares_diluted, p2
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07b
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.12
+  source: FULL-RUN-2026-12-07b
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.1044
+  source: NREST-YE2025
+  note: FY2025
+scenarios:
+- name: bear
+  probability:
+    value: 0.32
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  probability_rationale: 'ASSUMPTION inputs. Defence volumes keep swinging between quarters and a public site is handed
+    back, so sales grow slowly and the EBIT margin stays below the printed first-half level. Net financial costs rise with
+    acquisitions. The exit multiple sits below the own next-year range and dividend growth is flat. Probability: The order-timing
+    and site-handover drivers make a weak path plausible, and the lower first-half EBIT margin is already printed. It is
+    not more likely because organic growth stayed positive in the first half and the defence surge in the fourth quarter
+    of 2025 shows volumes can return. Drivers: Defence order timing (more likely, NREST-YE2025 p3); Public site handed back
+    (more likely, NREST-Q2-2026 p3); EBIT margin slipping (more likely, NREST-Q2-2026 p2). Exit P/E 9, below its own range
+    of 9.7 to 12.4: At the end-2028 exit the multiple is set below the own next-year 25th percentile, because growth has
+    slowed and the margin is lower by then. The next-year range was formed while earnings rose quickly, so it can overstate
+    what a slower business earns, and the multiple is a clear de-rating from the current trailing multiple in the company
+    input.'
+  net_sales_m:
+    value: 2755.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+    note: FY2025 net sales 2,545.2 (NREST-YE2025) x (1 + 0.02) ^ 4
+  ebit_margin:
+    value: 0.08
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 22.04
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 9.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 8.5
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 8.5
+  exit_multiple_before_cap:
+    value: 9.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 11.5
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.46
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  probability_rationale: 'ASSUMPTION inputs anchored on printed first-half organic growth and the FY2025 EBIT margin. Unit
+    additions and military demand keep sales growing near the recent organic pace, the EBIT margin stays near the FY2025
+    level, financial costs stay small and dividends grow with earnings. Probability: Unit additions, military demand and
+    sole-supplier sites support a central path, and this is the most likely case because organic growth remains positive.
+    It is not higher because organic growth fell from the prior-year quarter and the defence line is lumpy, so the path
+    can break either way. Drivers: Unit additions and existing sites (more likely, NREST-Q2-2026 p5); Military market growth
+    (more likely, NREST-Q2-2026 p3); Sole supplier sites (more likely, NREST-YE2025 p4); Organic growth slowing (less likely,
+    NREST-Q2-2026 p2). Exit P/E 12, inside its own range of 9.7 to 12.4: The exit at end-2028 on 2029 EPS sits inside the
+    own next-year range, between its 25th percentile and 75th percentile and a little above its median. Base growth is slower
+    than the 2024 to 2025 period that formed the range, and the multiple stays below current_trailing, so no return to the
+    trailing median is assumed.'
+  net_sales_m:
+    value: 3726.4
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+    note: FY2025 net sales 2,545.2 (NREST-YE2025) x (1 + 0.1) ^ 4
+  ebit_margin:
+    value: 0.1
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 14.91
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 11.5
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 9.18
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 9.91
+  exit_multiple_before_cap:
+    value: 12.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 11.5
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.22
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  probability_rationale: 'ASSUMPTION inputs. Civil preparedness orders and the mix shift toward higher-margin groups lift
+    sales growth above the base case and move the EBIT margin toward the level of the strong fourth quarter of 2025. Financial
+    costs are the lowest of the three scenarios and dividends grow fastest. Probability: The bull path needs the mix shift
+    and civil preparedness orders to persist. The first-half EBIT margin was kept flat and the defence surge is partly acquired
+    growth, so the path is possible but less likely than the base case. It is not lower because preparedness orders are
+    printed as an ongoing build-up. Drivers: Civil preparedness stockpiles (more likely, NREST-Q2-2026 p3); Mix shift to
+    higher-margin groups (more likely, NREST-YE2025 p5); Q4 defence surge (more likely, NREST-YE2025 p3); Flat margin in
+    H1 (less likely, NREST-Q2-2026 p3). Exit P/E 14, above its own range of 9.7 to 12.4: The bull exit sits above the own
+    next-year 75th percentile and needs its own reason: a higher margin and continued growth at the exit date would make
+    the earnings base stronger than the range was formed on. The multiple stays below current_trailing, and the bull case
+    does not assume a return to the trailing median.'
+  net_sales_m:
+    value: 4608.4
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+    note: FY2025 net sales 2,545.2 (NREST-YE2025) x (1 + 0.16) ^ 4
+  ebit_margin:
+    value: 0.12
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 13.83
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 11.5
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 9.35
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07b
+    amount_per_share: 10.29
+  exit_multiple_before_cap:
+    value: 14.0
+    source: FULL-RUN-2026-12-07b
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 11.5
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 181.013
+  debt_m: 71.043
+  customer_cash_m: 0
+  as_of: 2026-06-30
+  source: NREST-Q2-2026
+  note: cash p9; interest_bearing_debt_credit_institutions_noncurrent p9; interest_bearing_debt_credit_institutions_current
+    p9; interest_bearing_debt_other_current p9

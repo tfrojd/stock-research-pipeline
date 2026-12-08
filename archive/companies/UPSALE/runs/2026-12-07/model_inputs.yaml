@@ -1,0 +1,163 @@
+# Written by src/analysis/full_run.py (claude-haiku-5-5, full-run-v1), 2026-12-07.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07
+    type: other
+    title: Upsales full run, 2026-12-07
+    tag: ASSUMPTION
+ticker: UPSALE
+analysis_date:
+  value: 2026-12-07
+  source: FULL-RUN-2026-12-07
+price:
+  value: 25.4
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.08
+  source: FULL-RUN-2026-12-07
+  note: config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07
+forecast_year: 2029
+shares_m:
+  value: 16.838375
+  unit: millions
+  source: UPSALE-Q3-2026
+  note: shares, p7
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: FULL-RUN-2026-12-07
+  note: config/valuation.yaml
+rounding_step: 0.1
+base_scenario: base
+incremental_margin:
+  value: 0.5
+  source: FULL-RUN-2026-12-07
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.1856
+  source: UPSALE-YE2025
+  note: FY2025
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: 'Probability 0.3. Sales growth of -0.02 a year: ARR growth TTM fell to 4.7% at Q3 2026 (Q3 p1)
+    and the Q3 ARR change was 578 KSEK against 1,047 KSEK a year earlier (Q3 p11). The Aira deconsolidation (Q3 p4, contribution
+    UNKNOWN) adds downside. EBIT margin 0.12 assumes capitalisation falls and sales and marketing hires are added (Q3 p2),
+    reversing part of the reduction from 69 to 48 employees (YE p6, Q3 p4). Net financial cost 0.002 of sales: financial
+    expenses appeared in 2026 (153 KSEK Jan-Sep, Q3 p7). Exit P/E 9 is an ASSUMPTION for low growth. Dividend growth -0.2
+    a year from 0.75 SEK (YE p6), since FY2025 dividends exceeded net income (YE p11, p8).'
+  net_sales_m:
+    value: 140.2
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + -0.02) ^ 4
+  ebit_margin:
+    value: 0.12
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.28
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 9.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 0.6
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 0.48
+- name: base
+  probability:
+    value: 0.5
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: 'Probability 0.5. Sales growth of 0.04 a year is an ASSUMPTION between TTM ARR growth of 4.7% (Q3
+    p1) and FY2025 net sales growth of 5.0% (YE p12); management''s expected acceleration (YE p3) is not yet visible. EBIT
+    margin 0.20 sits above FY2025''s printed 18.6% (YE p12) because headcount fell from 69 to 48 (YE p6, Q3 p4), and below
+    Q3 2026''s printed 38.7% (Q3 p11), which management calls seasonal (Q3 p2). Net financial cost of -0.002 of sales: financial
+    items were net income in FY2025 (YE p8). Exit P/E 13 is an ASSUMPTION. Dividend growth 0.0 from 0.75 SEK (YE p6).'
+  net_sales_m:
+    value: 177.9
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.04) ^ 4
+  ebit_margin:
+    value: 0.2
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: -0.36
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 13.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 0.75
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 0.75
+- name: bull
+  probability:
+    value: 0.2
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: Probability 0.2. Sales growth of 0.10 a year reflects management's acceleration claim (YE p3) and
+    Q3 2026 net sales growth of 10.9% (Q3 p7), which includes non-recurring partner income of 1.6 MSEK (Q3 p2) and comparatives
+    that include Aira (Q3 p4). EBIT margin 0.28 assumes the lower cost base holds (48 employees, Q3 p4) and capitalisation
+    stays moderate; this is below Q3 2026's printed 38.7% (Q3 p11), which management says is seasonal (Q3 p2). Net financial
+    cost of -0.002 as in the base. Exit P/E 18 is an ASSUMPTION for a software business with re-accelerating ARR. Dividend
+    growth 0.10 a year from 0.75 SEK (YE p6).
+  net_sales_m:
+    value: 222.6
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.1) ^ 4
+  ebit_margin:
+    value: 0.28
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: -0.45
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 18.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 0.83
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 0.91

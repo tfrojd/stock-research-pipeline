@@ -1,0 +1,73 @@
+# Attendo scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). IFRS 16 basis: EBIT includes real-estate lease depreciation and net financial items include lease
+# interest. Company facts used (ATT-Q3-2026 p18): net sales 18,991 MSEK in 2025 and 14,323 in Jan-Sep 2026
+# (14,195); EBIT before items affecting comparability 1,772 in 2025 and 1,567 in Jan-Sep 2026 (1,303); net
+# financial items -795 in 2025 and -599 in Jan-Sep 2026 (-605); tax -210 on 1,023 in 2025; 140,166,756 shares
+# outstanding on 30 Sep 2026 (p15); repurchases SEK 707m and dividend SEK 129m in Jan-Sep 2026 (p6); net debt
+# 15,696 MSEK incl. lease liabilities 13,474 (p22).
+meta:
+  sources:
+    - source_id: ATT-RUN-2026-12-01
+      type: other
+      title: Attendo pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: ATT
+analysis_date: {value: 2026-12-01, source: ATT-RUN-2026-12-01}
+price: {value: 136.5, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+required_return: {value: 0.10, source: ATT-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: ATT-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 128, unit: millions, source: ATT-RUN-2026-12-01, note: "140.2m less continued buybacks (ASSUMPTION)"}
+tax_rate: {value: 0.21, source: ATT-RUN-2026-12-01, tag: ASSUMPTION}
+margin_of_safety: {value: 0.25, source: ATT-RUN-2026-12-01}
+rounding_step: 1
+base_scenario: base
+incremental_margin: {value: 0.18, source: ATT-RUN-2026-12-01, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.106, source: ATT-RUN-2026-12-01, tag: ASSUMPTION, note: "LTM EBIT about 2,036 on net sales about 19,119 from the reported 2025 and nine-month figures"}
+net_debt_m: {value: 2222, unit: millions, source: ATT-Q3-2026, note: "net debt 15,696 less real-estate lease liabilities 13,474, p22"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.30, source: ATT-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Municipal and Finnish welfare-region budgets tighten, the new Finnish collective agreement raises wages faster
+      than prices, and occupancy falls as new capacity opens; the EBIT margin falls back to about 9%.
+    net_sales_m: {value: 20000, unit: millions, source: ATT-RUN-2026-12-01}
+    ebit_margin: {value: 0.09, source: ATT-RUN-2026-12-01}
+    net_financial_cost_m: {value: 820, unit: millions, source: ATT-RUN-2026-12-01}
+    shares_m: {value: 132, unit: millions, source: ATT-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 11, source: ATT-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 0.9, tag: ASSUMPTION, source: ATT-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 0.9, tag: ASSUMPTION, source: ATT-RUN-2026-12-01}
+  - name: base
+    probability: {value: 0.50, source: ATT-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Core growth of about 4% a year from new places (402 under construction), margins hold near the 2026 level and
+      buybacks continue.
+    net_sales_m: {value: 21500, unit: millions, source: ATT-RUN-2026-12-01}
+    ebit_margin: {value: 0.11, source: ATT-RUN-2026-12-01}
+    net_financial_cost_m: {value: 820, unit: millions, source: ATT-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 15, source: ATT-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.0, tag: ASSUMPTION, source: ATT-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.1, tag: ASSUMPTION, source: ATT-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: ATT-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Demand from an ageing population fills new capacity, Finland reaches Scandinavian margins and the EBIT margin
+      reaches about 12.5%.
+    net_sales_m: {value: 23000, unit: millions, source: ATT-RUN-2026-12-01}
+    ebit_margin: {value: 0.125, source: ATT-RUN-2026-12-01}
+    net_financial_cost_m: {value: 800, unit: millions, source: ATT-RUN-2026-12-01}
+    shares_m: {value: 125, unit: millions, source: ATT-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 18, source: ATT-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.1, tag: ASSUMPTION, source: ATT-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.2, tag: ASSUMPTION, source: ATT-RUN-2026-12-01}

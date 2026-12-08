@@ -1,0 +1,38 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: SOF B
+borsdata_ins_id: 210
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: SOF-YE2025
+    type: company_pdf
+    title: Softronic AB Bokslutskommuniké för perioden 1 januari - 31 december 2025
+    url: https://mb.cision.com/Main/1083/4307296/3933856.pdf
+    retrieved: 2026-11-25
+    sha256: 830b364d78d846c557ad448ca2b4a002447324dd0deb0f205e0db22010b10e91
+  - source_id: SOF-Q3-2026
+    type: company_pdf
+    title: Softronic AB Delårsrapport för perioden 1 januari - 30 september 2026
+    url: https://mb.cision.com/Main/1083/4414009/4334475.pdf
+    retrieved: 2026-11-25
+    sha256: aa335858a320bee111225c6c35cf2732cc9580241a22c68438169ac1dc5251ee
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 1.27, currency: SEK, unit: units, source_id: SOF-YE2025, page: 6, note: "före utspädning"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 66.7, currency: SEK, unit: millions, source_id: SOF-YE2025, page: 6}
+  - {name: weighted_average_shares, period: FY2025, value: 52632803, basis: basic, currency: null, unit: units, source_id: SOF-YE2025, page: 10, note: "Not 1: number of shares used for EPS, before and after dilution"}
+  - {name: revenues, period: FY2025, value: 915.8, currency: SEK, unit: millions, source_id: SOF-Q3-2026, page: 8, note: "full-year 2025 comparative column"}
+  - {name: operating_income, period: FY2025, value: 83.3, currency: SEK, unit: millions, source_id: SOF-YE2025, page: 6}
+  - {name: cash_and_equivalents, period: FY2025, value: 111.3, currency: SEK, unit: millions, source_id: SOF-YE2025, page: 6}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.29, currency: SEK, unit: units, source_id: SOF-YE2025, page: 6}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 15.2, currency: SEK, unit: millions, source_id: SOF-YE2025, page: 6}
+  - {name: weighted_average_shares, period: Q4-2025, value: 52632803, basis: basic, currency: null, unit: units, source_id: SOF-YE2025, page: 10}
+  - {name: operating_income, period: Q4-2025, value: 18.8, currency: SEK, unit: millions, source_id: SOF-YE2025, page: 6}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.37, currency: SEK, unit: units, source_id: SOF-Q3-2026, page: 8}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 19.6, currency: SEK, unit: millions, source_id: SOF-Q3-2026, page: 8, note: "periodens resultat; totalresultat hänförligt till moderbolagets aktieägare 19,6"}
+  - {name: weighted_average_shares, period: Q3-2026, value: 52632803, basis: basic, currency: null, unit: units, source_id: SOF-Q3-2026, page: 13}
+  - {name: revenues, period: Q3-2026, value: 200.9, currency: SEK, unit: millions, source_id: SOF-Q3-2026, page: 8}
+  - {name: operating_income, period: Q3-2026, value: 23.8, currency: SEK, unit: millions, source_id: SOF-Q3-2026, page: 8}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 72.8, currency: SEK, unit: millions, source_id: SOF-Q3-2026, page: 9}
+unknowns:
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "only IFRS 16 lease liabilities mentioned (current part 14,5 Mkr); no borrowings line printed"}

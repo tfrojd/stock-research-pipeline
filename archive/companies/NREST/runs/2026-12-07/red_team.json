@@ -1,0 +1,128 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-haiku-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "485560e82c76c95801eb8832aa5ec701e9adb160be7b57a76d75d7ceb89f70c2",
+  "prompt_sha256": "6dacb35154f5a86b3380d826421c3006cd4781c252768002c27727a9142930f7",
+  "numbers_not_in_input": [
+    "11.6",
+    "10.6",
+    "22.8"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "NREST-2026-12-07",
+    "strongest_case": "Against the business: organic growth was 11.8 percent in Q2 2026, down from 26.7 percent a year earlier. FY2025 was lifted by a Defence peak in Q4 2025 (Defence up 114.1 percent, about 91 points organic) tied to NSPA order timing that the company says varies between quarters. Defence is the largest customer group at 1 157 953 of 2 545 186. EBIT margin fell year to date (9.1 to 8.9), the public-sector group Sjukhus and Äldreomsorg fell 8.9 percent in Q2, and FY2025 operating cash flow was below EBIT after a working-capital outflow. H1 2026 cash flow was helped by lower receivables.\n\nAgainst the base scenario: its 10 percent EBIT margin sits above the printed H1 2026 EBIT margin of 8.9 percent. Its 8 percent annual sales growth reproduces only over a longer period than the stated horizon. Its exit P/E of 15 has no printed anchor. The 15 percent margin of safety is a flat default, although the record's own drivers describe wide uncertainty. Net cash is excluded, but the Orifo earnout, the Albisabores acquisition and minority equity are not priced in any scenario.",
+    "challenges": [
+      {
+        "text": "Scenario sales and dividends use different periods. Base and bull exit sales (3462.7 and 4451.5) equal the FY2025 base of 2545.2 compounded at 8 and 15 percent only over a period longer than horizon_years. Cumulative dividends (18.3 base, 19.64 bull, 14.54 bear) reproduce from the 8.50 dividend at the stated growth rates over a shorter period. The record states growth per year but not the number of compounding periods. If sales run only to the exit date, base and bull sales and EPS are overstated.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The base year mixes bases. The record uses FY2025 net sales of 2545.2 and a 10.4 percent EBIT margin from the year-end report. NREST-Q2-2026 p2 prints FY2025 net sales restated to 2 575 561, an EBIT margin of 10.3 and an EBITA margin of 11.6. The restatement moved some other operating income into net sales. The bull's EBITA reference of 11.7 is the superseded year-end figure.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The dividend claim misreads the cash-flow statement. The figure of -108 170 for H1 2026 dividends paid matches the Q2 quarter cash line. The H1 cash line is -124 896. The equity statement on the same page shows -108 170 for the parent and -16 726 for minority owners, a total of -124 896. Cash paid to minority owners is outside the record's narrative and matters for the net cash used in step 5.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "Measures are mixed. Valuation uses EBIT margin, which is after amortisation of acquired intangibles. The bull's 12 percent EBIT margin is justified against the FY2025 EBITA margin of 11.7, a different measure. H1 2026 EBITA margin rose (10.0 to 10.6) while EBIT margin fell (9.1 to 8.9) as amortisation rose. A falling EBIT margin on higher sales means the incremental EBIT margin was below the prior-year margin, which is below the 10 percent incremental margin the model assumes. The monitoring check also uses EBITA margin, not EBIT.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Unpriced items. The 2025 restatement moved earnout revaluation and minority-related interest to equity, so future Orifo earnout changes will not reach reported EPS. The Orifo earnout (40 percent of 4.5x average EBIT over 20 MDKK, payable after 2027) and the option for a further 40 percent sit outside net debt. The bull includes conditional Albisabores sales within 15 percent growth, but its purchase price is not printed. The record does not say whether scenario EPS deducts the minority share of consolidated profit.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 13
+      },
+      {
+        "text": "The bear is harsh on dividends and partly on sales, though its margin is a fair test. The 2025 dividend of 8.50 SEK was raised from the prior year (NREST-YE2025 p1), yet the bear assumes dividend growth of -10 percent a year. Defence net sales rose 28.0 percent in H1 2026 (NREST-Q2-2026 p2), while Defence growth in Q2 was 11.0 percent. The bear's flat sales are not reconciled with H1 2026 group growth of 22.8 percent. Its 8 percent EBIT margin is close to the printed H1 2026 figure of 8.9 percent.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Several cited pages do not support the claims as worded. NREST-Q2-2026 p1 prints group EBITA margins of 11.2 and 10.6; it does not state the 10 to 12 percent contract foodservice margin cited in step 3. The claim that H1 EBITA rose on volume with a kept margin cites p5, which is not in the input; the kept-margin wording on p3 refers to the quarter, while H1 margin rose. The Varberg property build-out cited to p1, p5 and p13 is not on p1 or p13; the acquisition is on NREST-YE2025 p6. The Sjukhus decline is linked to contract losses, but its explanation is cut off on p3.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The record's own calendar places the Q3 2026 report on 2026-11-12, before the 2026-12-07 analysis date, yet the valuation uses the 2026-06-30 balance sheet for net cash, provisions and goodwill. Whether Q3 was published is UNKNOWN; if it was, the net cash and EBIT base may be stale. The price of 270 (BORSDATA-PRICE) and the FULL-RUN net-cash rule have no saved extract in the input, so neither can be checked here. FULL-RUN is an earlier model run, not an independent document.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "BORSDATA-PRICE",
+          "FULL-RUN-2026-12-07"
+        ],
+        "page": 17
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base exit P/E of 15 (bear 11, bull 20), applied to exit-year EPS, is a fair multiple to pay for the company at exit.",
+      "why_weak": "The record prints no historical trading multiple, no peer multiple, and no multiple implied by the SEK 270 price. The exit multiple scales every scenario's value, and the base carries the largest weight. The EPS it is applied to also depends on basis choices the record does not state: minority share, earnout revaluation after reclassification, and the financial cost basis.",
+      "how_to_test": "Pull the company's historical trading P/E range from the BORSDATA-REPORTS series and compute the multiple implied by the price. Rerun the valuation at exit multiples across that range and confirm the EPS basis against the restated FY2025 statements."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "base",
+        "bull"
+      ],
+      "reasoning": "Base and bull exit sales appear to compound over a longer period than horizon_years, which overstates EPS in both. The bull stacks sales, margin and multiple upside and carries acquisition revenue without its cost. The bear is harsh on dividend growth and flat sales, but its margin is close to the printed H1 2026 level. Weight should move from base and bull toward bear until the sales path and EPS basis are corrected."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Organic growth below the monitoring level of 10 percent and EBIT margin below the bear input of 8 percent in the same reported period, with Defence net sales down year on year.",
+        "where_to_see_it": "Quarterly key-figure table (NREST-Q2-2026 p2 layout) and Kundgrupper table in the next quarterly report; calendar on NREST-Q2-2026 p17."
+      },
+      {
+        "criterion": "Defence net sales fall year on year and the company attributes the fall to lost or delayed NSPA-linked orders.",
+        "where_to_see_it": "Kundgrupper table (NREST-Q2-2026 p2) and CEO comment (NREST-Q2-2026 p3); MRE order timing on NREST-YE2025 p3."
+      },
+      {
+        "criterion": "Full-year operating cash flow falls below EBIT again while receivables rise.",
+        "where_to_see_it": "Cash-flow statement and working-capital line (NREST-YE2025 p10 layout), and the next year-end report."
+      },
+      {
+        "criterion": "Goodwill or other intangibles written down, or a further unexplained fall in goodwill from the 2026-06-30 level.",
+        "where_to_see_it": "Balance sheet (NREST-Q2-2026 p9) and the next quarterly or year-end report."
+      },
+      {
+        "criterion": "Diluted outstanding shares rise above 13 005 926 through issues under the 20 percent authority or exercise of LTIP warrants.",
+        "where_to_see_it": "Key-figure table (NREST-Q2-2026 p2, diluted shares); authority on NREST-YE2025 p1; warrant terms on NREST-Q2-2026 p7."
+      }
+    ]
+  }
+}

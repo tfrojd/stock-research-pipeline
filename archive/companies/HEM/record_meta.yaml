@@ -1,0 +1,152 @@
+# Hemnet record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Hemnet
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2127
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Hemnet, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: HEM-RUN-2026-12-01
+    type: other
+    title: Hemnet pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/HEM/model_inputs.yaml
+  - source_id: HEM-YE2025
+    type: company_pdf
+    title: Hemnet Group AB (publ) Quarterly report Q4 2025 (January-December 2025)
+    url: https://storage.mfn.se/829de8ce-642f-4286-b129-9697ed025da0/hemnet-quarterly-report-q4-2025-eng.pdf
+    retrieved: 2026-11-25
+    sha256: 38619635a08b8554641dfeb0c111bab551901484b04cdeb94260aa9dcc5c247c
+  - source_id: HEM-Q3-2026
+    type: company_pdf
+    title: Hemnet Group AB (publ) Quarterly report Q3 2026
+    url: https://storage.mfn.se/756c70d9-d5ab-418d-b1be-c0392061788f/hemnet-quarterly-report-q3-2026-eng.pdf
+    retrieved: 2026-11-25
+    sha256: 5cf8113fd9ff685446ef580a94529d676fc1177fd6e16eec3da32bbe251bc1f5
+  - source_id: WEB-REALTID-HEM
+    type: web
+    title: 'Realtid: Konkurrenterna visar fler annonser än Hemnet – trendbrott'
+    url: https://www.realtid.se/fastigheter/konkurrenterna-visar-fler-annonser-an-hemnet-trendbrott/
+    retrieved: 2026-12-01
+  - source_id: WEB-OLM-BOOLI
+    type: web
+    title: 'Online Marketplaces: Swedish challenger Booli secures powerful partnership ahead of Hemnet showdown'
+    url: https://www.onlinemarketplaces.com/articles/swedish-challenger-booli-secures-powerful-partnership-ahead-of-hemnet-showdown/
+    retrieved: 2026-12-01
+gates:
+- [1, Pass, "At SEK 50.65 the price is about 13 times LTM EPS of SEK 3.81, after earnings fell; the price assumes the platform keeps much of its position (triage implied growth 0.0322)."]
+- [2, Conditional, "Drivers are clear (paid listings times ARPL), but the outcome depends on whether agents and sellers keep listing on Hemnet as competitors gain listings, which is hard to judge from outside."]
+- [3, Conditional, "Brand awareness of 97% among sellers and twice the sessions of the nearest competitor, but the listing moat is weakening: paid listings fell 29.6% in Q3 2026."]
+- [4, Conditional, "A new board was elected in September 2026 and the buyback paused; management is candid about the pivot but the strategy is changing fast."]
+- [5, Conditional, "Net debt 717.5 MSEK (1.3 times LTM EBITDA) taken on for buybacks while revenue falls."]
+- [6, Pass, "Base case EPS about SEK 4.6 in 2029 on SEK 1.3bn net sales at a 42% margin."]
+- [7, Conditional, "Very high operating leverage: most costs are fixed, so listing volume moves profit far more than sales."]
+- [8, Pass, "Operating cash flow SEK 340.9m in Jan-Sep 2026; revenue recognition for 'Sell first, pay later' shifts timing."]
+- [9, Stop, "Weighted value about SEK 57.6 and decision price SEK 40.5 after a 30% margin, against SEK 50.65.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): free listings and aggregation may turn Hemnet into a lower-margin aggregator, and agents control the supply."]
+- [12, Set up, "The Q4 report on 2027-01-28 shows the first months of free listings and the new agent compensation model."]
+margin_of_safety:
+  rationale: >-
+    One 30% margin on final value. The listing moat is under attack from agent-owned and other portals while the
+    company has taken on debt, and the new strategy is untested.
+  drivers:
+    uncertainty: High; paid listings fell 29.6% in Q3 2026.
+    irreversibility: Moderate; lost network position is hard to win back.
+    information_asymmetry: Moderate; competitor listing shares are reported only by third parties.
+macro_binary_flags: []
+risks:
+  - Agents moving listings to Booli, Boneo and their own sites.
+  - Free listings cannibalising paid listings.
+  - Debt taken on for buybacks while earnings fall.
+  - Swedish housing market volumes.
+facts:
+  - {name: net_sales_ltm, value: 1268.5, currency: SEK, unit: millions, period: Oct 2025-Sep 2026, source_id: HEM-Q3-2026, page: 1}
+  - {name: operating_profit_ltm, value: 464.0, currency: SEK, unit: millions, period: Oct 2025-Sep 2026, source_id: HEM-Q3-2026, page: 1}
+  - {name: eps_ltm, value: 3.81, currency: SEK, unit: units, period: Oct 2025-Sep 2026, source_id: HEM-Q3-2026, page: 1}
+  - {name: paid_listings_growth_pct, value: -29.6, unit: units, period: Q3-2026, source_id: HEM-Q3-2026, page: 1}
+  - {name: arpl, value: 8986, currency: SEK, unit: units, period: Q3-2026, source_id: HEM-Q3-2026, page: 1}
+  - {name: net_debt, value: 717.5, currency: SEK, unit: millions, period: "2026-09-30", source_id: HEM-Q3-2026, page: 17}
+  - {name: shares_outstanding, value: 89436236, unit: units, period: "2026-09-30", source_id: HEM-Q3-2026, page: 15}
+  - {name: dividend_per_share, value: 1.90, currency: SEK, unit: units, period: FY2025, source_id: HEM-YE2025, page: 1}
+claims:
+  - text: The price is SEK 50.65 at the 2026-11-30 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: Hemnet launched a free entry-level listing option on 20 October 2026, will index listings from agency websites, introduced a new agent compensation model on 1 November, and announced a restructuring with SEK 80-85m of annual savings.
+    tag: FACT
+    source_ids: [HEM-Q3-2026]
+    page: 2
+  - text: A new board was elected on 2 September 2026 and the buyback was paused from 14 September.
+    tag: FACT
+    source_ids: [HEM-Q3-2026]
+    page: 1
+  - text: Competing portals showed more listings than Hemnet, and Booli signed a partnership with a large agent chain in 2026.
+    tag: FACT
+    source_ids: [WEB-REALTID-HEM, WEB-OLM-BOOLI]
+  - text: Hemnet's pricing power over listings is weakening.
+    tag: INFERENCE
+    source_ids: [HEM-Q3-2026, WEB-REALTID-HEM]
+  - text: Scenario sales, margins, multiples and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [HEM-RUN-2026-12-01]
+unknowns:
+  - text: Share of Swedish listings on Hemnet versus competitors.
+    how_to_find_out: Third-party listing counts (Booli, Boneo, Hemnet) month by month.
+  - text: How the free listing option affects paid conversion.
+    how_to_find_out: Q4 2026 and Q1 2027 reports.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    Agents own the listings and have found alternatives. Hemnet's answer, free listings and aggregation, gives
+    up its main pricing lever. Even at 13 times trailing earnings the price may not be low if those earnings
+    keep falling.
+  changes_made: Set the bear case at 35% and the margin of safety at 30%. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: Paid listings growth
+  source_field: company report (paid listings)
+  operator: '>='
+  threshold: -10
+  contradicts_below: -25
+  unit: '%'
+  period: quarter
+  note: 'Q3 2026 was -29.6%; Börsdata has no listings field.'
+qualitative_checks:
+- check: Listings
+  confirms: Published and paid listings stabilise in 2027
+  contradicts: Paid listings keep falling after free listings launch
+  source_id: HEM-Q3-2026
+- check: Agents
+  confirms: More agent chains join partnerships such as 'Under the radar'
+  contradicts: Large chains move exclusively to competitors
+  source_id: WEB-OLM-BOOLI
+- check: Restructuring
+  confirms: SEK 80-85m of savings show in costs
+  contradicts: Costs stay flat
+  source_id: HEM-Q3-2026
+- check: Debt
+  confirms: Net debt falls with the buyback paused
+  contradicts: Net debt/EBITDA rises above 2x
+  source_id: HEM-Q3-2026
+monitoring_note: >-
+  The Q4 report on 2027-01-28 is the first test of free listings and the new agent compensation model.
+triggers:
+- type: report
+  date: 2027-01-28
+- type: rerun
+  date: 2027-01-28
+- type: news
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 40.5 against SEK 50.65 on 2026-11-30. Decide whether Hemnet goes on the
+    watchlist with a price trigger at SEK 40.5 and a rerun after the Q4 report on 2027-01-28.

@@ -1,0 +1,156 @@
+# FDX model inputs (src/models). Every value is Claude's estimate from the manual run
+# (Claude Docs run doc https://claude.ai/artifact/2zeFQY5QyUetvca7XjiUJM, run 2026-11-03), transcribed in docs/manual-runs/FDX.md.
+# These are not company-reported facts. Anything the doc does not state is tagged ASSUMPTION.
+# Net income is 71% of operating profit: modelled as 29% tax and no financial cost.
+meta:
+  sources:
+  - source_id: FDX-RUN
+    type: other
+    title: FDX manual 12-step run (Claude), 2026-11-03
+    url: https://claude.ai/artifact/2zeFQY5QyUetvca7XjiUJM
+    extract: docs/manual-runs/FDX.md
+    tag: ESTIMATE
+model: pe
+ticker: FDX
+analysis_date:
+  value: 2026-11-03
+  source: FDX-RUN
+price:
+  value: 24.04
+  source: FDX-RUN
+  unit: EUR
+currency: EUR
+required_return:
+  value: 0.1
+  source: FDX-RUN
+  note: project default, 10% nominal
+exit_date:
+  value: 2028-12-31
+  source: FDX-RUN
+  note: '''End-2028'' exit'
+forecast_year: 2029
+shares_m:
+  value: 107
+  source: FDX-RUN
+  unit: millions
+tax_rate:
+  value: 0.29
+  source: FDX-RUN
+margin_of_safety:
+  value: 0.2
+  source: FDX-RUN
+rounding_step: 0.1
+base_scenario: base
+vega_cases:
+- name: tilt_up
+  probabilities:
+  - 0.2
+  - 0.55
+  - 0.25
+  source: FDX-RUN
+- name: tilt_down
+  probabilities:
+  - 0.4
+  - 0.45
+  - 0.15
+  source: FDX-RUN
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: FDX-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 600
+    source: FDX-RUN
+  ebit_margin:
+    value: 0.38
+    source: FDX-RUN
+  shares_m:
+    value: 103
+    source: FDX-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 9
+    source: FDX-RUN
+  cumulative_dividends_per_share:
+    value: 0.55
+    source: FDX-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 0.275
+    tag: ASSUMPTION
+    source: FDX-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 0.275
+    tag: ASSUMPTION
+    source: FDX-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: base
+  probability:
+    value: 0.5
+    source: FDX-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 760
+    source: FDX-RUN
+  ebit_margin:
+    value: 0.47
+    source: FDX-RUN
+  shares_m:
+    value: 100
+    source: FDX-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 12
+    source: FDX-RUN
+  cumulative_dividends_per_share:
+    value: 0.85
+    source: FDX-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 0.425
+    tag: ASSUMPTION
+    source: FDX-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 0.425
+    tag: ASSUMPTION
+    source: FDX-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: bull
+  probability:
+    value: 0.2
+    source: FDX-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 1000
+    source: FDX-RUN
+  ebit_margin:
+    value: 0.52
+    source: FDX-RUN
+  shares_m:
+    value: 98
+    source: FDX-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 15
+    source: FDX-RUN
+  cumulative_dividends_per_share:
+    value: 1.0
+    source: FDX-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 0.5
+    tag: ASSUMPTION
+    source: FDX-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 0.5
+    tag: ASSUMPTION
+    source: FDX-RUN
+    note: doc gives the total only; equal May AGM payments

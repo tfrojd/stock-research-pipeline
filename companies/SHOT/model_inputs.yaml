@@ -1,0 +1,178 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/SHOT/.
+meta:
+  sources:
+  - source_id: SHOT-RUN-2026-12-01
+    type: other
+    title: Scandic pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: SHOT
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 109.4
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: SHOT-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 215.1
+  unit: millions
+  source: SHOT-Q3-2026
+  note: 215,127,300, p20
+tax_rate:
+  value: 0.206
+  source: SHOT-RUN-2026-12-01
+  tag: ASSUMPTION
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.35
+  source: SHOT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: 'high fixed costs: rent and staff'
+current_ebit_margin:
+  value: 0.075
+  source: SHOT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: pre-IFRS 16 EBIT margin inferred from LTM profit excl. IFRS 16 1,314 on net sales 23,140
+net_debt_m:
+  value: 5700
+  unit: millions
+  source: SHOT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: about EUR 500m Dalata price, mostly new loans, at an assumed SEK/EUR near 11.4
+floating_rate_share: 0.7
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: SHOT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Hotel demand weakens with the economy, fixed rents squeeze margins, and the Dalata integration
+    in Ireland and the UK costs more than planned.
+  net_sales_m:
+    value: 26000
+    unit: millions
+    source: SHOT-RUN-2026-12-01
+    note: 2029, including Dalata
+  ebit_margin:
+    value: 0.05
+    source: SHOT-RUN-2026-12-01
+    note: pre-IFRS 16
+  net_financial_cost_m:
+    value: 300
+    unit: millions
+    source: SHOT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 12
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-10
+    amount_per_share: 2.0
+    tag: ASSUMPTION
+    source: SHOT-RUN-2026-12-01
+  - date: 2028-05-10
+    amount_per_share: 1.8
+    tag: ASSUMPTION
+    source: SHOT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 12
+    source: SHOT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 16.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.5
+    source: SHOT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: RevPAR grows a few percent a year, Dalata adds about a fifth to rooms, and the pre-IFRS 16 margin
+    stays near the LTM level.
+  net_sales_m:
+    value: 30000
+    unit: millions
+    source: SHOT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.075
+    source: SHOT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 280
+    unit: millions
+    source: SHOT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 15
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-10
+    amount_per_share: 3.0
+    tag: ASSUMPTION
+    source: SHOT-RUN-2026-12-01
+  - date: 2028-05-10
+    amount_per_share: 3.4
+    tag: ASSUMPTION
+    source: SHOT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 15
+    source: SHOT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 16.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: SHOT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Strong Nordic and Irish hotel markets, Hilton partnership and new openings lift sales and the margin.
+  net_sales_m:
+    value: 32000
+    unit: millions
+    source: SHOT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.09
+    source: SHOT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 250
+    unit: millions
+    source: SHOT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 16.7
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-10
+    amount_per_share: 3.6
+    tag: ASSUMPTION
+    source: SHOT-RUN-2026-12-01
+  - date: 2028-05-10
+    amount_per_share: 4.4
+    tag: ASSUMPTION
+    source: SHOT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 17
+    source: SHOT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 16.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history

@@ -1,0 +1,418 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "ACAD-2026-11-18",
+  "instrument": {
+    "ticker": "ACAD",
+    "name": "AcadeMedia",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-18",
+  "data_cutoff": "2026-11-18",
+  "price": {
+    "value": 124.2,
+    "currency": "SEK",
+    "date": "2026-11-18",
+    "source_id": "ACAD-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "10.6% FCF yield, but political risk dominates."
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-11-18",
+      "reason": "The operations are clear; the policy outcome is a binary-like event."
+    },
+    "step3": {
+      "status": "pass",
+      "date": "2026-11-18"
+    },
+    "step4": {
+      "status": "pass",
+      "date": "2026-11-18"
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-11-18",
+      "reason": "One law could remove most Swedish profit."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-18"
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-11-18",
+      "reason": "A 1% voucher cut costs about 6% of EBITA."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-11-18"
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-18",
+      "reason": "Price is above the weighted value.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-11-18"
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-18",
+      "reason": "Government formation and any school-profit bill."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "extra_value_per_share",
+      "name": "Extra value per share at exit (sum of parts)",
+      "unit": "per share"
+    },
+    {
+      "id": "eps_input",
+      "name": "EPS, exit year, given as an input (not computed)",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "horizon_years": 2.1190965092402463,
+      "inputs": {
+        "cumulative_dividends_per_share": 4.199999999999999,
+        "extra_value_per_share": 20.0,
+        "eps_input": 4.86
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 10.0,
+      "outputs": {
+        "eps": 4.86,
+        "value_pv": 59.86306676417443,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "horizon_years": 2.1190965092402463,
+      "inputs": {
+        "cumulative_dividends_per_share": 8.399999999999999,
+        "extra_value_per_share": 0.0,
+        "eps_input": 10.5
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 11.0,
+      "outputs": {
+        "eps": 10.5,
+        "value_pv": 101.99466770841344,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.25,
+      "horizon_years": 2.1190965092402463,
+      "inputs": {
+        "cumulative_dividends_per_share": 8.399999999999999,
+        "extra_value_per_share": 0.0,
+        "eps_input": 13.69
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 13.0,
+      "outputs": {
+        "eps": 13.69,
+        "value_pv": 153.04004419557313,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 102.11653154693167,
+    "margin_of_safety": {
+      "value": 0.25,
+      "drivers": {
+        "irreversibility": "a profit ban would be irreversible",
+        "information_asymmetry": "negotiating parties know more about the likely policy"
+      },
+      "rationale": "25% margin: the risk is irreversible, and the parties negotiating know much more about the likely policy than outside investors."
+    },
+    "decision_price": 77.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/ACAD/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 102.12)",
+      "value": 102.56222032407769,
+      "unit": "SEK"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value, vega case 'tilt_up': probabilities bear/base/bull = 20%/45%/35%",
+      "value": 111.43422929007153,
+      "unit": "SEK"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value, vega case 'tilt_down': probabilities bear/base/bull = 40%/40%/20%",
+      "value": 95.35110262814979,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.01835658273647811,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt 2300m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": -0.18946819603753912,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": -0.01804459009881325,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [
+    {
+      "variable": "Swedish school and preschool profit ban",
+      "type": "political",
+      "treatment": "Binary-like policy outcome carried as the bear scenario (exposed EBITA 0 to shareholders, plus about SEK 20/share from a sale of the Swedish schools at 2x EBITA); not a normal DCF driver."
+    }
+  ],
+  "risks": [],
+  "facts": [
+    {
+      "name": "dividend_per_share",
+      "value": 2.8,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025/26",
+      "source_id": "ACAD-AGM2026",
+      "page": 4
+    },
+    {
+      "name": "dividends_paid",
+      "value": 233.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025/26",
+      "source_id": "ACAD-YE2526",
+      "page": 6
+    },
+    {
+      "name": "dividends_paid",
+      "value": 223.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025/26",
+      "source_id": "ACAD-YE2526",
+      "page": 18
+    },
+    {
+      "name": "ordinary_shares_outstanding",
+      "value": 95866206.0,
+      "unit": "units",
+      "period": "2026-10-22",
+      "source_id": "ACAD-AGM2026",
+      "page": 2
+    },
+    {
+      "name": "redemption_program_max",
+      "value": 430.0,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025/26",
+      "source_id": "ACAD-AGM2026",
+      "page": 18
+    }
+  ],
+  "monitoring_checks": [],
+  "qualitative_checks": [
+    {
+      "check": "Government agreement",
+      "confirms": "No profit ban, or only reporting and quality rules",
+      "contradicts": "Profit ban included for existing operators",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    },
+    {
+      "check": "Voucher policy",
+      "confirms": "Vouchers keep pace with costs",
+      "contradicts": "A deduction for independent schools",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    },
+    {
+      "check": "Legal form",
+      "confirms": "No ban on limited companies",
+      "contradicts": "Inquiry into banning limited companies",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    },
+    {
+      "check": "Transition",
+      "confirms": "Long phase-in and fair compensation",
+      "contradicts": "Short timeline and no compensation",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    },
+    {
+      "check": "International growth",
+      "confirms": "Organic growth and margins hold abroad",
+      "contradicts": "Acquisitions dilute returns",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    },
+    {
+      "check": "Pupils",
+      "confirms": "Utilization rises in Sweden",
+      "contradicts": "Falling enrollment or school closures",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    },
+    {
+      "check": "Capital return",
+      "confirms": "Buybacks continue at low valuations",
+      "contradicts": "Cash diverted to defensive acquisitions",
+      "status": "open",
+      "source_id": "ACAD-RUN"
+    }
+  ],
+  "monitoring_note": "The next test is the government agreement, then any inquiry or bill on school profits. A price near SEK 75 with policy unresolved, or clear evidence that no ban will be enacted, would be the signal to re-run Step 9.",
+  "triggers": [
+    {
+      "type": "news"
+    },
+    {
+      "type": "price_below",
+      "value": 75.0,
+      "currency": "SEK"
+    },
+    {
+      "type": "price_below",
+      "value": 77.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "ACAD-RUN",
+      "type": "other",
+      "title": "ACAD manual 12-step run doc (Claude Docs), run 2026-11-18; verbatim extract in docs/manual-runs/ACAD.md",
+      "url": "https://claude.ai/artifact/Vq9m3eJu2XLx1Ry9sz5BXz",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "ACAD-AGM2026",
+      "type": "press_release",
+      "title": "Notice of Annual General Meeting of AcadeMedia AB (publ), 22 October 2026",
+      "url": "https://storage.mfn.se/0f91bb53-702d-4db8-9fde-1c12f70fb6dc/notice-of-annual-general-meeting-of-academedia-ab-publ.pdf",
+      "retrieved": "2026-11-19",
+      "sha256": "1323979f1c3178bc5928816b51a6f6bb9dd1a412f64e023ad996e94d383edc04",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "ACAD-YE2526",
+      "type": "company_pdf",
+      "title": "AcadeMedia Year-end report July 2025 - June 2026",
+      "url": "https://storage.mfn.se/69ce2060-38c2-42fc-970e-33cee36425c8/academedia-interim-report-2526-q4.pdf",
+      "retrieved": "2026-11-19",
+      "sha256": "ee3d85a5959a316f0301ebb154e03092deeb4f253dd74579037b98dd90826aec",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "EPS (4.86/10.50/13.69) is an input from the doc, not computed; the doc's P&L notes (SEK 110m net financial cost, 21% tax) are not used.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "ACAD-RUN"
+      ]
+    },
+    {
+      "text": "The Board proposes a FY2025/26 dividend of SEK 2.80 per share (AGM notice p4), record date 4 December 2026 and expected payment 9 December 2026 (p5). The AGM on 2 December 2026 has not resolved; a shareholder proposes SEK 0 (p5).",
+      "tag": "FACT",
+      "source_ids": [
+        "ACAD-AGM2026"
+      ],
+      "page": 4
+    },
+    {
+      "text": "The year-end report gives two totals for dividends paid in FY2025/26: SEK 233m in the cash-flow commentary (p6) and SEK 223m in the cash flow statement (p18; also p19 and p26). Both are the FY2024/25 dividend paid during the year, not the FY2025/26 proposal.",
+      "tag": "FACT",
+      "source_ids": [
+        "ACAD-YE2526"
+      ],
+      "page": 6
+    },
+    {
+      "text": "Dividends are modelled as SEK 2.80 on 9 December 2026, 2027 and 2028 in base and bull (2027 and 2028 a flat projection), and SEK 1.40 on the same dates in bear: halved in the profit-ban case, the owner's choice 2026-11-19. PVs are 59.9/102.0/153.0 vs the doc's 59/99/151, weighted 102.1 vs 100, and a 25% decision price of 77 vs 75. Bear now matches; base and bull are SEK 3.0 and 2.0 above the doc, which implies the doc assumed less than SEK 2.80 a year there too.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "ACAD-RUN",
+        "ACAD-AGM2026"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Whether the AGM on 2 December 2026 approves the SEK 2.80 dividend, and dividends after FY2025/26 (flat SEK 2.80 assumed in base and bull, SEK 1.40 in the profit-ban bear case).",
+      "how_to_find_out": "AGM bulletin after 2 December 2026; dividend policy and later year-end reports."
+    },
+    {
+      "text": "Which dividends the run doc assumed in its PVs (they imply less than SEK 2.80 a year).",
+      "how_to_find_out": "Read the run doc's Step 9 workings."
+    },
+    {
+      "text": "Per-share amount of the proposed voluntary redemption program (maximum SEK 430m, at most 4,168,095 ordinary shares; AGM notice p17-18). Not in the model.",
+      "how_to_find_out": "Board decision after the AGM on 2 December 2026, and the information brochure."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: model decision price SEK 77 (doc 75) vs SEK 124.2 at the run; the Swedish school-profit policy dominates. Decide whether to keep AcadeMedia on the watchlist through government formation, and whether dividends should be cut in the profit-ban scenario."
+  }
+}

@@ -1,0 +1,210 @@
+# Written by src/analysis/full_run.py (claude-haiku-5-5, full-run-v3), 2026-12-07.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07c
+    type: other
+    title: Upsales full run, 2026-12-07
+    tag: ASSUMPTION
+ticker: UPSALE
+analysis_date:
+  value: 2026-12-07
+  source: FULL-RUN-2026-12-07c
+price:
+  value: 25.4
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: FULL-RUN-2026-12-07c
+  note: config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07c
+forecast_year: 2029
+shares_m:
+  value: 16.838375
+  unit: millions
+  source: UPSALE-Q3-2026
+  note: shares, p7
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07c
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: FULL-RUN-2026-12-07c
+  note: config/valuation.yaml
+rounding_step: 0.1
+base_scenario: base
+incremental_margin:
+  value: 0.5
+  source: FULL-RUN-2026-12-07c
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.2156
+  source: UPSALE-AIRA-2026
+  note: FY2025, continuing business
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  probability_rationale: 'ARR growth stays at the level printed for the twelve months to Q3 2026, the quarterly ARR change
+    of 0.6 MSEK is repeated, and competition from larger platforms slows new sales. Net sales growth of 3% a year assumes
+    services growth fades. EBIT margin of 18% returns to the reported FY2025 level as the planned direct sales and marketing
+    hires add cost. Net financial cost is a small charge for lease interest and possible acquisition funding. Dividend growth
+    is zero. Probability: The weak ARR evidence is printed: the Q3 2026 ARR change was 0.6 MSEK, the CEO names sales execution
+    gaps, and the Aira brochure names intensifying competition. Net sales growth, zero debt and cost discipline keep this
+    from being the majority outcome, so it receives a minority weight. Drivers: ARR growth slowing (more likely, UPSALE-Q3-2026
+    p1); Sales execution gap (more likely, UPSALE-Q3-2026 p2); Competitive pressure (more likely, UPSALE-AIRA-2026 p13).
+    Exit P/E 11, below its own range of 27.1 to 41.9: Set at 11.0, below the next-year p25 of 27.1 and the trailing p25
+    of 22.3 in the input, and below the trailing median of 26.0 and the current trailing 15.7. Low growth and a margin back
+    at the reported level fit a lower multiple. The history reflects periods of faster growth, so no return to it is assumed.'
+  net_sales_m:
+    value: 171.1
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.03) ^ 4
+  ebit_margin:
+    value: 0.18
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.34
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 11.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c
+    amount_per_share: 0.0
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c
+    amount_per_share: 0.0
+  exit_multiple_before_cap:
+    value: 11.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 15.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  probability_rationale: 'Net sales grow 6% a year, between the trailing ARR growth printed for Q3 2026 and the 10.9% Q3
+    net sales growth. EBIT margin of 25% sits between the reported FY2025 EBIT margin and the unaudited Q2 2026 pro forma
+    margin, assuming the planned sales hiring is absorbed. Net financial cost is set to zero because lease interest is small.
+    Dividend growth is zero because no cash dividend was paid for FY2025. Probability: Cost discipline, a debt-free balance
+    sheet and Q3 net sales growth of 10.9% support a steady path. Trailing ARR growth in the Q3 report has not yet shown
+    the re-acceleration the year-end report expected, so this is the most likely single path but not a majority outcome.
+    Drivers: Cost discipline (more likely, UPSALE-Q3-2026 p2); Q3 net sales growth (more likely, UPSALE-Q3-2026 p4); Debt-free
+    balance sheet (more likely, UPSALE-Q3-2026 p2). Exit P/E 15, below its own range of 27.1 to 41.9: Set at 15.0, just
+    under the current trailing multiple of 15.7 and well below the next-year median of 35.6. Growth of 6% and a 25% margin
+    do not support the multiples paid in 2021 to 2025. Slow periods have occurred in the reported history, so the multiple
+    is not raised on growth alone. The 15.0 multiple is below the cap in the input.'
+  net_sales_m:
+    value: 191.9
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.06) ^ 4
+  ebit_margin:
+    value: 0.25
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 15.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c
+    amount_per_share: 0.0
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c
+    amount_per_share: 0.0
+  exit_multiple_before_cap:
+    value: 15.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 15.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  probability_rationale: 'ARR growth recovers as management expected: churn stays low, services grow and the added sales
+    headcount lifts ARR. Net sales grow 10% a year, close to the 10.9% printed for Q3 2026 net sales growth. EBIT margin
+    of 30% is close to the unaudited Q2 2026 pro forma margin, held through a full year. Net financial cost is zero and
+    dividend growth is zero. Probability: The company says churn is falling and services are growing, and its year-end letter
+    called acceleration clearly in place. The Q3 report shows ARR growth of 4.7% and a 0.6 MSEK quarterly ARR change, so
+    the bull path is possible but not yet supported and receives a low weight. Drivers: Lower churn (more likely, UPSALE-YE2025
+    p3); Services growth (more likely, UPSALE-Q2-2026 p2); Acceleration expectation (more likely, UPSALE-YE2025 p3); ARR
+    growth still 4.7% (less likely, UPSALE-Q3-2026 p1). Exit P/E 20, below its own range of 27.1 to 41.9: Set at 20.0, above
+    the 15.7 cap in the input, which the pipeline applies. The argument is a return to growth near 10% with a 30% margin.
+    This is still below the next-year p25 of 27.1 and the trailing median of 26.0, so no return to the historical peak is
+    assumed. The model uses the cap of 15.7 instead.'
+  net_sales_m:
+    value: 222.6
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.1) ^ 4
+  ebit_margin:
+    value: 0.3
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 15.7
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c
+    amount_per_share: 0.0
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c
+    amount_per_share: 0.0
+  exit_multiple_before_cap:
+    value: 20.0
+    source: FULL-RUN-2026-12-07c
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 15.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 36.371
+  debt_m: 0
+  customer_cash_m: 0
+  as_of: 2026-09-30
+  source: UPSALE-Q3-2026
+  note: cash p8

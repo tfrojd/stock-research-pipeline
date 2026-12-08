@@ -1,0 +1,183 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/ATT/.
+meta:
+  sources:
+  - source_id: ATT-RUN-2026-12-01
+    type: other
+    title: Attendo pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: ATT
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 141.7
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: ATT-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 128
+  unit: millions
+  source: ATT-RUN-2026-12-01
+  note: 140.2m less continued buybacks (ASSUMPTION)
+tax_rate:
+  value: 0.21
+  source: ATT-RUN-2026-12-01
+  tag: ASSUMPTION
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.18
+  source: ATT-RUN-2026-12-01
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.106
+  source: ATT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: LTM EBIT about 2,036 on net sales about 19,119 from the reported 2025 and nine-month figures
+net_debt_m:
+  value: 2222
+  unit: millions
+  source: ATT-Q3-2026
+  note: net debt 15,696 less real-estate lease liabilities 13,474, p22
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: ATT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Municipal and Finnish welfare-region budgets tighten, the new Finnish collective agreement raises
+    wages faster than prices, and occupancy falls as new capacity opens; the EBIT margin falls back to about 9%.
+  net_sales_m:
+    value: 20000
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.09
+    source: ATT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 820
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  shares_m:
+    value: 132
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 11
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 0.9
+    tag: ASSUMPTION
+    source: ATT-RUN-2026-12-01
+  - date: 2028-05-15
+    amount_per_share: 0.9
+    tag: ASSUMPTION
+    source: ATT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 11
+    source: ATT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 12.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.5
+    source: ATT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Core growth of about 4% a year from new places (402 under construction), margins hold near the
+    2026 level and buybacks continue.
+  net_sales_m:
+    value: 21500
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.11
+    source: ATT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 820
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 12.7
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 1.0
+    tag: ASSUMPTION
+    source: ATT-RUN-2026-12-01
+  - date: 2028-05-15
+    amount_per_share: 1.1
+    tag: ASSUMPTION
+    source: ATT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 15
+    source: ATT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 12.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: ATT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Demand from an ageing population fills new capacity, Finland reaches Scandinavian margins and the
+    EBIT margin reaches about 12.5%.
+  net_sales_m:
+    value: 23000
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.125
+    source: ATT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 800
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  shares_m:
+    value: 125
+    unit: millions
+    source: ATT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 12.7
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 1.1
+    tag: ASSUMPTION
+    source: ATT-RUN-2026-12-01
+  - date: 2028-05-15
+    amount_per_share: 1.2
+    tag: ASSUMPTION
+    source: ATT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 18
+    source: ATT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 12.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history

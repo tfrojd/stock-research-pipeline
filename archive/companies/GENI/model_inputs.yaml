@@ -1,0 +1,72 @@
+# Generic Sweden scenario model inputs (src/models/scenario.py), pipeline full run v1.
+# Scenario inputs are Claude's estimates (ASSUMPTION), not company forecasts. Company facts used:
+#   net sales FY2025 183,707 TSEK and Q1-Q3 2026 144,028 TSEK (GENI-Q3-2026 p11);
+#   EBIT Q1-Q3 2026 30,321 TSEK, 21.1% margin (GENI-Q3-2026 p11, p17);
+#   12,292,020 shares, one share class (GENI-Q3-2026 p10); dividend SEK 1.75 paid 2026 (GENI-YE2025 p2);
+#   operator solutions (Minicall, modem pool) -8.6% in Q3 2026 (GENI-Q3-2026 p18).
+meta:
+  sources:
+    - source_id: GENI-RUN-2026-11-26
+      type: other
+      title: Generic Sweden pipeline full run v1 (Claude, session), 2026-11-26
+      tag: ASSUMPTION
+ticker: GENI
+analysis_date: {value: 2026-11-26, source: GENI-RUN-2026-11-26}
+price: {value: 35.1, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-24"}
+currency: SEK
+required_return: {value: 0.10, source: GENI-RUN-2026-11-26, note: "project default, 10% nominal"}
+exit_date: {value: 2028-12-31, source: GENI-RUN-2026-11-26}
+forecast_year: 2029
+shares_m: {value: 12.292, unit: millions, source: GENI-Q3-2026, note: "12,292,020 shares, p10; no options outstanding stated"}
+tax_rate: {value: 0.206, source: GENI-RUN-2026-11-26, tag: ASSUMPTION, note: "Swedish statutory rate"}
+margin_of_safety: {value: 0.20, source: GENI-RUN-2026-11-26}
+rounding_step: 0.5
+base_scenario: base
+# Step 7: gross margin 44.6% (Q1-Q3 2026) and a mostly fixed cost base of about 22 staff;
+# about 40% of extra net sales reaches EBIT (ASSUMPTION).
+incremental_margin: {value: 0.40, source: GENI-RUN-2026-11-26, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.211, source: GENI-Q3-2026, note: "Q1-Q3 2026 EBIT margin, p17"}
+net_debt_m: {value: 0, unit: millions, source: GENI-Q3-2026, note: "no borrowings, p12"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.25, source: GENI-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      SMS prices fall as traffic moves to RCS and app messaging, and Minicall shrinks as alarm
+      customers move to mobile networks; growth slowed to 2.4% in Q3 2026.
+    net_sales_m: {value: 175, unit: millions, source: GENI-RUN-2026-11-26, note: "2029, slightly below 2025"}
+    ebit_margin: {value: 0.17, source: GENI-RUN-2026-11-26}
+    net_financial_cost_m: {value: -0.5, unit: millions, source: GENI-RUN-2026-11-26, note: "interest income"}
+    exit_metric: pe
+    exit_multiple: {value: 11, source: GENI-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 1.75, tag: ASSUMPTION, source: GENI-RUN-2026-11-26}
+      - {date: 2028-05-20, amount_per_share: 1.60, tag: ASSUMPTION, source: GENI-RUN-2026-11-26}
+  - name: base
+    probability: {value: 0.55, source: GENI-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Messaging and DOCS keep growing as in 2025-2026 while Minicall is flat to slightly down;
+      the margin stays near the 2025-2026 range.
+    net_sales_m: {value: 215, unit: millions, source: GENI-RUN-2026-11-26, note: "2029, about 4% a year"}
+    ebit_margin: {value: 0.215, source: GENI-RUN-2026-11-26}
+    net_financial_cost_m: {value: -0.6, unit: millions, source: GENI-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 13, source: GENI-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 1.90, tag: ASSUMPTION, source: GENI-RUN-2026-11-26}
+      - {date: 2028-05-20, amount_per_share: 2.05, tag: ASSUMPTION, source: GENI-RUN-2026-11-26}
+  - name: bull
+    probability: {value: 0.20, source: GENI-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Demand for secure Swedish-hosted messaging (NIS2, CSL) and DOCS in municipalities lifts growth
+      to about 8% a year, with operating leverage on a fixed cost base.
+    net_sales_m: {value: 240, unit: millions, source: GENI-RUN-2026-11-26, note: "2029, about 8% a year"}
+    ebit_margin: {value: 0.24, source: GENI-RUN-2026-11-26}
+    net_financial_cost_m: {value: -0.6, unit: millions, source: GENI-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 15, source: GENI-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 2.00, tag: ASSUMPTION, source: GENI-RUN-2026-11-26}
+      - {date: 2028-05-20, amount_per_share: 2.30, tag: ASSUMPTION, source: GENI-RUN-2026-11-26}

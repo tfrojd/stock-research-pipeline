@@ -1,0 +1,31 @@
+rank,ins_id,ticker,name,market_id,in_decile,in_pilot,short_history
+1,594,ZZ B,Zinzino,4,True,True,
+2,2585,HACK,Hacksaw,1,True,True,2 fiscal years
+3,1790,UPSALE,Upsales,4,True,True,
+4,2526,NREST,Nordrest,4,True,True,4 fiscal years
+5,922,SHOT,Scandic Hotels,1,True,True,
+6,2602,GULD,Guldbrev,4,True,True,4 fiscal years
+7,2489,LUMEN,LumenRadio,4,True,True,
+8,297,GENI,Generic Sweden,4,True,True,
+9,1663,VPAB B,Veteranpoolen,5,True,True,
+10,32,BETS B,Betsson,1,True,True,
+11,750,EVO,Evolution,1,True,True,
+12,2570,QSYS,Qualisys,4,True,True,4 fiscal years
+13,2377,CX,CombinedX,4,True,True,
+14,210,SOF B,Softronic,3,True,True,
+15,38,BORG,Björn Borg,3,True,True,
+16,181,PACT,Proact IT,2,True,True,
+17,1697,ITECH,I-Tech,4,True,True,
+18,2127,HEM,Hemnet,1,True,True,
+19,251,MSAB B,Micro Systemation,3,False,True,
+20,264,AVT B,Avtech,4,False,True,
+21,1379,BYGGP,Byggpartner,4,False,True,
+22,79,EWRK,eWork,2,False,True,
+23,2290,SYNSAM,Synsam,2,False,True,
+24,2147,ARPL,Arla Plast,3,False,True,
+25,40,BOL,Boliden,1,False,True,
+26,51,CLAS B,Clas Ohlson,1,False,True,
+27,179,PREV B,Prevas,3,False,True,
+28,570,KOBR B,Kopparbergs,6,False,True,
+29,1772,LIME,Lime Technologies,2,False,True,
+30,140,MYCR,Mycronic,1,False,True,

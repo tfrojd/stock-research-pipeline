@@ -1,0 +1,87 @@
+# Betsson scenario model inputs (src/models/scenario.py), pipeline full run v1.
+# Scenario inputs are Claude's estimates (ASSUMPTION), not company forecasts. Report currency EUR,
+# price currency SEK. Company facts used (BETS-Q3-2026 p1, p14, p16; BETS-YE2025 p15):
+#   revenue FY2025 EUR 1,197.0m, EBIT 253.1m (21.1%); Jan-Sep 2026 EBIT margin 13.3%;
+#   139,635,838 shares less 2,747,433 C and 1,583,123 B treasury shares; dividend EUR 0.66 for 2025
+#   paid in two parts in 2026; non-controlling interests EUR 5.1m of 2025 net income.
+# Dividends below are in SEK at the same EUR/SEK rate as EPS (ASSUMPTION), about half of net income,
+# two payments a year (Q2 and Q4). The second 2026 payment is assumed paid before the analysis date.
+meta:
+  sources:
+    - source_id: BETS-RUN-2026-11-26
+      type: other
+      title: Betsson pipeline full run v1 (Claude, session), 2026-11-26
+      tag: ASSUMPTION
+ticker: BETS B
+analysis_date: {value: 2026-11-26, source: BETS-RUN-2026-11-26}
+price: {value: 92.2, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-24"}
+currency: SEK
+report_currency: EUR
+eps_fx_rate: {value: 11.34, source: BETS-FX-IMPLIED, note: "EUR/SEK implied by Börsdata's Q3 2026 figures vs the company's EUR figures (validation BETS-C1); not a market rate"}
+eps_fx_source: Börsdata-implied EUR/SEK, Q3 2026 (validation correction BETS-C1)
+required_return: {value: 0.10, source: BETS-RUN-2026-11-26, note: "project default, 10% nominal"}
+exit_date: {value: 2028-12-31, source: BETS-RUN-2026-11-26}
+forecast_year: 2029
+shares_m: {value: 135.3, unit: millions, source: BETS-Q3-2026, note: "shares less treasury shares, p14"}
+tax_rate: {value: 0.25, source: BETS-RUN-2026-11-26, tag: ASSUMPTION, note: "Jan-Sep 2026 tax 31.2 on income before tax 115.3 (p16)"}
+margin_of_safety: {value: 0.30, source: BETS-RUN-2026-11-26}
+rounding_step: 1
+base_scenario: base
+# Step 7: gross margin 56.7% Jan-Sep 2026; marketing scales with revenue, so about 30% of extra
+# revenue reaches EBIT (ASSUMPTION).
+incremental_margin: {value: 0.30, source: BETS-RUN-2026-11-26, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.133, source: BETS-Q3-2026, note: "Jan-Sep 2026 EBIT margin, p1"}
+# Bonds EUR 173.8m at 3M EURIBOR + 2.75-3.25% (p10); net debt is negative (-98.3m), so rho uses gross bonds.
+net_debt_m: {value: 173.8, unit: millions, source: BETS-Q3-2026, note: "floating-rate bonds, p10; cash 284.7m earns interest too"}
+floating_rate_share: 1.0
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.35, source: BETS-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Regulation keeps tightening: Brazil's ban (2026-09-25), higher gaming taxes, a possible EU levy,
+      exits from point-of-supply markets, and the B2B licence customer keeps shrinking.
+    net_sales_m: {value: 1150, unit: millions, source: BETS-RUN-2026-11-26, note: "2029 revenue, EUR m, below 2025"}
+    ebit_margin: {value: 0.11, source: BETS-RUN-2026-11-26}
+    net_financial_cost_m: {value: 9, unit: millions, source: BETS-RUN-2026-11-26}
+    minority_interest_m: {value: 5, unit: millions, source: BETS-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 8, source: BETS-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 1.7, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2027-10-20, amount_per_share: 1.7, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2028-05-20, amount_per_share: 1.5, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2028-10-20, amount_per_share: 1.5, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+  - name: base
+    probability: {value: 0.45, source: BETS-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Locally regulated markets and Latin America keep growing, gaming taxes stay at the 2026 level,
+      and the margin recovers part of the way from 13.3% as marketing in Latin America matures.
+    net_sales_m: {value: 1450, unit: millions, source: BETS-RUN-2026-11-26, note: "2029 revenue, EUR m, about 5% a year"}
+    ebit_margin: {value: 0.15, source: BETS-RUN-2026-11-26}
+    net_financial_cost_m: {value: 6, unit: millions, source: BETS-RUN-2026-11-26}
+    minority_interest_m: {value: 6, unit: millions, source: BETS-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 10, source: BETS-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 2.6, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2027-10-20, amount_per_share: 2.6, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2028-05-20, amount_per_share: 3.1, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2028-10-20, amount_per_share: 3.1, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+  - name: bull
+    probability: {value: 0.20, source: BETS-RUN-2026-11-26, tag: ASSUMPTION}
+    probability_rationale: >-
+      Revenue growth near the Q3 2026 organic rate of 8% continues, B2B licence revenue recovers with
+      the Rhino technology, and the margin returns toward the 2025 level of 21.1%.
+    net_sales_m: {value: 1600, unit: millions, source: BETS-RUN-2026-11-26, note: "2029 revenue, EUR m, about 8% a year"}
+    ebit_margin: {value: 0.19, source: BETS-RUN-2026-11-26}
+    net_financial_cost_m: {value: 5, unit: millions, source: BETS-RUN-2026-11-26}
+    minority_interest_m: {value: 7, unit: millions, source: BETS-RUN-2026-11-26}
+    exit_metric: pe
+    exit_multiple: {value: 12, source: BETS-RUN-2026-11-26}
+    dividends:
+      - {date: 2027-05-20, amount_per_share: 3.1, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2027-10-20, amount_per_share: 3.1, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2028-05-20, amount_per_share: 3.7, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}
+      - {date: 2028-10-20, amount_per_share: 3.7, tag: ASSUMPTION, source: BETS-RUN-2026-11-26}

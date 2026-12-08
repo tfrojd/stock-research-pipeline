@@ -1,0 +1,38 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: GENI
+borsdata_ins_id: 297
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: GENI-YE2025
+    type: company_pdf
+    title: Generic Sweden AB Bokslutskommuniké 2025
+    url: https://mb.cision.com/Main/660/4306397/3930768.pdf
+    retrieved: 2026-11-25
+    sha256: 9cc31858a2d3beb603be581ff9443400c41d3b78b635b1bba7653640ca1e65b3
+  - source_id: GENI-Q3-2026
+    type: company_pdf
+    title: Generic Sweden AB Delårsrapport januari-september 2026
+    url: https://storage.mfn.se/7cbc64e3-6553-4522-99ee-5d65c35bbd96/kvartalsrapport-q3.pdf
+    retrieved: 2026-11-25
+    sha256: 1896bddac91d0bc02ff5abab49606728c407d129140d208891ff45adced32b61
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 2.52, currency: SEK, unit: units, source_id: GENI-YE2025, page: 2, note: "the Q3 2026 key-figure table (p3) prints 2,22 in its full-year column, which is the FY2024 value"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 31036, currency: SEK, unit: thousands, source_id: GENI-YE2025, page: 7}
+  - {name: weighted_average_shares, period: FY2025, value: 12292020, basis: basic, currency: null, unit: units, source_id: GENI-YE2025, page: 15}
+  - {name: revenues, period: FY2025, value: 183707, currency: SEK, unit: thousands, source_id: GENI-YE2025, page: 7}
+  - {name: operating_income, period: FY2025, value: 38574, currency: SEK, unit: thousands, source_id: GENI-YE2025, page: 7, note: "rörelseresultat efter avskrivningar"}
+  - {name: cash_and_equivalents, period: FY2025, value: 58236, currency: SEK, unit: thousands, source_id: GENI-YE2025, page: 8}
+  - {name: interest_bearing_debt, period: FY2025, value: 0, currency: SEK, unit: thousands, source_id: GENI-YE2025, page: 4, note: "short-term interest-bearing lease debt 0,0 MSEK and no long-term interest-bearing debt (text)"}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.65, currency: SEK, unit: units, source_id: GENI-YE2025, page: 2}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 7962, currency: SEK, unit: thousands, source_id: GENI-YE2025, page: 7}
+  - {name: weighted_average_shares, period: Q4-2025, value: 12292020, basis: basic, currency: null, unit: units, source_id: GENI-YE2025, page: 15}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.69, currency: SEK, unit: units, source_id: GENI-Q3-2026, page: 2}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 8537, currency: SEK, unit: thousands, source_id: GENI-Q3-2026, page: 11}
+  - {name: weighted_average_shares, period: Q3-2026, value: 12292020, basis: basic, currency: null, unit: units, source_id: GENI-Q3-2026, page: 17}
+  - {name: revenues, period: Q3-2026, value: 46422, currency: SEK, unit: thousands, source_id: GENI-Q3-2026, page: 11}
+  - {name: operating_income, period: Q3-2026, value: 11252, currency: SEK, unit: thousands, source_id: GENI-Q3-2026, page: 11}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 53124, currency: SEK, unit: thousands, source_id: GENI-Q3-2026, page: 12}
+unknowns:
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "not printed in the Q3 2026 report"}

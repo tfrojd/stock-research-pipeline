@@ -1,0 +1,136 @@
+# LUG model inputs (src/models). Every value is Claude's estimate from the manual run
+# (Claude Docs run doc https://claude.ai/artifact/XbXzt8CY9Nakpjoha4pc9N, run 2026-11-18), transcribed in docs/manual-runs/LUG.md.
+# These are not company-reported facts. Anything the doc does not state is tagged ASSUMPTION.
+# Mine model (src/models/mine.py): free cash flow over the mine life, real terms.
+meta:
+  sources:
+  - source_id: LUG-RUN
+    type: other
+    title: LUG manual 12-step run (Claude), 2026-11-18
+    url: https://claude.ai/artifact/XbXzt8CY9Nakpjoha4pc9N
+    extract: docs/manual-runs/LUG.md
+    tag: ESTIMATE
+model: mine
+ticker: LUG
+analysis_date:
+  value: 2026-11-18
+  source: LUG-RUN
+price:
+  value: 658
+  source: LUG-RUN
+  unit: SEK
+  note: close on 2026-11-17
+currency: SEK
+fx_rate:
+  value: 10.07
+  source: LUG-RUN
+  note: SEK per USD
+fx_source: 'run doc: SEK 10.07 per dollar'
+shares_m:
+  value: 242
+  source: LUG-RUN
+  unit: millions
+  note: about 242m shares
+discount_rate_real:
+  value: 0.075
+  source: LUG-RUN
+required_return_nominal:
+  value: 0.1
+  source: LUG-RUN
+first_forecast_year: 2027
+first_year_at_spot:
+  value: true
+  source: LUG-RUN
+  note: '''with 2027 at today''s spot'''
+spot_gold_usd_oz:
+  value: 3770
+  source: LUG-RUN
+  note: base gold, 'today's spot'
+aisc_at_ref:
+  value: 990
+  source: LUG-RUN
+aisc_ref_gold:
+  value: 2500
+  source: LUG-RUN
+aisc_slope:
+  value: 0.1
+  source: LUG-RUN
+leakage:
+  value: 0.36
+  source: LUG-RUN
+exploration_m:
+  value: 100
+  source: LUG-RUN
+  unit: USD m per year
+net_cash_m:
+  value: 300
+  source: LUG-RUN
+  unit: USD m
+  note: after the declared dividend
+tax_assessment_m:
+  value: 154
+  source: LUG-RUN
+  unit: USD m
+timing:
+  value: end_of_year
+  source: LUG-RUN
+  tag: ASSUMPTION
+  note: convention not stated; end-of-year reproduces the doc, mid-year does not
+margin_of_safety:
+  value: 0.25
+  source: LUG-RUN
+  note: 'doc: ''a 25-30% margin''; 25% per the acceptance table'
+rounding_step: 1.0
+base_scenario: base
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: LUG-RUN
+    tag: ASSUMPTION
+  gold_usd_oz:
+    value: 2800
+    source: LUG-RUN
+  output_koz:
+    value: 480
+    source: LUG-RUN
+  life_years:
+    value: 11
+    source: LUG-RUN
+  tax_assessment_share:
+    value: 1.0
+    source: LUG-RUN
+- name: base
+  probability:
+    value: 0.5
+    source: LUG-RUN
+    tag: ASSUMPTION
+  gold_usd_oz:
+    value: 3770
+    source: LUG-RUN
+  output_koz:
+    value: 500
+    source: LUG-RUN
+  life_years:
+    value: 14
+    source: LUG-RUN
+  tax_assessment_share:
+    value: 0.5
+    source: LUG-RUN
+- name: bull
+  probability:
+    value: 0.2
+    source: LUG-RUN
+    tag: ASSUMPTION
+  gold_usd_oz:
+    value: 4700
+    source: LUG-RUN
+  output_koz:
+    value: 540
+    source: LUG-RUN
+  life_years:
+    value: 17
+    source: LUG-RUN
+  tax_assessment_share:
+    value: 0.0
+    source: LUG-RUN

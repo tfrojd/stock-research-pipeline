@@ -1,0 +1,137 @@
+# Synsam record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Synsam
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2290
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Synsam, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: SYNSAM-RUN-2026-12-01
+    type: other
+    title: Synsam pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/SYNSAM/model_inputs.yaml
+  - source_id: SYNSAM-YE2025
+    type: company_pdf
+    title: Synsam AB (publ) Year-end report Q4 2025
+    url: https://mb.cision.com/Main/10364/4309585/3944265.pdf
+    retrieved: 2026-11-25
+    sha256: c169b50b9d9b5bce09b6c706d4d2efa7aca1af2ab1aecb0f5bbe87208257d98c
+  - source_id: SYNSAM-Q3-2026
+    type: company_pdf
+    title: Synsam AB (publ) Interim report Q3 2026
+    url: https://mb.cision.com/Main/10364/4423449/4369216.pdf
+    retrieved: 2026-11-25
+    sha256: 68323e24b67fa55d33a84f5560e5b693a1a857b1ea6ee01e33b230a689c381c9
+gates:
+- [1, Pass, "At SEK 58.8 the price is about 16 times trailing earnings; the triage implied growth of 0.0377 is below the 7.6% organic growth of Q3 2026."]
+- [2, Pass, "Drivers are clear: subscription customers, store openings, gross margin and financing costs."]
+- [3, Pass, "Subscription model (about 945,000 customers) gives recurring revenue and loyalty; house brands and own production support margins."]
+- [4, Pass, "Delivered the 90-store opening plan for 2024-2026; reports subscription numbers and organic growth by country; buybacks and a dividend of about 53% of profit."]
+- [5, Conditional, "Net debt SEK 3.2bn including leases (about 1.8 times adjusted EBITDA); leverage is the main fragility."]
+- [6, Pass, "Base case EPS about SEK 4.8 in 2029 on SEK 9.0bn net sales at a 12.5% EBIT margin."]
+- [7, Pass, "Operating leverage about 2x; financing costs take a large share of EBIT."]
+- [8, Pass, "Operating cash flow above profit; subscription revenue is recognised over time; no large adjustments."]
+- [9, Stop, "Weighted value about SEK 61.1 and decision price SEK 46.0 after a 25% margin, against SEK 58.8.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): growth relies on new stores and subscription price increases in a flat or shrinking optical market."]
+- [12, Set up, "The Q4 report on 2027-02-18 shows subscription growth and the dividend."]
+margin_of_safety:
+  rationale: >-
+    One 25% margin on final value. A recurring subscription base reduces uncertainty, but debt and competition in
+    Denmark and Finland justify a margin.
+  drivers:
+    uncertainty: Moderate; organic growth 7.6% in Q3 2026.
+    irreversibility: Moderate; net debt of SEK 3.2bn.
+    information_asymmetry: Low; subscription numbers are reported quarterly.
+macro_binary_flags: []
+risks:
+  - Leverage (net debt SEK 3.2bn including leases).
+  - Competition in Denmark and Finland; a shrinking Swedish optical market in Q3 2026.
+  - Store expansion maturing more slowly than planned.
+facts:
+  - {name: net_sales_ltm, value: 7509, currency: SEK, unit: millions, period: Oct 2025-Sep 2026, source_id: SYNSAM-Q3-2026, page: 2}
+  - {name: ebit, value: 231, currency: SEK, unit: millions, period: Q3-2026, source_id: SYNSAM-Q3-2026, page: 3}
+  - {name: organic_growth_pct, value: 7.6, unit: units, period: Q3-2026, source_id: SYNSAM-Q3-2026, page: 3}
+  - {name: subscription_customers, value: 945000, unit: units, period: "2026-09-30", source_id: SYNSAM-Q3-2026, page: 3}
+  - {name: net_debt, value: 3205, currency: SEK, unit: millions, period: "2026-09-30", source_id: SYNSAM-Q3-2026, page: 29}
+  - {name: financial_income, value: 321, currency: SEK, unit: millions, period: FY2025, source_id: SYNSAM-Q3-2026, page: 21}
+  - {name: financial_expenses, value: -593, currency: SEK, unit: millions, period: FY2025, source_id: SYNSAM-Q3-2026, page: 21}
+  - {name: eps, value: 3.14, currency: SEK, unit: units, period: FY2025, source_id: SYNSAM-YE2025, page: 20}
+  - {name: dividend_per_share, value: 2.60, currency: SEK, unit: units, period: FY2025, source_id: SYNSAM-YE2025, page: 2}
+claims:
+  - text: The price is SEK 58.8 at the 2026-11-30 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: Synsam Lifestyle subscription net sales rose 14.2% in Q3 2026; about 793,000 customers have spectacle subscriptions.
+    tag: FACT
+    source_ids: [SYNSAM-Q3-2026]
+    page: 3
+  - text: Synsam has opened 85 stores since the start of 2024 and plans two to four more in Q4 2026.
+    tag: FACT
+    source_ids: [SYNSAM-Q3-2026]
+    page: 4
+  - text: The Swedish optical retail market had negative growth in Q3 2026.
+    tag: FACT
+    source_ids: [SYNSAM-Q3-2026]
+    page: 3
+  - text: Subscription customers make revenue more predictable than in normal optical retail.
+    tag: INFERENCE
+    source_ids: [SYNSAM-Q3-2026]
+  - text: Scenario sales, margins, multiples, share counts and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [SYNSAM-RUN-2026-12-01]
+unknowns:
+  - text: Bank guarantees included in Synsam's net debt definition.
+    how_to_find_out: Annual report 2025, net debt note.
+  - text: Churn of subscription customers.
+    how_to_find_out: Capital-markets presentations; ask investor relations.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    Synsam grows in a market that is not growing, by opening stores and moving customers to subscriptions. Once
+    the store programme ends in 2026, growth may slow while debt stays high.
+  changes_made: Kept a 25% bear weight and a 25% margin. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 12
+  contradicts_below: 10.5
+  unit: '%'
+  period: r12
+  note: 'Base case 12.5%; Q3 2026 EBIT margin 12.0%.'
+qualitative_checks:
+- check: Subscriptions
+  confirms: Subscription customers keep growing about 7% a year
+  contradicts: Growth stalls or churn rises
+  source_id: SYNSAM-Q3-2026
+- check: Debt
+  confirms: Net debt / adjusted EBITDA stays below 2x
+  contradicts: Leverage rises
+  source_id: SYNSAM-Q3-2026
+- check: Denmark and Finland
+  confirms: Margins keep improving
+  contradicts: Competition pushes margins down
+  source_id: SYNSAM-Q3-2026
+monitoring_note: >-
+  The Q4 report on 2027-02-18 shows full-year subscription growth and the 2026 dividend proposal.
+triggers:
+- type: report
+  date: 2027-02-18
+- type: rerun
+  date: 2027-02-18
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 46.0 against SEK 58.8 on 2026-11-30. Decide whether Synsam goes on the
+    watchlist with a price trigger at SEK 46.0 and a rerun after the Q4 report on 2027-02-18.

@@ -1,0 +1,122 @@
+# Record metadata transcribed from docs/manual-runs/LUG.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: Lundin Gold
+  report_currency: USD
+  price_currency: SEK
+  borsdata_ins_id: 595
+price_date: 2026-11-17
+fx:
+  pair: USD/SEK
+  rate: 10.07
+  date: 2026-11-17
+  source_id: LUG-RUN
+source:
+  source_id: LUG-RUN
+  type: other
+  title: LUG manual 12-step run doc (Claude Docs), run 2026-11-18; verbatim extract in docs/manual-runs/LUG.md
+  url: https://claude.ai/artifact/XbXzt8CY9Nakpjoha4pc9N
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Fail for a buyer
+  - The price looks rich, not cheap, at a 10% hurdle.
+- - 2
+  - Conditional
+  - The mine is understandable; the gold price is not forecastable.
+- - 3
+  - Strong
+  - Bottom-quartile costs, about 10 g/t grade and growing reserves.
+- - 4
+  - Good, with flags
+  - Disciplined payouts, but a related-party silver deal and worse safety.
+- - 5
+  - Conditional
+  - Financially robust, but one mine in one country.
+- - 6
+  - Pass
+  - Value is mostly gold price x ounces x mine life.
+- - 7
+  - Caution
+  - Each 1% move in gold moves value about 1.45%.
+- - 8
+  - Pass, with a flag
+  - LTM cash flow is flattered by lagged taxes.
+- - 9
+  - Stop
+  - Market price is about 2.4x my weighted value.
+- - 10
+  - Complete
+  - My model may be too conservative on district growth.
+- - 12
+  - Set up
+  - Expansion decision in Q4 2026 and the Ecuador tax dispute.
+margin_of_safety:
+  rationale: The doc would use 25-30%; 25% is applied (acceptance table). Financial ruin risk is low, but the single-country,
+    single-asset exposure creates irreversible risks, and the controlling family and management know far more about Ecuador
+    than outsiders.
+  drivers:
+    irreversibility: single-country, single-asset exposure
+    information_asymmetry: controlling family and management know far more about Ecuador
+macro_binary_flags:
+- variable: gold price
+  type: commodity
+  treatment: Scenario input (real USD/oz held flat); not forecast. Year 1 at spot.
+- variable: Ecuador tax and fiscal terms
+  type: regulatory
+  treatment: USD 154m tax assessment deducted in bear, half in base; leakage held at 36% of margin.
+claims:
+- text: Discounting convention is not stated in the doc. End-of-year cash flows from 2027 (t = 1..life), with 2027 at spot,
+    reproduce the doc's 152/274/435; mid-year does not.
+  tag: INFERENCE
+  source_ids:
+  - LUG-RUN
+unknowns:
+- text: Exact convention for 'with 2027 at today's spot' (modelled as year 1 of the life at spot, later years at scenario
+    gold).
+  how_to_find_out: Confirm with the run doc's Step 6 workings.
+decision:
+  question_for_owner: 'Step 9 stopped: model decision price SEK 202 at a 25% margin vs SEK 658 at the run, a price about
+    2.4x the weighted value. Decide whether Lundin Gold stays on the watchlist given the gold price and Ecuador flags.'
+qualitative_checks:
+- check: Expansion decision
+  confirms: High-return capex with clear added ounces
+  contradicts: High capex, delays or weak returns
+  source_id: LUG-RUN
+- check: Reserves
+  confirms: Strong growth, especially from new zones
+  contradicts: Depletion not replaced
+  source_id: LUG-RUN
+- check: AISC
+  confirms: Stays near guidance as gold moves
+  contradicts: Rises faster than royalties explain
+  source_id: LUG-RUN
+- check: Gold price
+  confirms: Sustained level above USD 4,500
+  contradicts: Extended period below USD 3,400
+  source_id: LUG-RUN
+- check: Ecuador
+  confirms: Fair mediation outcome and stable fiscal terms
+  contradicts: New taxes, permit problems or security incidents
+  source_id: LUG-RUN
+- check: Safety
+  confirms: Incident rates improve
+  contradicts: Repeated serious incidents
+  source_id: LUG-RUN
+- check: Capital return
+  confirms: Payout stays tied to normalized FCF
+  contradicts: Payout funded beyond cash generation
+  source_id: LUG-RUN
+- check: Governance
+  confirms: Clear terms on any further related-party deals
+  contradicts: More related-party value transfer
+  source_id: LUG-RUN
+monitoring_checks: []
+monitoring_note: The next test is the Q4 expansion decision, then the year-end reserve update and Q4 report in early 2027.
+  A price near SEK 200 with the thesis intact would be the signal to re-run Step 9.
+triggers:
+- type: news
+- type: report
+- type: price_below
+  value: 200
+  currency: SEK

@@ -1,0 +1,38 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: BETS B
+borsdata_ins_id: 32
+price_currency: SEK
+report_currency: EUR
+sources:
+  - source_id: BETS-YE2025
+    type: company_pdf
+    title: Betsson AB Year-end report 1 January - 31 December 2025
+    url: https://mb.cision.com/Main/1067/4302799/3918186.pdf
+    retrieved: 2026-11-25
+    sha256: 70f6d60f1b786608a8694aba787191ba56e9c9b23fed21c1c6c4a26f8128d254
+  - source_id: BETS-Q3-2026
+    type: company_pdf
+    title: Betsson AB Interim report January-September 2026
+    url: https://mb.cision.com/Main/1067/4413422/4331435.pdf
+    retrieved: 2026-11-25
+    sha256: e6804420a06acabf3b8aa4b245825edaf07b4a05160c89cf4bcb373149c13dae
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 1.29, currency: EUR, unit: units, source_id: BETS-YE2025, page: 1}
+  - {name: profit_to_equity_holders, period: FY2025, value: 177.4, currency: EUR, unit: millions, source_id: BETS-YE2025, page: 16, note: "equity holders of the Parent Company"}
+  - {name: revenues, period: FY2025, value: 1197.0, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 16, note: "Jan-Dec 25 column"}
+  - {name: operating_income, period: FY2025, value: 253.1, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 16}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.24, currency: EUR, unit: units, source_id: BETS-YE2025, page: 1}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 32.7, currency: EUR, unit: millions, source_id: BETS-YE2025, page: 16}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.19, currency: EUR, unit: units, source_id: BETS-Q3-2026, page: 21}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 26.3, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 16}
+  - {name: revenues, period: Q3-2026, value: 326.5, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 16}
+  - {name: operating_income, period: Q3-2026, value: 46.1, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 16}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 284.7, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 17}
+  - {name: interest_bearing_debt_bond_noncurrent, period: Q3-2026, value: 74.2, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 17}
+  - {name: interest_bearing_debt_bond_current, period: Q3-2026, value: 99.6, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 17}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 23.7, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 17}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 4.2, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 17}
+  - {name: net_debt, period: Q3-2026, value: -98, currency: EUR, unit: millions, source_id: BETS-Q3-2026, page: 21, note: "key ratios: net debt (MEUR)"}
+unknowns:
+  - {fact: weighted_average_shares, period: all, note: "only shares outstanding at period end are printed (key ratios p21)"}

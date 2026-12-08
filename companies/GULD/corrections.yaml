@@ -1,0 +1,13 @@
+# Sourced corrections to Börsdata data for Guldbrev (applied in memory to the corrected run).
+corrections:
+  - id: GULD-C1
+    type: override_value
+    scope: {report_type: quarter, period: Q3-2024, field: total_assets, value: 59067, currency: SEK, unit: thousands}
+    reason: >-
+      Börsdata's Q3-2024 total assets (59.8m) do not equal its liabilities + equity (59.1m), failing V3.
+      Guldbrev's own balance sheet for 30 September 2024 shows total assets of 59 067 tkr, equal to
+      Börsdata's liabilities + equity.
+    source_id: GULD-Q3-2025
+    page: 10
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

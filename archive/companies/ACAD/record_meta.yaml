@@ -1,0 +1,184 @@
+# Record metadata transcribed from docs/manual-runs/ACAD.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: AcadeMedia
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+price_date: 2026-11-18
+source:
+  source_id: ACAD-RUN
+  type: other
+  title: ACAD manual 12-step run doc (Claude Docs), run 2026-11-18; verbatim extract in docs/manual-runs/ACAD.md
+  url: https://claude.ai/artifact/Vq9m3eJu2XLx1Ry9sz5BXz
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Pass
+  - 10.6% FCF yield, but political risk dominates.
+- - 2
+  - Conditional
+  - The operations are clear; the policy outcome is a binary-like event.
+- - 3
+  - Good
+  - null
+- - 4
+  - Good
+  - null
+- - 5
+  - Unresolved
+  - One law could remove most Swedish profit.
+- - 6
+  - Pass
+  - null
+- - 7
+  - Caution
+  - A 1% voucher cut costs about 6% of EBITA.
+- - 8
+  - Pass
+  - null
+- - 9
+  - Stop
+  - Price is above the weighted value.
+- - 10
+  - Complete
+  - null
+- - 12
+  - Set up
+  - Government formation and any school-profit bill.
+margin_of_safety:
+  rationale: '25% margin: the risk is irreversible, and the parties negotiating know much more about the likely policy than
+    outside investors.'
+  drivers:
+    irreversibility: a profit ban would be irreversible
+    information_asymmetry: negotiating parties know more about the likely policy
+macro_binary_flags:
+- variable: Swedish school and preschool profit ban
+  type: political
+  treatment: Binary-like policy outcome carried as the bear scenario (exposed EBITA 0 to shareholders, plus about SEK 20/share
+    from a sale of the Swedish schools at 2x EBITA); not a normal DCF driver.
+claims:
+- text: EPS (4.86/10.50/13.69) is an input from the doc, not computed; the doc's P&L notes (SEK 110m net financial cost, 21%
+    tax) are not used.
+  tag: ASSUMPTION
+  source_ids:
+  - ACAD-RUN
+- text: The Board proposes a FY2025/26 dividend of SEK 2.80 per share (AGM notice p4), record date 4 December 2026 and expected
+    payment 9 December 2026 (p5). The AGM on 2 December 2026 has not resolved; a shareholder proposes SEK 0 (p5).
+  tag: FACT
+  source_ids:
+  - ACAD-AGM2026
+  page: 4
+- text: 'The year-end report gives two totals for dividends paid in FY2025/26: SEK 233m in the cash-flow commentary (p6) and
+    SEK 223m in the cash flow statement (p18; also p19 and p26). Both are the FY2024/25 dividend paid during the year, not
+    the FY2025/26 proposal.'
+  tag: FACT
+  source_ids:
+  - ACAD-YE2526
+  page: 6
+- text: 'Dividends are modelled as SEK 2.80 on 9 December 2026, 2027 and 2028 in base and bull (2027 and 2028 a flat projection),
+    and SEK 1.40 on the same dates in bear: halved in the profit-ban case, the owner''s choice 2026-11-19. PVs are 59.9/102.0/153.0
+    vs the doc''s 59/99/151, weighted 102.1 vs 100, and a 25% decision price of 77 vs 75. Bear now matches; base and bull
+    are SEK 3.0 and 2.0 above the doc, which implies the doc assumed less than SEK 2.80 a year there too.'
+  tag: INFERENCE
+  source_ids:
+  - ACAD-RUN
+  - ACAD-AGM2026
+unknowns:
+- text: Whether the AGM on 2 December 2026 approves the SEK 2.80 dividend, and dividends after FY2025/26 (flat SEK 2.80 assumed
+    in base and bull, SEK 1.40 in the profit-ban bear case).
+  how_to_find_out: AGM bulletin after 2 December 2026; dividend policy and later year-end reports.
+- text: Which dividends the run doc assumed in its PVs (they imply less than SEK 2.80 a year).
+  how_to_find_out: Read the run doc's Step 9 workings.
+- text: Per-share amount of the proposed voluntary redemption program (maximum SEK 430m, at most 4,168,095 ordinary shares;
+    AGM notice p17-18). Not in the model.
+  how_to_find_out: Board decision after the AGM on 2 December 2026, and the information brochure.
+decision:
+  question_for_owner: 'Step 9 stopped: model decision price SEK 77 (doc 75) vs SEK 124.2 at the run; the Swedish school-profit
+    policy dominates. Decide whether to keep AcadeMedia on the watchlist through government formation, and whether dividends
+    should be cut in the profit-ban scenario.'
+extra_sources:
+- source_id: ACAD-AGM2026
+  type: press_release
+  title: Notice of Annual General Meeting of AcadeMedia AB (publ), 22 October 2026
+  url: https://storage.mfn.se/0f91bb53-702d-4db8-9fde-1c12f70fb6dc/notice-of-annual-general-meeting-of-academedia-ab-publ.pdf
+  retrieved: 2026-11-19
+  sha256: 1323979f1c3178bc5928816b51a6f6bb9dd1a412f64e023ad996e94d383edc04
+- source_id: ACAD-YE2526
+  type: company_pdf
+  title: AcadeMedia Year-end report July 2025 - June 2026
+  url: https://storage.mfn.se/69ce2060-38c2-42fc-970e-33cee36425c8/academedia-interim-report-2526-q4.pdf
+  retrieved: 2026-11-19
+  sha256: ee3d85a5959a316f0301ebb154e03092deeb4f253dd74579037b98dd90826aec
+facts:
+- name: dividend_per_share
+  value: 2.8
+  currency: SEK
+  unit: units
+  period: FY2025/26
+  source_id: ACAD-AGM2026
+  page: 4
+- name: dividends_paid
+  value: 233
+  currency: SEK
+  unit: millions
+  period: FY2025/26
+  source_id: ACAD-YE2526
+  page: 6
+- name: dividends_paid
+  value: 223
+  currency: SEK
+  unit: millions
+  period: FY2025/26
+  source_id: ACAD-YE2526
+  page: 18
+- name: ordinary_shares_outstanding
+  value: 95866206
+  unit: units
+  period: '2026-10-22'
+  source_id: ACAD-AGM2026
+  page: 2
+- name: redemption_program_max
+  value: 430
+  currency: SEK
+  unit: millions
+  period: FY2025/26
+  source_id: ACAD-AGM2026
+  page: 18
+qualitative_checks:
+- check: Government agreement
+  confirms: No profit ban, or only reporting and quality rules
+  contradicts: Profit ban included for existing operators
+  source_id: ACAD-RUN
+- check: Voucher policy
+  confirms: Vouchers keep pace with costs
+  contradicts: A deduction for independent schools
+  source_id: ACAD-RUN
+- check: Legal form
+  confirms: No ban on limited companies
+  contradicts: Inquiry into banning limited companies
+  source_id: ACAD-RUN
+- check: Transition
+  confirms: Long phase-in and fair compensation
+  contradicts: Short timeline and no compensation
+  source_id: ACAD-RUN
+- check: International growth
+  confirms: Organic growth and margins hold abroad
+  contradicts: Acquisitions dilute returns
+  source_id: ACAD-RUN
+- check: Pupils
+  confirms: Utilization rises in Sweden
+  contradicts: Falling enrollment or school closures
+  source_id: ACAD-RUN
+- check: Capital return
+  confirms: Buybacks continue at low valuations
+  contradicts: Cash diverted to defensive acquisitions
+  source_id: ACAD-RUN
+monitoring_checks: []
+monitoring_note: The next test is the government agreement, then any inquiry or bill on school profits. A price near SEK 75
+  with policy unresolved, or clear evidence that no ban will be enacted, would be the signal to re-run Step 9.
+triggers:
+- type: news
+- type: price_below
+  value: 75
+  currency: SEK

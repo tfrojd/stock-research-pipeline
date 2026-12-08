@@ -1,0 +1,9 @@
+# Quant screen v1.1: screen v1 with a looser cash-flow filter. The owner asked for a slightly looser screen,
+# 2026-12-07. Everything not listed here comes from screen_v1.yaml, which is kept for comparison.
+extends: screen_v1.yaml
+version: v1.1-2026-12-07
+hard_filters:
+  r12_ebit_positive: true
+  fcf_5y_positive: true
+  # Also pass if free cash flow was positive in at least this share of the fiscal years available (up to 5).
+  fcf_positive_year_share: 0.5

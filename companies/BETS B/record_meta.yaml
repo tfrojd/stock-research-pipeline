@@ -1,0 +1,391 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/BETS B/.
+instrument:
+  name: Betsson
+  report_currency: EUR
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 32
+  market: Nasdaq Stockholm Large Cap
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+fx:
+  pair: EUR/SEK
+  rate: 11.34
+  date: 2026-09-30
+  source_id: BETS-FX-IMPLIED
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Betsson, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: BETS-RUN-2026-11-26
+  type: other
+  title: Betsson pipeline full run v1 (Claude, session), 2026-11-26; scenario inputs in companies/BETS B/model_inputs.yaml
+- source_id: BETS-FX-IMPLIED
+  type: borsdata_api
+  title: EUR/SEK implied by Börsdata's Q3 2026 SEK values against Betsson's EUR figures (validation correction BETS-C1);
+    not a market rate
+  retrieved: 2026-11-25
+- source_id: BETS-YE2025
+  type: company_pdf
+  title: Betsson AB Year-end report 1 January - 31 December 2025
+  url: https://mb.cision.com/Main/1067/4302799/3918186.pdf
+  retrieved: 2026-11-25
+  sha256: 70f6d60f1b786608a8694aba787191ba56e9c9b23fed21c1c6c4a26f8128d254
+- source_id: BETS-Q3-2026
+  type: company_pdf
+  title: Betsson AB Interim report January-September 2026
+  url: https://mb.cision.com/Main/1067/4413422/4331435.pdf
+  retrieved: 2026-11-25
+  sha256: e6804420a06acabf3b8aa4b245825edaf07b4a05160c89cf4bcb373149c13dae
+- source_id: RERUN-2026-12-08
+  type: other
+  title: Betsson rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - At SEK 92.2 the price implies falling after-tax operating profit (triage implied growth -0.0389); a 10% return needs
+    2029 EPS near EUR 1.1, below the 2025 level of EUR 1.29. (Written 2026-11-26, at SEK 92.20 and a 10% required return.)
+- - 2
+  - Conditional
+  - Economics are clear (casino and sportsbook margins, marketing, gaming taxes), but results hinge on regulatory decisions
+    in many countries that outsiders cannot forecast.
+- - 3
+  - Conditional
+  - Own platform and sportsbook, licences in 22 countries and a strong Latin American position; a moat against peers, not
+    against regulators.
+- - 4
+  - Pass
+  - Long-serving CEO and founder families on the nomination committee; reporting is detailed on regulation and on the B2B
+    customer decline; dividends cut when earnings fell.
+- - 5
+  - Conditional
+  - Net cash EUR 98m and an undrawn EUR 75m RCF, but revenue depends on point-of-supply and newly regulated markets where
+    licences can end abruptly (Brazil 2026, Germany exit).
+- - 6
+  - Pass
+  - Base case EPS about EUR 1.13 in 2029 on EUR 1.45bn revenue at a 15% EBIT margin.
+- - 7
+  - Pass
+  - Operating leverage about 2.3x at today's margin; 1 pt of EBIT margin moves base EPS about 7%.
+- - 8
+  - Conditional
+  - Operating cash flow EUR 173.0m against net income 84.1m in Jan-Sep 2026, but capitalised development (EUR 14.2m in Q3)
+    exceeds its amortisation (11.4m).
+- - 9
+  - Stop
+  - Weighted value about SEK 96.51 and decision price SEK 82.00 after a 15% margin, against SEK 98.60.
+  - valuation
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-11-26 analysis, with the same growth, margins and probabilities.
+    Its case against: Betsson is growing revenue while earning less from it. In Q3 2026 revenue rose 10%, but gross profit
+    fell 5%, EBIT fell 31% and net income fell 44%. Active customers rose 40%, so the added customers bring in less revenue
+    each. Revenue from locally regulated markets rose 35%, while B2B licence revenue fell to EUR 46.7m from 76.9m. The company
+    blames the higher cost of services on gaming taxes and payment providers, which it does not control and which grow with
+    the very markets that drive growth. On this reading the 2025 EBIT margin of 21.1% came from a revenue mix that is disappearing,
+    and 13.3% is closer to normal than to a trough. The base scenario needs the margin to rise to 15% and revenue to reach
+    EUR 1,450m together, yet the cited pages show no mechanism for the margin gain. Net cash has also fallen to EUR 98.3m
+    from 220.0m after the Rhino acquisition, so there is less room to purchase growth. Brazil, Chile, Argentina and Lithuania
+    all show governments acting on or debating tighter rules or higher taxes. If each new licence brings tax and payment
+    costs like those of 2026, revenue growth may add little profit, and even a P/E of 10 on recovered earnings is generous.'
+- - 12
+  - Set up
+  - The Q4 report on 2027-02-04 and Brazilian court and congress decisions are the next tests.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-11-26 used 30%.
+  drivers:
+    uncertainty: High; gaming taxes and licensing change quickly across 22 licence countries and point-of-supply markets.
+    irreversibility: Moderate; a market closure ends revenue there at once, though costs can be cut.
+    information_asymmetry: Moderate; market-level revenue and the main B2B customer are not disclosed.
+macro_binary_flags:
+- variable: Gaming regulation and taxes (Brazil ban, EU-wide levy proposal, Latin American and Baltic tax changes, point-of-supply
+    exits)
+  type: regulatory
+  treatment: Not forced into a normal DCF beyond the bear case; treated as a regulatory macro variable, as for AcadeMedia
+    and Lundin Gold, with qualitative Step 12 checks.
+risks:
+- Brazil's online gambling ban of 2026-09-25, subject to congress and the Supreme Court.
+- Higher gaming taxes and payment costs cut the gross margin from 64.2% to 55.5% in Q3.
+- B2B licence revenue fell from EUR 76.9m to 46.7m in Q3, mainly due to one customer.
+- A proposed 3% EU-wide levy on online gambling (needs unanimity).
+- Revenue from point-of-supply markets without local licences may end as local regulation arrives.
+- Currency risk on revenue in many currencies, including Argentine and other Latin American currencies.
+facts:
+- name: revenue
+  value: 1197.0
+  currency: EUR
+  unit: millions
+  period: FY2025
+  source_id: BETS-Q3-2026
+  page: 1
+- name: revenue
+  value: 922.1
+  currency: EUR
+  unit: millions
+  period: Jan-Sep 2026
+  source_id: BETS-Q3-2026
+  page: 1
+- name: ebit
+  value: 253.1
+  currency: EUR
+  unit: millions
+  period: FY2025
+  source_id: BETS-Q3-2026
+  page: 1
+- name: ebit
+  value: 122.3
+  currency: EUR
+  unit: millions
+  period: Jan-Sep 2026
+  source_id: BETS-Q3-2026
+  page: 1
+- name: ebit_margin_pct
+  value: 14.1
+  unit: units
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 1
+- name: gross_margin_pct
+  value: 55.5
+  unit: units
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 1
+- name: eps
+  value: 1.29
+  currency: EUR
+  unit: units
+  period: FY2025
+  source_id: BETS-Q3-2026
+  page: 1
+- name: eps
+  value: 0.59
+  currency: EUR
+  unit: units
+  period: Jan-Sep 2026
+  source_id: BETS-Q3-2026
+  page: 1
+- name: organic_revenue_growth_pct
+  value: 8.1
+  unit: units
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 8
+- name: b2b_licence_revenue
+  value: 46.7
+  currency: EUR
+  unit: millions
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 8
+- name: locally_regulated_revenue_share_pct
+  value: 77.7
+  unit: units
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 8
+- name: latin_america_revenue
+  value: 116.1
+  currency: EUR
+  unit: millions
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 7
+- name: cash
+  value: 284.7
+  currency: EUR
+  unit: millions
+  period: '2026-09-30'
+  source_id: BETS-Q3-2026
+  page: 10
+- name: bonds
+  value: 173.8
+  currency: EUR
+  unit: millions
+  period: '2026-09-30'
+  source_id: BETS-Q3-2026
+  page: 10
+- name: net_financial_debt
+  value: -98.3
+  currency: EUR
+  unit: millions
+  period: '2026-09-30'
+  source_id: BETS-Q3-2026
+  page: 10
+- name: operating_cash_flow
+  value: 173.0
+  currency: EUR
+  unit: millions
+  period: Jan-Sep 2026
+  source_id: BETS-Q3-2026
+  page: 1
+- name: capitalised_development
+  value: 14.2
+  currency: EUR
+  unit: millions
+  period: Q3-2026
+  source_id: BETS-Q3-2026
+  page: 8
+- name: dividend_per_share
+  value: 0.66
+  currency: EUR
+  unit: units
+  period: FY2025
+  source_id: BETS-YE2025
+  page: 15
+- name: shares_total
+  value: 139635838
+  unit: units
+  period: '2026-09-30'
+  source_id: BETS-Q3-2026
+  page: 14
+- name: treasury_shares_c
+  value: 2747433
+  unit: units
+  period: '2026-09-30'
+  source_id: BETS-Q3-2026
+  page: 14
+- name: treasury_shares_b
+  value: 1583123
+  unit: units
+  period: '2026-09-30'
+  source_id: BETS-Q3-2026
+  page: 14
+claims:
+- text: The price is SEK 98.6 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Higher gaming taxes and higher payment-provider costs drove cost of services up; the gross margin fell to 55.5%
+    from 64.2% in Q3 2026.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 8
+- text: B2B licence revenue fell to EUR 46.7m from 76.9m in Q3 2026, mainly because of lower revenue from one B2B customer.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 8
+- text: Brazil's president issued an immediate ban on online gambling on 2026-09-25, subject to congress within 120 days;
+    Betsson's Brazilian subsidiary suspended registrations, deposits and marketing.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 11
+- text: Betsson exited Germany; the licence expired on 2026-07-03.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 11
+- text: The European Commission estimated a 3% EU-wide levy could raise about EUR 1.9bn a year; it needs unanimous approval
+    and Malta may veto it.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 10
+- text: Average daily revenue to 18 October in Q4 2026 was 11.0% above the Q4 2025 average, with a sportsbook margin well
+    below the eight-quarter average.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 3
+- text: Rhino Entertainment (Ontario and Canada B2C, plus middleware and front-end technology) was consolidated from August
+    2026.
+  tag: FACT
+  source_ids:
+  - BETS-Q3-2026
+  page: 3
+- text: Part of the 2026 margin fall is structural, because revenue is moving from untaxed point-of-supply markets to taxed
+    local licences.
+  tag: INFERENCE
+  source_ids:
+  - BETS-Q3-2026
+  page: 8
+- text: EUR/SEK of 11.34 is the rate implied by Börsdata's Q3 2026 data, used for EPS conversion; the exit-date rate is
+    unknown.
+  tag: ASSUMPTION
+  source_ids:
+  - BETS-FX-IMPLIED
+- text: Scenario revenue, margins, multiples and dividends are Claude's estimates; the second half of the 2025 dividend
+    is assumed paid before 2026-11-26.
+  tag: ASSUMPTION
+  source_ids:
+  - BETS-RUN-2026-11-26
+- text: 'Net cash of SEK 5.23 a share is added to each scenario''s present value: cash 284.7m less debt 173.8m and cash
+    owed to others 48.5m (EUR, 2026-09-30).'
+  tag: INFERENCE
+  source_ids:
+  - BETS-Q3-2026
+- text: No exit P/E above 7.8 is used. The current P/E is 10.8, and the median of its own history is 7.8.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-11-26 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Identity and market of the B2B customer whose revenue fell.
+  how_to_find_out: Annual report related-party and B2B notes; ask investor relations.
+- text: Revenue from Brazil and from point-of-supply markets.
+  how_to_find_out: Not disclosed by country; ask investor relations or read capital-markets presentations.
+- text: Ex-dividend date of the second 2025 dividend instalment.
+  how_to_find_out: Betsson's dividend page or the Nasdaq Stockholm corporate-action calendar.
+- text: Outcome of Brazil's congressional vote and Supreme Court challenge.
+  how_to_find_out: Follow the 120-day deadline from 2026-09-25 and Betsson's next reports.
+validation:
+  status: pass
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 15
+  contradicts_below: 12
+  unit: '%'
+  period: quarter
+  note: Base case 15%; Q3 2026 was 14.1%. Börsdata values are SEK labelled EUR (correction BETS-C1); the ratio is unaffected.
+qualitative_checks:
+- check: Brazil
+  confirms: Courts or congress suspend the ban and licences are kept
+  contradicts: The ban is confirmed and the market closes
+  source_id: BETS-Q3-2026
+- check: Gross margin
+  confirms: Gross margin stabilises near 56% or recovers
+  contradicts: Further gaming-tax increases push it below 54%
+  source_id: BETS-Q3-2026
+- check: B2B licence revenue
+  confirms: Recovers toward EUR 70m a quarter with Rhino technology
+  contradicts: Keeps falling below EUR 45m a quarter
+  source_id: BETS-Q3-2026
+- check: Point-of-supply markets
+  confirms: Local licences obtained as markets regulate
+  contradicts: Market exits without a replacement licence
+  source_id: BETS-Q3-2026
+- check: EU levy
+  confirms: Proposal dropped or vetoed
+  contradicts: A levy is agreed in the 2028-2034 budget
+  source_id: BETS-Q3-2026
+- check: Latin America
+  confirms: Growth continues with stable marketing as a share of revenue
+  contradicts: Growth fades after the World Cup or currencies fall sharply
+  source_id: BETS-Q3-2026
+monitoring_note: The Q4 report on 2027-02-04 shows the margin trend after the World Cup and the dividend proposal. Brazil's
+  120-day congressional deadline from 2026-09-25 falls in January 2027.
+triggers:
+- type: report
+  date: 2027-02-04
+- type: rerun
+  date: 2027-02-04
+- type: news
+decision:
+  question_for_owner: 'Step 9 stopped: decision price SEK 82.00 against SEK 98.60 on 2026-12-04. Decide whether Betsson
+    is on the watchlist with a price trigger at SEK 82.00 and a rerun after the report on 2027-02-04.'
+carried_from: 2026-11-26

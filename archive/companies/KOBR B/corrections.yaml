@@ -1,0 +1,13 @@
+# Sourced corrections to Börsdata data for Kopparbergs (applied in memory to the corrected run).
+corrections:
+  - id: KOBR-C1
+    type: override_value
+    scope: {report_type: quarter, period: Q4-2025, field: earnings_per_share, value: 0.09, currency: SEK, unit: units}
+    reason: >-
+      Börsdata's Q4-2025 EPS is 0.0922 (profit 1.9 Mkr / 20.609m shares, unrounded); Kopparbergs
+      prints EPS of SEK 0.09 for October-December 2025 (bokslutskommuniké 2025 p5). Parent profit
+      (1.9 Mkr) matches exactly, so raw V1 fails at a ratio of 1.024 on EPS rounding alone.
+    source_id: KOBR-YE2025
+    page: 5
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

@@ -1,0 +1,127 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "CARE-2026-11-04",
+  "instrument": {
+    "borsdata_ins_id": null,
+    "isin": null,
+    "ticker": "CARE",
+    "name": "Careium",
+    "market": null,
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-04",
+  "data_cutoff": "2026-11-03",
+  "snapshot_id": null,
+  "price": {
+    "value": 28.1,
+    "currency": "SEK",
+    "date": "2026-11-03"
+  },
+  "fx": null,
+  "gates": {
+    "step1": {
+      "status": "pass"
+    },
+    "step2": {
+      "status": "pass"
+    },
+    "step5": {
+      "status": "conditional"
+    },
+    "step9": {
+      "status": "stop",
+      "stop_type": "valuation",
+      "reason": "price above decision price"
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "recurring_service_revenue",
+      "name": "recurring service revenue"
+    },
+    {
+      "id": "gross_margin",
+      "name": "gross margin",
+      "unit": "ratio"
+    },
+    {
+      "id": "uk_a2d_demand",
+      "name": "UK A2D demand"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "exit_metric": "pe",
+      "exit_multiple": 12,
+      "outputs": {
+        "eps": 1.32,
+        "value_pv": 12.9,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "exit_metric": "pe",
+      "exit_multiple": 13,
+      "outputs": {
+        "eps": 3.19,
+        "value_pv": 35.2,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "exit_metric": "pe",
+      "exit_multiple": 15,
+      "outputs": {
+        "eps": 4.67,
+        "value_pv": 59.2,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 33.3,
+    "margin_of_safety": {
+      "value": 0.25
+    },
+    "decision_price": 25.0,
+    "rounding_step": 1.0,
+    "currency": "SEK"
+  },
+  "monitoring_checks": [
+    {
+      "metric": "gross_margin",
+      "source_field": "company_report",
+      "operator": ">=",
+      "threshold": 0.44,
+      "contradicts_below": 0.43,
+      "unit": "ratio",
+      "period": "quarter"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-11"
+    },
+    {
+      "type": "price_below",
+      "value": 25.0,
+      "currency": "SEK"
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Sources, claims, scenario inputs and sensitivities from the manual run are not yet transcribed",
+      "how_to_find_out": "Convert the Careium manual-run doc into this record (Phase 1 conversion task)"
+    }
+  ]
+}

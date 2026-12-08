@@ -1,0 +1,22 @@
+# Manual domicile overrides for screen v1 (applied at the domicile stage).
+# The default rule is ISIN country SE and no Swedish depository receipt (SDB).
+# Add a company to `include` or `exclude` only with a company source and a reason.
+include: []
+exclude: []
+# Checked and NOT included (foreign-domiciled per company sources, 2026-11-25):
+candidates:
+  - ticker: FOI B
+    name: Fenix Outdoor
+    status: not included
+    reason: >-
+      Fenix Outdoor International AG is a Swiss stock corporation with its seat in Zug,
+      Switzerland (articles of association, Swiss Code of Obligations Art. 620ff); main
+      operations and AGM in Sweden.
+    source: https://www.fenixoutdoor.com/wp-content/uploads/2025/01/Drafted-AoA-to-be-approved-2025-02-11.pdf
+  - ticker: KAMBI
+    name: Kambi Group
+    status: not included
+    reason: >-
+      Kambi Group plc is registered in Malta (company registration number C49768,
+      registered address in Birkirkara, Malta, per the company's AGM notice and annual reports).
+    source: https://storage.mfn.se/438b2128-7b20-4fff-8b1e-c69f0b43d5f6/kambi-annual-report-2021.pdf

@@ -1,0 +1,132 @@
+# Record metadata transcribed from docs/manual-runs/HACK.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: Hacksaw
+  report_currency: EUR
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2585
+price_date: 2026-11-03
+fx:
+  pair: EUR/SEK
+  rate: 11.34
+  date: 2026-11-03
+  source_id: HACK-RUN
+source:
+  source_id: HACK-RUN
+  type: other
+  title: HACK manual 12-step run doc (Claude Docs), run 2026-11-03; verbatim extract in docs/manual-runs/HACK.md
+  url: https://claude.ai/artifact/YLKd8Le2d3N8ShyWoBzFU4
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Pass
+  - A 10% return needs 2031 EPS below today's level.
+- - 2
+  - Conditional
+  - Economics are clear, but game hits are hard to predict.
+- - 3
+  - Conditional
+  - Excellent returns, unproven durability.
+- - 4
+  - Conditional
+  - Candid on the roadmap error, but the 30% target looks detached.
+- - 5
+  - Unresolved
+  - Net cash protects the company, not its revenue.
+- - 6
+  - Pass
+  - Base case EPS reaches about EUR 0.76 in 2029.
+- - 7
+  - Pass, with gap risk
+  - A 5% sales miss cuts EBIT only about 6%.
+- - 8
+  - Pass
+  - Cash conversion is strong, with a few items to monitor.
+- - 9
+  - Narrow stop
+  - Attractive multiples, but the margin required is not quite met.
+- - 10
+  - Complete
+  - The core risk is decay plus regulation, not the Q3 miss.
+- - 12
+  - Set up
+  - The main test is Q4 and Q1 sequential revenue.
+margin_of_safety:
+  rationale: One 30% margin on final value. Low debt justifies less margin than Duni on ruin risk, but opaque revenue, short
+    history and jump risk justify more on irreversibility and information asymmetry.
+  drivers:
+    uncertainty: opaque revenue, short history
+    irreversibility: jump risk
+    information_asymmetry: opaque revenue
+claims:
+- text: EPS is converted to SEK at EUR/SEK 11.34, the rate implied by Börsdata's Q3 figures (Börsdata-implied, not a market
+    rate).
+  tag: ASSUMPTION
+  source_ids:
+  - HACK-RUN
+- text: Record scenario EPS is shown in SEK (EUR EPS x 11.34) to match the value currency.
+  tag: INFERENCE
+  source_ids:
+  - HACK-RUN
+unknowns:
+- text: Dividend timing (totals only in the doc; modelled as equal May 2027 and May 2028 payments).
+  how_to_find_out: Hacksaw dividend policy and AGM notices.
+decision:
+  question_for_owner: 'Step 9 was a narrow stop: model decision price SEK 55 at a 30% margin vs SEK 57.7 at the run. Decide
+    whether to keep Hacksaw on the watchlist for the Q4 report.'
+qualitative_checks:
+- check: Sequential revenue
+  confirms: Q4 clearly above EUR 58.1m, and Q1 holds it
+  contradicts: Flat or lower despite seasonality
+  source_id: HACK-RUN
+- check: Revenue versus rounds
+  confirms: Revenue grows in line with rounds
+  contradicts: Rounds grow while revenue lags again
+  source_id: HACK-RUN
+- check: Revenue per game
+  confirms: Decline stabilizes
+  contradicts: Falls further as releases rise
+  source_id: HACK-RUN
+- check: Hit concentration
+  confirms: Top 10 share falls below 50% with new hits
+  contradicts: Share keeps rising
+  source_id: HACK-RUN
+- check: Customers
+  confirms: Current concentration disclosed, and largest customer share falling
+  contradicts: No disclosure, or loss of a top account
+  source_id: HACK-RUN
+- check: Licensed markets
+  confirms: Current share disclosed and rising
+  contradicts: Revenue depends on markets without local licensing
+  source_id: HACK-RUN
+- check: Margin
+  confirms: Stays near 80% without capitalization flattering it
+  contradicts: Falls because of take rates or competition
+  source_id: HACK-RUN
+- check: Leadership
+  confirms: Gaming roadmap stabilizes under the new structure
+  contradicts: More key departures
+  source_id: HACK-RUN
+- check: Capital return
+  confirms: Buyback executed at scale, with shares canceled or clearly justified
+  contradicts: Cash accumulates or funds speculative verticals
+  source_id: HACK-RUN
+- check: Targets
+  confirms: Realistic medium-term guidance replaces the unchanged 30% message
+  contradicts: Target remains unrelated to results
+  source_id: HACK-RUN
+monitoring_checks:
+- metric: Q4 revenue
+  source_field: revenues
+  operator: '>'
+  threshold: 58.1
+  unit: EUR m
+  period: quarter
+  note: 'Step 12: ''Q4 clearly above EUR 58.1m, and Q1 holds it''. Börsdata revenue is SEK labelled EUR (correction HACK-C1):
+    convert at the period''s rate before comparing.'
+monitoring_note: The next reports should show whether revenue resumes growth from the Q3 level. Q4 is usually seasonally stronger,
+  and comparison is EUR 55.1m in Q4 2025. Regulatory news needs its own review. A market closure matters only with evidence
+  of revenue exposure, so ask for the size before reacting.
+triggers:
+- type: report

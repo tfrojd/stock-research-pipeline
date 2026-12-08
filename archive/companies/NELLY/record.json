@@ -1,0 +1,623 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "NELLY-2026-12-01",
+  "instrument": {
+    "borsdata_ins_id": 48,
+    "ticker": "NELLY",
+    "name": "Nelly Group",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-01",
+  "data_cutoff": "2026-12-01",
+  "price": {
+    "value": 30.1,
+    "currency": "SEK",
+    "date": "2026-11-30",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "The price fell from SEK 134.0 (2026-01-30) to SEK 30.1 (2026-11-30), about 7.3 times R12 EPS of SEK 4.14 (which includes a tax credit); the price may be wrong if 2026 is a trough."
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Drivers are assortment fit, discounting and marketing cost; fashion relevance cannot be judged reliably from outside."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Gross margin about 55% and a rising own-brand share, but low switching costs in online fashion; customers found the assortment less relevant in 2026."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "The CEO states the effects of the assortment work are not yet evident; both the CEO and the CFO are leaving (CEO by 2027-02-05)."
+    },
+    "step5": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Net cash SEK 221m with unused credit facilities; lease liabilities SEK 286m."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Base case EPS about SEK 3.6 in 2029 on SEK 1.38bn net revenue at a 10% operating margin."
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "Each 1 point of operating margin is about SEK 14m of EBIT, about 10% of base EBIT; operating leverage on gross margin is high."
+    },
+    "step8": {
+      "status": "conditional",
+      "date": "2026-12-01",
+      "reason": "Q3 2026 operating cash flow was SEK -30.1m on seasonal stock build; R12 profit includes a tax credit from the deferred tax asset (SEK 80.4m)."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-12-01",
+      "reason": "Weighted value about SEK 28.6 and decision price SEK 20.0 after a 30% margin, against SEK 30.1.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Red team complete (separate call, fresh context): The record treats 2026 as an assortment and discounting problem that a better range can fix. The income statement points to costs. In 9M 2026 the gross margin rose to 54.9% (54.4%) and gross profit rose to SEK 495.6m (486.0m), yet operating profit fell to SEK 82.7m (118.6m). Administrative and other operating expenses grew to SEK 207.7m (175.6m) while net revenue grew 1.1%. Marketing and warehousing costs also rose. In Q3, net revenue growth of 10.3% still came with lower operating profit, SEK 42.4m (43.3m). Growth is therefore not yet turning into profit. The base case needs a 10% operating margin at exit, above the 9.2% earned in 9M 2026. Its anchor, the R12 margin of 10.2%, still includes Q4 2025, a quarter from before the 2026 decline. The CEO and the CFO, who would normally lead a cost reset, are both leaving. A new CEO may spend more before spending less. If the higher cost level is permanent, the base margin is too high, and the low multiple of R12 EPS reflects earnings that are still falling, not a trough.",
+      "model": "claude-opus-5-5"
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-01",
+      "reason": "The Q4 report on 2027-02-04 and the new CEO's first statements."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "shares_m",
+      "name": "Shares, exit year (scenario-specific)",
+      "unit": "millions"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.35,
+      "probability_rationale": "The assortment problems of 2026 persist through a CEO and CFO change, discounting rises, and net revenue drifts lower with an operating margin near 5%.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 1200.0,
+        "ebit_margin": 0.05,
+        "net_financial_cost_m": 10.0,
+        "cumulative_dividends_per_share": 0.0,
+        "shares_m": 29.3
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 8.0,
+      "outputs": {
+        "eps": 1.354948805460751,
+        "value_pv": 8.887324336410982,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.45,
+      "probability_rationale": "Growth of about 3% a year and an operating margin of about 10%, close to the R12 level, with a small dividend from 2027.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 1380.0,
+        "ebit_margin": 0.1,
+        "net_financial_cost_m": 10.0,
+        "cumulative_dividends_per_share": 2.2,
+        "shares_m": null
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 10.0,
+      "outputs": {
+        "eps": 3.5660350877192983,
+        "value_pv": 31.240327011600037,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "The new assortment process works, own-brand share keeps rising and the margin returns to the 2025 level of about 13% on growing sales.",
+      "horizon_years": 2.083504449007529,
+      "inputs": {
+        "net_sales_m": 1550.0,
+        "ebit_margin": 0.13,
+        "net_financial_cost_m": 8.0,
+        "cumulative_dividends_per_share": 3.3,
+        "shares_m": 28.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 12.0,
+      "outputs": {
+        "eps": 5.487107142857143,
+        "value_pv": 56.99009407052288,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 28.566729487068436,
+    "margin_of_safety": {
+      "value": 0.3,
+      "drivers": {
+        "uncertainty": "High; 9M 2026 operating margin 9.2% against 13.3%.",
+        "irreversibility": "Low; net cash and no bank debt.",
+        "information_asymmetry": "Moderate; assortment performance is visible only with a lag."
+      },
+      "rationale": "One 30% margin on final value: management turnover, fashion risk and a short record at the current margin level. Net cash limits irreversible loss."
+    },
+    "decision_price": 20.0,
+    "rounding_step": 0.5,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "2988036552fa2ab42d8e90f6cd63e547910df6dd",
+      "xlsx_path": "companies/NELLY/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 25.0% / current EBIT margin 10.2% (% change in EBIT per 1% change in sales)",
+      "value": 2.450980392156863,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 25.0% / 10.0%",
+      "value": 2.5,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.9220779220779227,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 2.1653543307086616,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.02695312499999991,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.02651614120686463,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.10781250000000009,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.1060645648274594,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 28.57)",
+      "value": 28.736567706255123,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.018157764547718447,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho: EPS change for +100 bp on floating-rate debt = -(net debt -221m x floating share 100% x 1% x (1 - tax) / shares)",
+      "value": 0.06156982456140351,
+      "unit": "SEK EPS per 100 bp"
+    },
+    {
+      "driver": "interest_rate",
+      "metric": "rho",
+      "definition": "Financing rho as % of base EPS",
+      "value": 0.017265625,
+      "unit": "% of base EPS per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [
+    "Assortment and fashion relevance (net revenue fell in Q1 and Q2 2026).",
+    "CEO and CFO departures.",
+    "Discounting and marketing cost to defend sales."
+  ],
+  "facts": [
+    {
+      "name": "net_revenue_r12",
+      "value": 1273.1,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "NELLY-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "operating_profit_r12",
+      "value": 130.5,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "NELLY-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "eps_r12",
+      "value": 4.14,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "NELLY-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "profit_before_tax_r12",
+      "value": 120.4,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "Oct 2025-Sep 2026",
+      "source_id": "NELLY-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "shares_outstanding_m",
+      "value": 29.3,
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "NELLY-Q3-2026",
+      "page": 10
+    },
+    {
+      "name": "cash_and_equivalents",
+      "value": 221.4,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "NELLY-Q3-2026",
+      "page": 2
+    },
+    {
+      "name": "deferred_tax_asset",
+      "value": 80.4,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "2026-09-30",
+      "source_id": "NELLY-Q3-2026",
+      "page": 11
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "Operating margin",
+      "source_field": "operating_income / revenues",
+      "operator": ">=",
+      "threshold": 9.5,
+      "contradicts_below": 7.0,
+      "unit": "%",
+      "period": "r12",
+      "status": "open",
+      "note": "Base case 10%; R12 operating margin 10.2% at Q3 2026."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Gross margin",
+      "confirms": "Gross margin at or above the prior year with less discounting",
+      "contradicts": "Gross margin falls on heavier promotions",
+      "status": "open",
+      "source_id": "NELLY-Q3-2026"
+    },
+    {
+      "check": "Net revenue",
+      "confirms": "Growth continues after Q3 2026 (+10.3%)",
+      "contradicts": "Net revenue falls again year on year",
+      "status": "open",
+      "source_id": "NELLY-Q3-2026"
+    },
+    {
+      "check": "Leadership",
+      "confirms": "New CEO keeps cost discipline and assortment work",
+      "contradicts": "New strategy with higher costs",
+      "status": "open",
+      "source_id": "NELLY-Q3-2026"
+    }
+  ],
+  "monitoring_note": "The Q4 report on 2027-02-04 shows the full-year margin, any dividend proposal and the CEO succession.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-04"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-04"
+    },
+    {
+      "type": "price_below",
+      "value": 20.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Nelly Group, close 2026-11-30 (snapshot 2026-12-01)",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "NELLY-RUN-2026-12-01",
+      "type": "other",
+      "title": "Nelly pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/NELLY/model_inputs.yaml",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "NELLY-YE2025",
+      "type": "company_pdf",
+      "title": "Nelly Group AB (publ) Year-end report 2025",
+      "url": "https://storage.mfn.se/4e891e44-d495-4d9a-8809-c3409b3d6556/nelly-group-q4-2025-eng-final.pdf",
+      "retrieved": "2026-12-01",
+      "sha256": "50bef854b99f45a2c3a74279bf38567e82b9ce60e14c031cf6fa56edb736360f",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "NELLY-Q3-2026",
+      "type": "company_pdf",
+      "title": "Nelly Group AB (publ) Interim report for the third quarter of 2026",
+      "url": "https://storage.mfn.se/e4f68dd5-715c-4de6-b785-ee5baf7dfa95/nelly-group-q3-2026-eng-final.pdf",
+      "retrieved": "2026-12-01",
+      "sha256": "38033ca7db32adcd1ff7dafc56670b0d87e026b57826269a01ea235d0879c68c",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "WEB-PLACERA-NELLY-Q1-2026",
+      "type": "web",
+      "title": "Placera, Nelly rasar 40% på rapport (2026-04-28)",
+      "url": "https://www.placera.se/nyheter/nelly-rasar-40-pa-rapport-inte-relevant-nog-for-kunderna-2026-04-28",
+      "retrieved": "2026-12-01",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 30.1 at the 2026-11-30 close, against SEK 134.0 at the 2026-01-30 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "The share fell about 40% on the Q1 2026 report day (2026-04-28).",
+      "tag": "FACT",
+      "source_ids": [
+        "WEB-PLACERA-NELLY-Q1-2026"
+      ]
+    },
+    {
+      "text": "Q3 2026 net revenue grew 10.3% to SEK 313.1m; the gross margin fell to 56.5% (56.8%) mainly from more promotions.",
+      "tag": "FACT",
+      "source_ids": [
+        "NELLY-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "The CEO will step down by 5 February 2027 at the latest and the CFO is leaving after a six-month notice period.",
+      "tag": "FACT",
+      "source_ids": [
+        "NELLY-Q3-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "The P/E method does not add the net cash of about SEK 7.5 a share on top of the exit value; the scenarios assume it is used for buybacks and dividends.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "NELLY-RUN-2026-12-01"
+      ]
+    },
+    {
+      "text": "Scenario sales, margins, multiples, share counts and dividends are Claude's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "NELLY-RUN-2026-12-01"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Who the new CEO will be and whether the strategy changes.",
+      "how_to_find_out": "Company press releases; Q4 report on 2027-02-04."
+    },
+    {
+      "text": "How long the deferred tax asset keeps reported tax low.",
+      "how_to_find_out": "Annual report 2025, Note 4 and tax loss carry-forwards."
+    },
+    {
+      "text": "Whether a dividend will be proposed for 2026.",
+      "how_to_find_out": "Q4 report on 2027-02-04."
+    }
+  ],
+  "validation": {
+    "status": "warn",
+    "failed_checks": []
+  },
+  "red_team": {
+    "model": "claude-opus-5-5",
+    "fresh_context": true,
+    "strongest_case": "The record treats 2026 as an assortment and discounting problem that a better range can fix. The income statement points to costs. In 9M 2026 the gross margin rose to 54.9% (54.4%) and gross profit rose to SEK 495.6m (486.0m), yet operating profit fell to SEK 82.7m (118.6m). Administrative and other operating expenses grew to SEK 207.7m (175.6m) while net revenue grew 1.1%. Marketing and warehousing costs also rose. In Q3, net revenue growth of 10.3% still came with lower operating profit, SEK 42.4m (43.3m). Growth is therefore not yet turning into profit. The base case needs a 10% operating margin at exit, above the 9.2% earned in 9M 2026. Its anchor, the R12 margin of 10.2%, still includes Q4 2025, a quarter from before the 2026 decline. The CEO and the CFO, who would normally lead a cost reset, are both leaving. A new CEO may spend more before spending less. If the higher cost level is permanent, the base margin is too high, and the low multiple of R12 EPS reflects earnings that are still falling, not a trough.",
+    "changes_made": "None. The scenarios are as they were before this review.",
+    "backend": "cli",
+    "prompt_version": "red-team-v1",
+    "run_date": "2026-12-07",
+    "challenges": [
+      {
+        "text": "The record misses the largest cost driver. Administrative and other operating expenses rose to SEK 207.7m (175.6m) in 9M 2026, a larger increase than in marketing (SEK 96.5m against 87.5m) or warehousing and distribution (SEK 108.7m against 104.3m). Gross profit rose over the same period. Step 2 names assortment fit, discounting and marketing cost as the drivers, and neither the risks nor the checks track administrative cost.",
+        "tag": "FACT",
+        "source_ids": [
+          "NELLY-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The 10% base margin is called close to the R12 level, but R12 flatters the current run rate. The 9M 2026 margin was 9.2% (13.3%), and R12 reaches 10.2% only because it still includes Q4 2025. That quarter drops out at the next report. Unless Q4 2026 matches it, R12 will fall and the base case will need a recovery, not stability. The base margin input should move down or be supported by a cost argument.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NELLY-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The sales sensitivities assume an incremental margin of 25.0%, with no source shown. The latest quarter contradicts it: net revenue rose to SEK 313.1m (283.7m) while operating profit fell to SEK 42.4m (43.3m). One quarter does not settle the long-run figure, but the stated benefit of extra sales looks too high until cost growth slows.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NELLY-Q3-2026",
+          "NELLY-RUN-2026-12-01"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The bear case looks too harsh on cash and contradicts the record's own claim. The record says net cash of about SEK 7.5 a share is left out of the exit value because the scenarios use it for repurchases and dividends. The bear case has zero dividends and an unchanged 29.3m shares, so the cash is neither paid out nor counted. The resulting bear value is only slightly above net cash, although the scenario is still profitable. Either the cash is consumed, which needs a stated reason, or the bear value should move up.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NELLY-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "Counting all SEK 221.4m as surplus cash would also be wrong. Cash flow from operating activities was SEK -30.1m in Q3 and SEK 42.3m (72.3m) in 9M 2026. Inventories rose to SEK 248.7m (227.8m) while trade payables fell to SEK 107.2m (137.8m). Part of the cash may be needed for seasonal stock. The record gives no estimate of minimum operating cash, so the distributable amount is UNKNOWN and the comfort drawn from net cash in the margin of safety is only partly supported.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NELLY-Q3-2026"
+        ]
+      },
+      {
+        "text": "The tax unknown is framed wrongly. It asks how long the deferred tax asset keeps reported tax low, but Q3 2026 already shows a tax charge of SEK 10.1m on profit before tax of SEK 40.7m. R12 EPS of SEK 4.14 includes a net tax credit of SEK 3.9m, so the multiple of about 7.3 in step 1 understates the price paid for normally taxed earnings. The open question is cash tax: the SEK 80.4m asset may still shield cash, and the record shows no separate value for that.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NELLY-Q3-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "The claim that the Q3 gross margin fell mainly from more promotions cites page 2. That page gives the margin of 56.5% (56.8%) but no cause. The explanation may be elsewhere in the report, but the citation does not support it as a FACT. The claim also omits that the 9M gross margin rose to 54.9% (54.4%), which weakens the view that discounting drove the 2026 profit decline.",
+        "tag": "FACT",
+        "source_ids": [
+          "NELLY-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Key evidence on the assortment cannot be checked from the input. The statements that customers found the range less relevant, and that the CEO sees no evident effect yet from the assortment work, are not on the supplied pages, and the web source has no saved text. Own-brand share, returns, active customers and order data are also missing. Both the bear case and the bull case depend on this evidence.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "WEB-PLACERA-NELLY-Q1-2026"
+        ]
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case assumes a 10% operating margin in the exit year, with growth of about 3% a year and through a change of both CEO and CFO.",
+      "why_weak": "The record's own sensitivity shows that one point of operating margin moves weighted value by about 10%, far more than 1% of sales does. The support is an R12 margin of 10.2% that still includes Q4 2025, while 9M 2026 was 9.2%. Administrative costs are growing much faster than net revenue, and the record does not say whether that increase is temporary, an investment or permanent. The margin cannot be judged without that split.",
+      "how_to_test": "Split administrative and other operating expenses into staff, technology, one-off and other items using the notes and the Q4 report on 2027-02-04. Then compare Q4 2026 operating profit and cost growth with Q4 2025. If costs again grow faster than gross profit, the base margin should move down. If cost growth falls below gross profit growth, the 10% level gains support."
+    },
+    "probabilities": {
+      "should_change": false,
+      "direction": "none",
+      "scenarios": [],
+      "reasoning": "The faults are in the scenario inputs more than in the weights. A bear weight of 0.35 against a bull weight of 0.2 already leans to the downside, which fits falling profit and two executive departures. Q3 growth of 10.3% and a 9M gross margin above the prior year argue against adding more bear weight now. The recorded vega also shows that moving weight from the base case to the tails barely changes weighted value. The inputs err in both directions: the base margin looks too high, while the bear case leaves out cash without explaining where it goes. Those should be corrected first. The weights should be reviewed after the Q4 report, when R12 no longer includes Q4 2025."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "The R12 operating margin falls below 7.0%, the record's own contradiction level, without identified one-off costs that explain the drop.",
+        "where_to_see_it": "Condensed consolidated income statement, R12 or full-year column, in the Q4 report on 2027-02-04 and later interim reports."
+      },
+      {
+        "criterion": "Net revenue grows but operating profit falls year on year again in Q4 2026, with administrative and other operating expenses growing faster than gross profit. This would show that the problem is the cost base and that sales growth does not fix it.",
+        "where_to_see_it": "Income statement in the Q4 report on 2027-02-04: gross profit, administrative and other operating expenses, and operating profit."
+      },
+      {
+        "criterion": "Net revenue falls year on year while the gross margin also declines, showing that heavier discounting no longer supports demand.",
+        "where_to_see_it": "Financial highlights and the CEO comment in the Q4 report on 2027-02-04 and the next interim report."
+      },
+      {
+        "criterion": "The new CEO sets out a plan with higher operating costs or a lower margin ambition than the 10% in the base case.",
+        "where_to_see_it": "Company press releases on the CEO appointment and the new CEO's first report comments."
+      },
+      {
+        "criterion": "Year-end cash is well below the SEK 253.8m reported at 31/12/2025, and repurchases or dividends do not explain the gap. This would show that the net cash cushion is being consumed by operations or stock.",
+        "where_to_see_it": "Cash flow statement and statement of financial position in the Q4 report on 2027-02-04, including inventories and trade payables."
+      }
+    ],
+    "numbers_not_in_input": []
+  },
+  "run_meta": {
+    "models": [
+      "claude-opus-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: decision price SEK 20.0 against SEK 30.1 on 2026-11-30. Decide whether Nelly goes on the watchlist with a price trigger at SEK 20.0 and a rerun after the Q4 report on 2027-02-04."
+  }
+}

@@ -1,0 +1,235 @@
+# Zinzino record metadata, pipeline full run v1 (2026-11-26), written in a Claude Code session.
+# Numbers in the record's scenarios and valuation come from the model (model_inputs.yaml).
+# Facts below are copied from the cited company documents; claims are tagged separately.
+instrument:
+  name: Zinzino
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 594
+  market: Nasdaq First North Premier Growth Market
+price_date: 2026-11-24
+data_cutoff: 2026-11-25
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Zinzino B, close 2026-11-24 (snapshot 2026-11-25)
+  retrieved: 2026-11-25
+extra_sources:
+  - source_id: ZZ-RUN-2026-11-26
+    type: other
+    title: Zinzino pipeline full run v1 (Claude, session), 2026-11-26; scenario inputs in companies/ZZ B/model_inputs.yaml
+  - source_id: ZZ-YE2025
+    type: company_pdf
+    title: Zinzino AB (publ) Year-End Report 2025
+    url: https://mb.cision.com/Main/10976/4312176/3950640.pdf
+    retrieved: 2026-11-25
+    sha256: 286126665e2646fbd72c9554c7ed23baf3906dc21aca83e54d7b628387787f01
+  - source_id: ZZ-Q3-2026
+    type: company_pdf
+    title: Zinzino AB (publ) Interim Report Q3 2026
+    url: https://mb.cision.com/Main/10976/4425294/4375284.pdf
+    retrieved: 2026-11-25
+    sha256: acbe50df04d0da2ae00d84d990ecf0c258b449cca8abfe0fd329c85c7a4d20b2
+  - source_id: ZZ-OCT2026
+    type: press_release
+    title: 'Zinzino AB (publ): Preliminary sales report October 2026 (2026-11-04), MFN page saved as HTML'
+    url: https://mfn.se/cis/a/zinzino/zinzino-ab-publ-preliminary-sales-report-october-2026-5c352f49
+    retrieved: 2026-11-26
+    sha256: c0837eb5b0af1b88642cfc21ecb21b6c93758733b2f658f59fc36138f6c66d3d
+  - source_id: WEB-NUTRAING-ITWORKS
+    type: web
+    title: 'NutraIngredients: Zinzino bolsters US presence with $30M It Works! merger (2026-02-11)'
+    url: https://www.nutraingredients.com/Article/2026/02/11/zinzino-bolsters-us-presence-with-30m-it-works-merger
+    retrieved: 2026-11-26
+  - source_id: WEB-INDERES-OWNERS
+    type: web
+    title: Inderes, Zinzino ownership table (undated snapshot)
+    url: https://www.inderes.fi/en/companies/Zinzino/ownership
+    retrieved: 2026-11-26
+  - source_id: WEB-DSN-2025
+    type: web
+    title: 'Direct Selling News: Pivots, pressures and the path ahead (2025-09-16)'
+    url: https://www.directsellingnews.com/2025/09/16/pivots-pressures-and-the-path-ahead/
+    retrieved: 2026-11-26
+gates:
+- [1, Pass, "At SEK 109.8 the price implies after-tax operating profit shrinking from the Q1-Q3 2026 run rate (triage implied growth -0.0435); a 10% return needs 2029 EPS near SEK 11 at an 11x exit."]
+- [2, Conditional, "Results swing with distributor activity and acquired networks; understandable in outline, but network health is not visible from outside."]
+- [3, Conditional, "Test-based subscription model with a recurring base, but growth is bought by acquiring other direct-sales networks, several of them distressed."]
+- [4, Conditional, "Candid on Turkey, India and slowing growth; heavy use of share issues and distributor warrants dilutes owners."]
+- [5, Conditional, "No borrowings and SEK 1,019m cash, but SEK 640m other current liabilities, regulatory exposure of direct sales and reliance on a few distributor organisations."]
+- [6, Pass, "Base case EPS reaches about SEK 11 in 2029 on SEK 4.0bn net sales at a 14% EBIT margin."]
+- [7, Pass, "A 1% sales change moves base EPS about 1.8%; the probability mix matters more than any single driver."]
+- [8, Conditional, "Operating cash flow exceeds profit, but acquisitions paid in new shares bypass the cash-flow statement and goodwill plus intangibles rose to SEK 616m."]
+- [9, Stop, "Weighted value about SEK 108 and decision price SEK 76 after a 30% margin, against SEK 109.8.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): October +1% may be the first sign that organic networks are shrinking, which would make the base case too high."]
+- [12, Set up, "The Q4 report on 2027-02-25 and the monthly sales reports test organic growth after the It Works! anniversary."]
+margin_of_safety:
+  rationale: >-
+    One 30% margin on final value. Net cash limits ruin risk, but revenue depends on distributor
+    networks that can leave or shrink quickly (Turkey 2025), growth is partly bought with new shares,
+    and insiders who control most votes know far more about network health than outsiders.
+  drivers:
+    uncertainty: Organic growth turned flat in October 2026 and acquired networks make the trend hard to read.
+    irreversibility: Low; no borrowings, though cash is partly owed to distributors and suppliers.
+    information_asymmetry: High; the Saele family and Peter Sörensen control most votes and see network data daily.
+macro_binary_flags:
+  - variable: Direct-sales regulation (earnings claims, pyramid rules) in the US and EU
+    type: regulatory
+    treatment: Not forced into the scenarios; a severe ruling would sit below the bear case. Monitored qualitatively.
+risks:
+  - Organic decline in mature European regions (October 2026 Nordics -20%, East Europe -24%, Baltics -33%).
+  - Acquired networks (Zurvita, Valentus, Truvy, Bodē Pro, It Works!, Sanki) may follow the decline that led their sellers to exit.
+  - Dilution from share-settled acquisitions, earn-outs and 2.7m outstanding warrants.
+  - Loss of a large distributor organisation, as in Turkey in 2025.
+  - Gross margin helped by a weaker US dollar; it can reverse.
+facts:
+  - {name: net_sales, value: 3172194, currency: SEK, unit: thousands, period: FY2025, source_id: ZZ-Q3-2026, page: 21}
+  - {name: net_sales, value: 2637288, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 21}
+  - {name: operating_profit, value: 424189, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 21}
+  - {name: operating_profit, value: 409586, currency: SEK, unit: thousands, period: FY2025, source_id: ZZ-Q3-2026, page: 21}
+  - {name: eps_basic, value: 8.62, currency: SEK, unit: units, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 21}
+  - {name: eps_basic, value: 3.41, currency: SEK, unit: units, period: Q4-2025, source_id: ZZ-YE2025, page: 35}
+  - {name: gross_margin_pct, value: 37.4, unit: units, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 5}
+  - {name: cash_and_bank, value: 1019054, currency: SEK, unit: thousands, period: "2026-09-30", source_id: ZZ-Q3-2026, page: 22}
+  - {name: other_current_liabilities, value: 640106, currency: SEK, unit: thousands, period: "2026-09-30", source_id: ZZ-Q3-2026, page: 22}
+  - {name: goodwill, value: 370038, currency: SEK, unit: thousands, period: "2026-09-30", source_id: ZZ-Q3-2026, page: 22}
+  - {name: other_intangible_assets, value: 246256, currency: SEK, unit: thousands, period: "2026-09-30", source_id: ZZ-Q3-2026, page: 22}
+  - {name: shares_outstanding, value: 39399346, unit: units, period: "2026-09-30", source_id: ZZ-Q3-2026, page: 18}
+  - {name: warrant_shares_if_exercised, value: 2707571, unit: units, period: "2026-09-30", source_id: ZZ-Q3-2026, page: 19}
+  - {name: new_share_issues_equity, value: 381940, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 23}
+  - {name: dividends_paid, value: 233317, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 23}
+  - {name: dividend_per_share, value: 6.00, currency: SEK, unit: units, period: FY2025, source_id: ZZ-YE2025, page: 3}
+  - {name: operating_cash_flow, value: 447.0, currency: SEK, unit: millions, period: Q1-Q3 2026, source_id: ZZ-Q3-2026, page: 5}
+  - {name: itworks_issue_shares, value: 1843840, unit: units, period: "2026", source_id: ZZ-Q3-2026, page: 16}
+  - {name: itworks_issue_price, value: 145.62, currency: SEK, unit: units, period: "2026", source_id: ZZ-Q3-2026, page: 16}
+  - {name: group_revenue_october, value: 328.7, currency: SEK, unit: millions, period: "2026-10", source_id: ZZ-OCT2026}
+  - {name: north_america_revenue_october, value: 72.2, currency: SEK, unit: millions, period: "2026-10", source_id: ZZ-OCT2026}
+claims:
+  - text: The price is SEK 109.8 at the 2026-11-24 close, down from SEK 136.1 at the end of October 2026.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: October 2026 group revenue rose 1% to SEK 328.7m; North America rose 46% while the Nordics fell 20%, East Europe 24%, South and West Europe 13% and the Baltics 33%.
+    tag: FACT
+    source_ids: [ZZ-OCT2026]
+  - text: The 2026-2028 goal is average sales growth of at least 20% with an EBITDA margin above 11%, and a dividend of at least 50% of net earnings.
+    tag: FACT
+    source_ids: [ZZ-Q3-2026]
+    page: 5
+  - text: It Works! was combined into Zinzino on 2026-01-26 for USD 30m in new B shares, with more than USD 60m of added 2026 revenue expected.
+    tag: FACT
+    source_ids: [ZZ-YE2025, WEB-NUTRAING-ITWORKS]
+    page: 9
+  - text: Zurvita's assets were bought after its Chapter 11 process, with Zinzino as debtor-in-possession lender.
+    tag: FACT
+    source_ids: [ZZ-YE2025]
+    page: 36
+  - text: Turkey revenue fell after a major distributor organisation left in 2025.
+    tag: FACT
+    source_ids: [ZZ-Q3-2026]
+    page: 8
+  - text: The gross margin gain in 2026 came partly from lower raw-material costs as the US dollar weakened.
+    tag: FACT
+    source_ids: [ZZ-Q3-2026]
+    page: 10
+  - text: The Saele family and Peter Sörensen together control most of the votes through A shares.
+    tag: FACT
+    source_ids: [WEB-INDERES-OWNERS]
+  - text: Several US direct-sales companies reported falling revenue in 2025 as distributor participation shrank.
+    tag: FACT
+    source_ids: [WEB-DSN-2025]
+  - text: Much of 2026 growth is acquired; organic growth in Zinzino's own networks is close to zero or negative from October 2026.
+    tag: INFERENCE
+    source_ids: [ZZ-OCT2026, ZZ-Q3-2026]
+  - text: Once It Works! laps its first anniversary in February 2027, reported group growth will slow sharply.
+    tag: INFERENCE
+    source_ids: [ZZ-OCT2026, ZZ-YE2025]
+  - text: Part of the SEK 1,019m cash is matched by SEK 640m of other current liabilities, such as distributor commissions and earn-outs.
+    tag: INFERENCE
+    source_ids: [ZZ-Q3-2026]
+    page: 22
+  - text: Scenario sales, margins, multiples, share counts and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [ZZ-RUN-2026-11-26]
+unknowns:
+  - text: Organic growth excluding acquisitions; the company does not report it.
+    how_to_find_out: Ask investor relations for revenue from acquired networks in 2026, or rebuild it from the monthly regional sales reports.
+  - text: What the SEK 640m of other current liabilities contains (commissions, earn-outs, customer prepayments).
+    how_to_find_out: Annual report 2025 notes on other liabilities and contingent considerations.
+  - text: Active distributors and subscription customers over time.
+    how_to_find_out: Annual report and capital-markets presentations; ask investor relations.
+  - text: Regulatory or legal proceedings involving the acquired US networks.
+    how_to_find_out: Search US court and FTC records for It Works!, Zurvita, Truvision and Valentus.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    The base case is too high. Zinzino's own networks stopped growing in October 2026, mature European
+    markets are shrinking, and growth has come from buying networks of US companies that were
+    themselves shrinking or bankrupt. If those decay after integration, net sales fall after
+    February 2027 and the 2026 margin, helped by a weaker dollar, unwinds. Share-settled deals keep
+    diluting owners. On this view the bear case deserves more than 35%.
+  changes_made: >-
+    Kept the probabilities but raised the margin of safety to 30% and flagged direct-sales
+    regulation. The red team ran in the same session as the analysis, not in a fresh context.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: EBIT margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 14
+  contradicts_below: 12
+  unit: '%'
+  period: quarter
+  note: 'Base case 14% EBIT margin on net sales; Börsdata revenues include other revenue, so compare like with like.'
+qualitative_checks:
+- check: Organic growth
+  confirms: Monthly sales outside North America grow again in early 2027
+  contradicts: Nordic, Baltic and East European sales keep falling
+  source_id: ZZ-OCT2026
+- check: North America after the anniversary
+  confirms: Sales stay above the 2026 level after February 2027
+  contradicts: Sales fall once It Works! is in the comparison base
+  source_id: ZZ-OCT2026
+- check: Gross margin
+  confirms: Stays near 37% as the dollar moves
+  contradicts: Falls back toward the 2025 level of 33.5%
+  source_id: ZZ-Q3-2026
+- check: Dilution
+  confirms: Share count grows less than 2% a year
+  contradicts: More share-paid acquisitions or warrant issues
+  source_id: ZZ-Q3-2026
+- check: Distributor organisations
+  confirms: No major organisation leaves
+  contradicts: A large organisation leaves, as in Turkey
+  source_id: ZZ-Q3-2026
+- check: Cash
+  confirms: Operating cash flow stays above net profit
+  contradicts: Cash falls while other current liabilities rise
+  source_id: ZZ-Q3-2026
+- check: Regulation
+  confirms: No action against direct-sales practices in key markets
+  contradicts: Regulator or court action involving Zinzino or an acquired network
+  source_id: ZZ-RUN-2026-11-26
+monitoring_note: >-
+  The monthly sales reports are the fastest test. The Q4 report on 2027-02-25 shows whether the
+  October slowdown was a one-off. From February 2027 It Works! is in the comparison base, so
+  reported growth then reflects organic trends.
+triggers:
+- type: report
+  date: 2027-02-25
+- type: rerun
+  date: 2027-02-25
+- type: news
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 76 against SEK 109.8 on 2026-11-24. Decide whether Zinzino
+    goes on the watchlist with a price trigger at SEK 76 and a rerun after the Q4 report on 2027-02-25.
+  recorded_decision: >-
+    The owner answered yes on 2026-11-26: on the watchlist with a price trigger at the decision price
+    and a rerun after the next report.
+  recorded_on: 2026-11-26

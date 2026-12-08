@@ -1,0 +1,178 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/AVT B/.
+meta:
+  sources:
+  - source_id: AVT-RUN-2026-12-01
+    type: other
+    title: Avtech pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: AVT B
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 2.51
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: AVT-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 56.48
+  unit: millions
+  source: AVT-Q3-2026
+  note: 56,480 thousand, p10
+tax_rate:
+  value: 0.206
+  source: AVT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: tax was 0.0 in 2025 (loss carry-forwards); assumed to normalise
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 0.05
+base_scenario: base
+incremental_margin:
+  value: 0.7
+  source: AVT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: software services with a fixed staff base
+current_ebit_margin:
+  value: 0.3
+  source: AVT-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: Q1-Q3 2026 operating result 10.7 on net sales 34.7 (p10)
+net_debt_m:
+  value: 0
+  unit: millions
+  source: AVT-Q3-2026
+  note: no debt, cash 42.8 MSEK
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: AVT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: The larger customer keeps cutting usage (ARR fell from 51.2 to 43.2 MSEK in 2026), new airline
+    trials do not convert, and the doubled staff base erodes profit.
+  net_sales_m:
+    value: 35
+    unit: millions
+    source: AVT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.05
+    source: AVT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -0.5
+    unit: millions
+    source: AVT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 9.3
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 0.05
+    tag: ASSUMPTION
+    source: AVT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 12
+    source: AVT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 9.3
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: AVT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Some of the about 40 airline dialogues convert (ClearPath, Dispatch), restoring growth from 2027
+    at a 25% margin after the investment phase.
+  net_sales_m:
+    value: 60
+    unit: millions
+    source: AVT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.25
+    source: AVT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -0.5
+    unit: millions
+    source: AVT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 9.3
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 0.1
+    tag: ASSUMPTION
+    source: AVT-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 0.12
+    tag: ASSUMPTION
+    source: AVT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 15
+    source: AVT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 9.3
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: AVT-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: A large international airline signs, aircraft-maker and ATM projects lead to commercial deals,
+    and revenue nearly doubles with operating leverage.
+  net_sales_m:
+    value: 90
+    unit: millions
+    source: AVT-RUN-2026-12-01
+  ebit_margin:
+    value: 0.35
+    source: AVT-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -0.5
+    unit: millions
+    source: AVT-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 9.3
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 0.12
+    tag: ASSUMPTION
+    source: AVT-RUN-2026-12-01
+  - date: 2028-05-20
+    amount_per_share: 0.15
+    tag: ASSUMPTION
+    source: AVT-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 18
+    source: AVT-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 9.3
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 42.8
+  as_of: 2026-09-30
+  source: AVT-Q3-2026
+  note: p11; no borrowings printed

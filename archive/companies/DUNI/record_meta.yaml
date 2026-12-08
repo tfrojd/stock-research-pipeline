@@ -1,0 +1,123 @@
+# Record metadata transcribed from docs/manual-runs/DUNI.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: Duni
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+price_date: 2026-11-03
+source:
+  source_id: DUNI-RUN
+  type: other
+  title: DUNI manual 12-step run doc (Claude Docs), run 2026-11-03; verbatim extract in docs/manual-runs/DUNI.md
+  url: https://claude.ai/artifact/Gnn5yGbJiU5FRZcv3WcMaH
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Pass
+  - A 10% return needs an operating margin near 8.2% by 2031.
+- - 2
+  - Pass
+  - Big surprises come from branded mix, freight and financial leverage.
+- - 3
+  - Conditional
+  - Dining has a real position, but pricing power looks weaker.
+- - 4
+  - Conditional
+  - Mostly candid, with one conflict over Q3 packaging profit.
+- - 5
+  - Unresolved
+  - Net debt is 3.9x operating EBITDA, and the covenant level is unknown.
+- - 6
+  - Pass
+  - Base case EPS reaches SEK 6.85 in 2029.
+- - 7
+  - Caution
+  - A 5% sales miss could cut pre-tax profit by about 64%.
+- - 8
+  - Unresolved
+  - Inventory and receivables rose faster than sales.
+- - 9
+  - Stop
+  - No margin of safety at the current price.
+- - 10
+  - Complete
+  - The bear case is credible, and so is a transient-cost recovery.
+- - 12
+  - Set up
+  - The next test is the Q4 report on February 5, 2027.
+margin_of_safety:
+  rationale: 'One 25% margin on final value: high inference risk, financial leverage, possible dilution and a controlling
+    owner who knows more than outsiders.'
+  drivers:
+    uncertainty: high inference risk
+    irreversibility: financial leverage, possible dilution
+    information_asymmetry: controlling owner knows more than outsiders
+triggers:
+- type: report
+  date: 2027-02-05
+claims:
+- text: 'Bear case: the doc''s stated 5.5% operating margin and its table EBIT of SEK 330m disagree (5.5% x 7,500 less SEK
+    73m amortization is 339.5). The model uses the table EBIT 330 (a 5.37% margin before amortization), from which the doc''s
+    EPS 2.43 and PV 27 are computed.'
+  tag: INFERENCE
+  source_ids:
+  - DUNI-RUN
+unknowns:
+- text: Ex-dividend date of the SEK 2.50 November 2026 instalment (modelled as paid 2026-11-15).
+  how_to_find_out: Check Duni's AGM/dividend announcement before relying on it.
+- text: Dividend timing after November 2026 (modelled as equal May 2027 and May 2028 payments).
+  how_to_find_out: Company dividend policy and AGM notices.
+decision:
+  question_for_owner: 'Step 9 stopped: model decision price SEK 50 vs SEK 67.6 at the run. Decide whether Duni stays on the
+    watchlist for the Q4 report on 2027-02-05.'
+qualitative_checks:
+- check: Inventory
+  confirms: Near or below SEK 1,400m at year-end
+  contradicts: Still around SEK 1,500m or higher
+  source_id: DUNI-RUN
+- check: Cash flow
+  confirms: Strong Q4 operating cash flow, well above Q4 net income
+  contradicts: Working capital does not reverse
+  source_id: DUNI-RUN
+- check: Net debt
+  confirms: Falls despite the SEK 117.5m dividend payment
+  contradicts: Rises again
+  source_id: DUNI-RUN
+- check: Covenant
+  confirms: Headroom disclosed and comfortable
+  contradicts: Waiver, amendment or silence after being asked
+  source_id: DUNI-RUN
+- check: Gross margin
+  confirms: Operating gross margin back above 25%
+  contradicts: Stuck near 23% after logistics costs fade
+  source_id: DUNI-RUN
+- check: Group margin
+  confirms: Moves toward or above last year's 8.2% in Q4
+  contradicts: Clearly below 7% in the seasonally strong quarter
+  source_id: DUNI-RUN
+- check: German branded volume
+  confirms: Stabilizes without higher rebates
+  contradicts: Falls further as private label grows
+  source_id: DUNI-RUN
+- check: Dividend
+  confirms: Payout reflects debt priorities and cash generation
+  contradicts: Dividend maintained by adding debt
+  source_id: DUNI-RUN
+- check: Food Packaging
+  confirms: Margin improves without revaluation gains
+  contradicts: Profit depends on inventory effects
+  source_id: DUNI-RUN
+monitoring_checks:
+- metric: operating gross margin
+  source_field: gross_income / revenues
+  operator: '>'
+  threshold: 25
+  contradicts_below: 23
+  unit: '%'
+  period: quarter
+  note: 'Step 12: ''Operating gross margin back above 25%'' / ''Stuck near 23%''. Duni''s operating gross margin may differ
+    from Börsdata gross income / revenues; check the definition before scoring.'
+monitoring_note: The Q4 report on February 5, 2027 is the next hard test of whether damage is temporary. Review any disappointment
+  against the model, not headline EPS. If a result cannot be explained, the pipeline's default is to reduce exposure or stay
+  away until it can.

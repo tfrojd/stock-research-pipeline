@@ -1,0 +1,68 @@
+rank,ins_id,ticker,name,market_id,in_pilot
+1,1379,BYGGP,Byggpartner,4,True
+2,98,HEXA B,Hexagon,1,True
+3,2377,CX,CombinedX,4,True
+4,594,ZZ B,Zinzino,4,True
+5,2119,CHEF,Cheffelo,4,True
+6,508,BOTX,Botnia Gold,4,True
+7,2526,NREST,Nordrest,4,True
+8,131,LUMI,Lundin Mining,1,True
+9,2567,SEHED B,SEHED Byggmästargruppen,6,True
+10,1357,FLOWS,Flowscape,4,True
+11,595,LUG,Lundin Gold,1,True
+12,354,NFGAB,Nordic Flanges,4,True
+13,342,SNM SDB,ShaMaran Petroleum,4,True
+14,40,BOL,Boliden,1,True
+15,348,TAGM B,TagMaster,4,True
+16,222,TEL2 B,Tele2 B,1,True
+17,492,ANGL,Angler Gaming,5,True
+18,451,SNX,Premium Snacks,4,True
+19,2585,HACK,Hacksaw,1,True
+20,1831,G2M,Gentoo Media,2,True
+21,343,OGUN B,Ogunsen,4,True
+22,2489,LUMEN,LumenRadio,4,True
+23,1479,NITRO,Nitro Games,4,True
+24,925,NILS,Nilsson Special Vehicles,5,True
+25,184,PROF B,ProfilGruppen,3,True
+26,117,KABE B,Kabe,2,True
+27,1690,FLUI,Fluicell,4,True
+28,2365,VUXEN,Vuxen Group,4,True
+29,2653,LMGAB,Linjemontage,2,True
+30,527,WTG,Wonderful Times,5,True
+31,1338,NYAB,NYAB,4,False
+32,572,SOSI,Sotkamo Silver,6,False
+33,2247,SODER,Söder Sportfiske,4,False
+34,48,NELLY,Nelly Group,2,False
+35,251,MSAB B,Micro Systemation,3,False
+36,270,CRAD B,C-RAD,3,False
+37,1663,VPAB B,Veteranpoolen,5,False
+38,2101,RUG,RugVista,4,False
+39,478,SANION,Saniona,3,False
+40,570,KOBR B,Kopparbergs,6,False
+41,2351,TURA,Tura Group,5,False
+42,562,NOVU,Novus,5,False
+43,2560,ENVAR,Envar,4,False
+44,32,BETS B,Betsson,1,False
+45,51,CLAS B,Clas Ohlson,1,False
+46,1896,QAIR,QleanAir,4,False
+47,1796,KAR,Karnov,2,False
+48,909,BRAV,Bravida,1,False
+49,2619,BHOLM,Bergholm Fritidsfordon,5,False
+50,2290,SYNSAM,Synsam,2,False
+51,180,PRIC B,Pricer,3,False
+52,754,INISS B,Inission,3,False
+53,2570,QSYS,Qualisys,4,False
+54,1697,ITECH,I-Tech,4,False
+55,2542,NEO B,Neovici Holding B,4,False
+56,2401,ENGCON B,Engcon,1,False
+57,56,CNCJO B,Concejo B,3,False
+58,352,UTG,Unlimited Travel Group,4,False
+59,1772,LIME,Lime Technologies,2,False
+60,38,BORG,Björn Borg,3,False
+61,297,GENI,Generic Sweden,4,False
+62,2308,BBROOM,Bubbleroom,4,False
+63,181,PACT,Proact IT,2,False
+64,580,GGEO,Guideline Geo,4,False
+65,339,SBOK B,ScandBook,4,False
+66,557,RAIL,Railcare,3,False
+67,295,FIRE,Firefly,4,False

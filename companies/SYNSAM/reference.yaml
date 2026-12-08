@@ -1,0 +1,48 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported (MSEK, whole millions).
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+# Synsam's net debt = loans from financial institutions + lease liabilities + bank guarantees less cash (year-end report 2025 p35).
+ticker: SYNSAM
+borsdata_ins_id: 2290
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: SYNSAM-YE2025
+    type: company_pdf
+    title: Synsam AB (publ) Year-end report Q4 2025
+    url: https://mb.cision.com/Main/10364/4309585/3944265.pdf
+    retrieved: 2026-11-25
+    sha256: c169b50b9d9b5bce09b6c706d4d2efa7aca1af2ab1aecb0f5bbe87208257d98c
+  - source_id: SYNSAM-Q3-2026
+    type: company_pdf
+    title: Synsam AB (publ) Interim report Q3 2026
+    url: https://mb.cision.com/Main/10364/4423449/4369216.pdf
+    retrieved: 2026-11-25
+    sha256: 68323e24b67fa55d33a84f5560e5b693a1a857b1ea6ee01e33b230a689c381c9
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 3.14, currency: SEK, unit: units, source_id: SYNSAM-YE2025, page: 20, note: "before and after dilution"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 454, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 20}
+  - {name: weighted_average_shares, period: FY2025, value: 144430488, basis: basic, currency: null, unit: units, source_id: SYNSAM-YE2025, page: 27}
+  - {name: revenues, period: FY2025, value: 7065, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 20}
+  - {name: operating_income, period: FY2025, value: 862, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 20}
+  - {name: cash_and_equivalents, period: FY2025, value: 600, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 21}
+  - {name: interest_bearing_debt_loans, period: FY2025, value: 2718, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 21, note: "non-current loans from financial institutions; current -"}
+  - {name: lease_liabilities_noncurrent, period: FY2025, value: 417, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 21}
+  - {name: lease_liabilities_current, period: FY2025, value: 379, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 21}
+  - {name: net_debt, period: FY2025, value: 2975, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 27}
+  - {name: earnings_per_share, period: Q4-2025, value: 0.85, currency: SEK, unit: units, source_id: SYNSAM-YE2025, page: 20}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 123, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 20}
+  - {name: weighted_average_shares, period: Q4-2025, value: 143365510, basis: basic, currency: null, unit: units, source_id: SYNSAM-YE2025, page: 27}
+  - {name: revenues, period: Q4-2025, value: 1784, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 20}
+  - {name: operating_income, period: Q4-2025, value: 215, currency: SEK, unit: millions, source_id: SYNSAM-YE2025, page: 20}
+  - {name: earnings_per_share, period: Q3-2026, value: 0.64, currency: SEK, unit: units, source_id: SYNSAM-Q3-2026, page: 21}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 91, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 21}
+  - {name: weighted_average_shares, period: Q3-2026, value: 141308404, basis: basic, currency: null, unit: units, source_id: SYNSAM-Q3-2026, page: 29}
+  - {name: revenues, period: Q3-2026, value: 1904, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 21}
+  - {name: operating_income, period: Q3-2026, value: 231, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 21}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 546, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 22}
+  - {name: interest_bearing_debt_loans, period: Q3-2026, value: 2712, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 22, note: "non-current loans from financial institutions"}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 518, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 22}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 421, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 22}
+  - {name: net_debt, period: Q3-2026, value: 3205, currency: SEK, unit: millions, source_id: SYNSAM-Q3-2026, page: 29}
+unknowns:
+  - {fact: bank_guarantees, period: Q3-2026, note: "included in Synsam's net debt definition but not printed separately"}

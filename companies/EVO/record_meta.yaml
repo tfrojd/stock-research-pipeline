@@ -1,0 +1,259 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/EVO/.
+instrument:
+  name: Evolution
+  report_currency: EUR
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 750
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+fx:
+  pair: EUR/SEK
+  rate: 11.34
+  date: 2026-09-30
+  source_id: EVO-FX-IMPLIED
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Evolution, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: EVO-RUN-2026-12-01
+  type: other
+  title: Evolution pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/EVO/model_inputs.yaml
+- source_id: EVO-FX-IMPLIED
+  type: borsdata_api
+  title: EUR/SEK implied by Börsdata's Q3 2026 SEK values against Evolution's EUR figures (correction EVO-C1); not a market
+    rate
+  retrieved: 2026-12-01
+- source_id: EVO-Q3-2026
+  type: company_pdf
+  title: Evolution AB (publ) Interim report January-September 2026
+  url: https://storage.mfn.se/396d6c9e-e7ca-4ecd-928c-bfc2b7a5416b/evo-q3-2026-eng-2026-10-23-final.pdf
+  retrieved: 2026-11-25
+  sha256: acaa26087bde15ff6e3a177fa26947ba483468a27104fd6a7641571a3e6f2bc5
+- source_id: RERUN-2026-12-08
+  type: other
+  title: Evolution rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - At SEK 898.8 the price is about 15 times LTM EPS of EUR 5.39 at the implied rate, for a business with a 65.8% adjusted
+    EBITDA margin; the triage implied growth is 0.028. (Written 2026-12-01, at SEK 898.8 and a 10% required return.)
+- - 2
+  - Conditional
+  - Economics are clear (commission on operators' live-casino revenue), but about half of revenue comes from markets without
+    local regulation, whose future an outsider cannot assess.
+- - 3
+  - Pass
+  - Market leader in live casino with 800+ operators, scale in studios and content (Hasbro, Ice Fishing), and very high
+    returns.
+- - 4
+  - Conditional
+  - Shareholder returns are large (EUR 1,127m of buybacks in Jan-Sep 2026, shares cancelled), but disclosure of revenue
+    by regulated status and of Asia is limited.
+- - 5
+  - Conditional
+  - 'Net cash and no debt, but regulatory exposure is high: Brazil studio closed in October 2026, and Asia (EUR 192.1m Q3
+    revenue) is largely unregulated.'
+- - 6
+  - Pass
+  - Base case EPS about EUR 7.9 in 2029 on EUR 2.25bn revenue at a 58% EBIT margin with 150m shares.
+- - 7
+  - Pass
+  - Low operating leverage (about 1.2x); regulation and share count matter more than margin.
+- - 8
+  - Pass
+  - Operating cash flow EUR 366.1m in Q3 2026 against profit 243.3m; capitalised development EUR 15.8m.
+- - 9
+  - Stop
+  - Weighted value about SEK 1,005.7 and decision price SEK 855.0 after a 15% margin, against SEK 877.6.
+  - valuation
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities.
+    Its case against: The core business is barely growing and is becoming less profitable, and the base case turns this
+    into strong EPS growth through favourable inputs. Over January-September 2026 revenue rose 0.3%, Live revenue fell to
+    EUR 1,315.2m from 1,334.0m, and the operating margin fell to 56.6% from 58.4% while headcount rose. Europe by player
+    IP is below its level a year earlier. The base case still assumes about 3% yearly growth, a 58% EBIT margin, net financial
+    income and a much lower share count. Its EPS also appears to rest on a tax rate below the 15.6% the company reports.
+    Asia is the largest region by player IP, and the record itself says its legal status cannot be assessed. Brazil shows
+    that a regulatory framework can be reversed by one political decision, so more regulation is not a one-way path to safety.
+    The weighted value of about SEK 971 is only modestly above the SEK 898.8 price before any margin of safety. Correcting
+    tax and margin alone would narrow or remove that gap. The bear case is not a true regulatory shock either: it keeps
+    a 52% margin, continued share count reduction and most of today''s revenue.'
+- - 12
+  - Set up
+  - The Q4 report on 2027-02-04 shows Brazil's impact and Europe and Asia growth.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 30%.
+  drivers:
+    uncertainty: Moderate; revenue was flat in 2025-2026.
+    irreversibility: Moderate; regulatory closures remove revenue at once.
+    information_asymmetry: High; revenue by country and operator is not disclosed.
+macro_binary_flags:
+- variable: Gaming regulation, including enforcement against unregulated markets (Asia, Europe) and closures (Brazil)
+  type: regulatory
+  treatment: Covered by the bear case and qualitative checks; not forced into the base case.
+risks:
+- About 51% of Q3 2026 revenue from markets without local regulation.
+- Asia revenue (EUR 192.1m in Q3 2026) depends on unclear legal status.
+- Brazil studio closed in October 2026.
+- Revenue growth near zero in 2025-2026.
+facts:
+- name: net_revenues_ltm
+  value: 2071159
+  currency: EUR
+  unit: thousands
+  period: Oct 2025-Sep 2026
+  source_id: EVO-Q3-2026
+  page: 1
+- name: eps_basic_ltm
+  value: 5.39
+  currency: EUR
+  unit: units
+  period: Oct 2025-Sep 2026
+  source_id: EVO-Q3-2026
+  page: 1
+- name: adjusted_ebitda_margin_pct
+  value: 65.8
+  unit: units
+  period: Q3-2026
+  source_id: EVO-Q3-2026
+  page: 1
+- name: share_regulated_markets_pct
+  value: 49
+  unit: units
+  period: Q3-2026
+  source_id: EVO-Q3-2026
+  page: 5
+- name: revenue_asia
+  value: 192.1
+  currency: EUR
+  unit: millions
+  period: Q3-2026
+  source_id: EVO-Q3-2026
+  page: 5
+- name: revenue_europe
+  value: 173.7
+  currency: EUR
+  unit: millions
+  period: Q3-2026
+  source_id: EVO-Q3-2026
+  page: 5
+- name: buybacks
+  value: 1127.1
+  currency: EUR
+  unit: millions
+  period: Jan-Sep 2026
+  source_id: EVO-Q3-2026
+  page: 4
+- name: shares_after_cancellation
+  value: 183058121
+  unit: units
+  period: 2026-09
+  source_id: EVO-Q3-2026
+  page: 6
+- name: cash
+  value: 656.4
+  currency: EUR
+  unit: millions
+  period: '2026-09-30'
+  source_id: EVO-Q3-2026
+  page: 4
+- name: operating_cash_flow
+  value: 366.1
+  currency: EUR
+  unit: millions
+  period: Q3-2026
+  source_id: EVO-Q3-2026
+  page: 4
+claims:
+- text: The price is SEK 877.6 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Brazil's regulatory framework was rolled back in October 2026 and Evolution's Brazilian studio is temporarily closed;
+    Brazil is well below half of LatAm revenue by player IP.
+  tag: FACT
+  source_ids:
+  - EVO-Q3-2026
+  page: 2
+- text: In Q3 2026 all regions grew quarter on quarter for the first time since 2024; Europe grew 0.4% and Asia 0.8% quarter
+    on quarter.
+  tag: FACT
+  source_ids:
+  - EVO-Q3-2026
+  page: 2
+- text: No dividend was paid in 2026; cash was returned through buybacks of EUR 1,127.1m in Jan-Sep 2026.
+  tag: FACT
+  source_ids:
+  - EVO-Q3-2026
+  page: 4
+- text: Buybacks at the current pace reduce the share count to about 150m by 2029.
+  tag: ASSUMPTION
+  source_ids:
+  - EVO-RUN-2026-12-01
+- text: Scenario revenue, margins, multiples and share counts are Claude's estimates; EUR/SEK 11.34 is used for conversion.
+  tag: ASSUMPTION
+  source_ids:
+  - EVO-RUN-2026-12-01
+  - EVO-FX-IMPLIED
+- text: No net cash is added to the value. The scenarios already spend cash flow and cash on buybacks (shares fall from
+    183m to 140-160m).
+  tag: INFERENCE
+  source_ids:
+  - RERUN-2026-12-08
+- text: No exit P/E above 14.8 is used. The current P/E is 14.8, and the median of its own history is 18.2.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Revenue by country and the legal status of the Asian revenue.
+  how_to_find_out: Not disclosed; ask investor relations and follow regulatory news.
+- text: Year-end report 2025 (not found on MFN); Q4-2025 figures not extracted.
+  how_to_find_out: Company website.
+validation:
+  status: pass
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: Adjusted EBITDA margin
+  source_field: company report (adjusted EBITDA margin)
+  operator: '>='
+  threshold: 64
+  contradicts_below: 60
+  unit: '%'
+  period: quarter
+  note: Q3 2026 was 65.8%; Börsdata has no adjusted EBITDA field.
+qualitative_checks:
+- check: Growth
+  confirms: Year-on-year revenue growth above 3% in Q4 and Q1
+  contradicts: Revenue falls with Brazil and flat Europe and Asia
+  source_id: EVO-Q3-2026
+- check: Regulated share
+  confirms: Share of regulated markets keeps rising
+  contradicts: Enforcement against unregulated markets in Asia or Europe
+  source_id: EVO-Q3-2026
+- check: Buybacks
+  confirms: Buybacks continue and shares are cancelled
+  contradicts: Buybacks stop without a dividend
+  source_id: EVO-Q3-2026
+monitoring_note: The Q4 report on 2027-02-04 shows the Brazil impact and whether the Q3 return to growth lasted.
+triggers:
+- type: report
+  date: 2027-02-04
+- type: rerun
+  date: 2027-02-04
+- type: news
+decision:
+  question_for_owner: 'Step 9 stopped: decision price SEK 855.0 against SEK 877.6 on 2026-12-04. Decide whether Evolution
+    is on the watchlist with a price trigger at SEK 855.0 and a rerun after the report on 2027-02-04.'
+carried_from: 2026-12-01

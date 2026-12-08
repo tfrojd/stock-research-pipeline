@@ -1,0 +1,344 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "RUG-2026-11-04",
+  "instrument": {
+    "ticker": "RUG",
+    "name": "RugVista",
+    "country": "SE",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-04",
+  "data_cutoff": "2026-11-04",
+  "price": {
+    "value": 70.9,
+    "currency": "SEK",
+    "date": "2026-11-03",
+    "source_id": "RUG-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "A 10% return needs about 14% EBIT margin and 10% annual EPS growth."
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "Profit depends on gross margin and marketing efficiency."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-11-04",
+      "reason": "Pricing is improving, but customer signals are mixed."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-11-04",
+      "reason": "Candid reporting, with a recent CFO change."
+    },
+    "step5": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "Net cash helps, but marketing dependence and thin liquidity remain."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "Base case EPS reaches about SEK 5.77 in 2029."
+    },
+    "step7": {
+      "status": "conditional",
+      "date": "2026-11-04",
+      "reason": "Each gross margin point changes EBIT by about 8%."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "Cash conversion is good, and the balance sheet is clean."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-04",
+      "reason": "No margin of safety at the pre-report price.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "Q3 may be a peak-margin quarter."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-04",
+      "reason": "Next report is February 9, 2027."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "horizon_years": 2.1574264202600957,
+      "inputs": {
+        "net_sales_m": 900.0,
+        "ebit_margin": 0.08,
+        "net_financial_cost_m": 2.0,
+        "cumulative_dividends_per_share": 4.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 11.0,
+      "outputs": {
+        "eps": 2.6333333333333337,
+        "value_pv": 27.214140474329742,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "horizon_years": 2.1574264202600957,
+      "inputs": {
+        "net_sales_m": 1150.0,
+        "ebit_margin": 0.135,
+        "net_financial_cost_m": 2.0,
+        "cumulative_dividends_per_share": 6.5
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 14.0,
+      "outputs": {
+        "eps": 5.765119047619048,
+        "value_pv": 71.6112780506898,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "horizon_years": 2.1574264202600957,
+      "inputs": {
+        "net_sales_m": 1300.0,
+        "ebit_margin": 0.16,
+        "net_financial_cost_m": 2.0,
+        "cumulative_dividends_per_share": 8.0
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 17.0,
+      "outputs": {
+        "eps": 7.74952380952381,
+        "value_pv": 114.5186853860893,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 66.87361824486169,
+    "margin_of_safety": {
+      "value": 0.25,
+      "drivers": {
+        "uncertainty": "peak margins, contested moat",
+        "irreversibility": "advertising dependence, thin liquidity"
+      },
+      "rationale": "One 25% margin on final value: a contested moat, advertising dependence, thin liquidity and uncertainty about peak margins. Net cash lowers ruin risk, so the margin does not need to be extreme."
+    },
+    "decision_price": 50.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/RUG/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.010130505709625037,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.009304195299897122,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.0750407830342581,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.07071289184633045,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 66.87)",
+      "value": 66.79913173281366,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.01848814136582233,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [],
+  "facts": [],
+  "monitoring_checks": [
+    {
+      "metric": "gross margin",
+      "source_field": "gross_income / revenues",
+      "operator": ">=",
+      "threshold": 65.0,
+      "contradicts_below": 63.0,
+      "unit": "%",
+      "period": "quarter",
+      "status": "open",
+      "note": "Step 12: 'Stays near or above 65% through Q4 and Q1' / 'Falls back toward 63%'"
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Gross margin",
+      "confirms": "Stays near or above 65% through Q4 and Q1",
+      "contradicts": "Falls back toward 63%",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "Marketing share",
+      "confirms": "Stays near 29–30%, with growth intact",
+      "contradicts": "Rises to defend orders",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "Orders",
+      "confirms": "Growth improves toward revenue growth",
+      "contradicts": "Falls while AOV stays high",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "Conversion",
+      "confirms": "Orders per visit stabilizes",
+      "contradicts": "Declines again",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "Repeat orders",
+      "confirms": "Non-first-time orders stabilize, or the company explains the drop",
+      "contradicts": "Keep falling",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "Trustpilot",
+      "confirms": "Recovers to 4.6 or higher",
+      "contradicts": "Falls below 4.5",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "AI and search",
+      "confirms": "Traffic remains efficient and diversified",
+      "contradicts": "Paid share rises, or organic traffic falls",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "New CFO",
+      "confirms": "Clear margin bridge and consistent reporting",
+      "contradicts": "Target or disclosure changes without explanation",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    },
+    {
+      "check": "Dividend",
+      "confirms": "Payout reflects cash generation",
+      "contradicts": "Paid from cash while profit weakens",
+      "status": "open",
+      "source_id": "RUG-RUN"
+    }
+  ],
+  "monitoring_note": "The February 9, 2027 report is the first test of whether Q3's gross margin survives the supplier cost lag. Review any miss against gross margin and contribution after marketing, not headline revenue.",
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-09"
+    },
+    {
+      "type": "price_below",
+      "value": 50.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "RUG-RUN",
+      "type": "other",
+      "title": "RUG manual 12-step run doc (Claude Docs), run 2026-11-04; verbatim extract in docs/manual-runs/RUG.md",
+      "url": "https://claude.ai/artifact/M8jRPp6jQdXW2r1XQwb6TY",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [],
+  "unknowns": [
+    {
+      "text": "Dividend timing (totals only; modelled as equal May 2027 and May 2028 payments).",
+      "how_to_find_out": "Company dividend policy and AGM notices."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: model decision price SEK 50 vs SEK 70.9 (pre-report close). Decide whether RugVista stays on the watchlist for the report on 2027-02-09."
+  }
+}

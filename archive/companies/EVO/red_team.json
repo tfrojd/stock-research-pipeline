@@ -1,0 +1,121 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "668ef01990296a93185036945292412830ec5ce6a3f08d0a9384bdcd273a5d11",
+  "prompt_sha256": "5adc728547c8a05b87b005760e40d0875417bdc5f7322b6e0f305b0173a7e844",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "EVO-2026-12-01",
+    "strongest_case": "The core business is barely growing and is becoming less profitable, and the base case turns this into strong EPS growth through favourable inputs. Over January-September 2026 revenue rose 0.3%, Live revenue fell to EUR 1,315.2m from 1,334.0m, and the operating margin fell to 56.6% from 58.4% while headcount rose. Europe by player IP is below its level a year earlier. The base case still assumes about 3% yearly growth, a 58% EBIT margin, net financial income and a much lower share count. Its EPS also appears to rest on a tax rate below the 15.6% the company reports. Asia is the largest region by player IP, and the record itself says its legal status cannot be assessed. Brazil shows that a regulatory framework can be reversed by one political decision, so more regulation is not a one-way path to safety. The weighted value of about SEK 971 is only modestly above the SEK 898.8 price before any margin of safety. Correcting tax and margin alone would narrow or remove that gap. The bear case is not a true regulatory shock either: it keeps a 52% margin, continued share count reduction and most of today's revenue.",
+    "challenges": [
+      {
+        "text": "Scenario EPS appears to use too low a tax rate. Page 4 gives an effective rate of 15.6 percent for the quarter (15.2 a year earlier) and cites Pillar II top-up tax. The stated sales, EBIT margin, financial items, share counts and EUR/SEK rate only reproduce the EPS outputs if tax is clearly below that level. The tax rate is not listed among the scenario inputs or key drivers, so a reader cannot see it. Using the reported rate would lower EPS and value in all three scenarios, and so the weighted value and decision price.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "EVO-Q3-2026",
+          "EVO-RUN-2026-12-01"
+        ],
+        "page": 4
+      },
+      {
+        "text": "The base rationale says margins stay near 2025-2026 levels, but the 58% EBIT margin is above the latest evidence. Page 4 reports an operating margin of 56.6 percent for January-September 2026, down from 58.4. Operating expenses rose to EUR 676.3m from 645.9m on almost flat revenue. The settlement and Galaxy Gaming costs explain only part of the decline. The sensitivities start from a 59.0% current margin, which is higher still. The base case therefore assumes a margin recovery without saying so, and the input should move down or be justified.",
+        "tag": "FACT",
+        "source_ids": [
+          "EVO-Q3-2026"
+        ],
+        "page": 4
+      },
+      {
+        "text": "The LTM EPS of EUR 5.39 behind the step 1 multiple of about 15 times is flattered. Page 1 shows EUR 51,667 thousand of other operating revenues in the LTM period and in full-year 2025, but none in January-September of either year, so it arose in Q4 2025. LTM adjusted EBITDA is below reported EBITDA, which suggests the company also treats the item as non-recurring. The record does not mention it and lists Q4-2025 figures as not extracted. On underlying earnings the starting multiple is higher than stated.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "EVO-Q3-2026"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The growth claim is selective. It cites quarter-on-quarter growth of 0.4% in Europe and 0.8% in Asia but omits the trend on page 5. Europe by player IP was EUR 173.7m against 182.2m a year earlier, so it is shrinking rather than flat as the base rationale says. Asia at EUR 192.1m is below the 197.8m of January-March 2026. Group growth was 0.3% over nine months. In fairness, Q3 grew 3.7% year on year and North America, LatAm and Africa are growing well, but one quarter is thin support for about 3% a year to 2029.",
+        "tag": "FACT",
+        "source_ids": [
+          "EVO-Q3-2026"
+        ],
+        "page": 5
+      },
+      {
+        "text": "\"Current pace\" is a poor basis for 150m shares. Page 6 shows the EUR 1,127.1m was spent only from 19 May 2026, and page 4 shows EUR 823.9m of it fell in Q3, against operating cash flow of EUR 366.1m. That rate drew down cash and cannot continue from cash flow alone. Nine-month cash flow was also helped by collection of receivables. The programme is capped at EUR 2 billion, so later years need new decisions. A slower pace could still reach the target, but only if the share price stays low and no dividend returns. A rise towards the base value would itself make the target harder to reach.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "EVO-Q3-2026",
+          "EVO-RUN-2026-12-01"
+        ],
+        "page": 6
+      },
+      {
+        "text": "The bear case is milder than its own rationale. It describes stricter enforcement in Asia or Europe, yet revenue of EUR 1,700m against LTM revenue of EUR 2,071m removes far less than a year of Asian revenue at the Q3 rate of EUR 192.1m. It also keeps a 52% margin and cuts shares to 160m, so EPS ends not far below today's. A severe enforcement event would probably also restrict repurchases. The multiple of 10 is a real penalty, but the operating inputs describe a setback, not the loss of a major region.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "EVO-Q3-2026",
+          "EVO-RUN-2026-12-01"
+        ],
+        "page": 5
+      },
+      {
+        "text": "The record frames regulatory risk almost entirely as unregulated-market risk. Page 4 discloses a EUR 5.6m settlement fee with the UK Gambling Commission, and page 6 says the legal situation in regulated markets is of particular interest. Neither is in the risk list. Brazil was also a rollback of a regulatory framework. A rising regulated share is therefore not a clean confirmation of the thesis. In the other direction, Brazil's direct revenue effect looks limited, since it is well below half of LatAm's EUR 49.0m by player IP.",
+        "tag": "FACT",
+        "source_ids": [
+          "EVO-Q3-2026"
+        ],
+        "page": 4
+      },
+      {
+        "text": "The legal status and country mix of Asian revenue are not in the input. Step 5 says Asia is \"largely unregulated\", but page 5 gives only a group-wide regulated share of 49% and no split by region. The statement may be right, but the cited pages do not establish it, and the size of the exposure cannot be measured from this record.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "EVO-Q3-2026"
+        ],
+        "page": 5
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "Asian revenue, EUR 192.1m in Q3 2026 and the largest region by player IP, stays roughly flat through 2029 at group-level profitability, without material enforcement, blocking or loss of operators.",
+      "why_weak": "The base case needs this revenue to persist while other regions supply the growth. The record lists revenue by country and the legal status of Asian revenue as unknown, and step 2 says an outsider cannot assess the future of unregulated markets. Page 5 shows that only EUR 19.1m of revenue comes from customers located in Asia, so most Asian play runs through operators based elsewhere. That leaves little visibility on who carries the licence risk. Asian revenue has also been uneven over the last five quarters. No cited page supports its durability.",
+      "how_to_test": "Ask investor relations for Asian revenue by country, operator concentration and licence status. Compare Asia by player IP with Asia by customer location each quarter. Read the risk section of the 2025 Annual Report. Have the pipeline run a scenario in which a large part of Asian revenue is lost and repurchases stop."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "base",
+        "bull",
+        "bear"
+      ],
+      "reasoning": "The base case needs growth above the 0.3% of the first nine months, a margin above the reported 56.6% and continued large repurchases, all together. That is closer to a favourable outcome than a central one, so 50% looks generous. The bull case relies partly on LatAm regulation opening markets just after Brazil's framework was rolled back, so 20% also looks full. Symmetric spreading does not address this: the record's own test moves the weighted value only from 971.26 to about 971.44. Evidence the other way is Q3 growth of 3.7% and a regulated share up from 46% to 49%, so the shift should be moderate. The tax and margin inputs should be corrected first, because probabilities should not be used to offset input errors."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Asian revenue by player IP falls clearly below the EUR 189.1m of Q3 2025 for two quarters in a row, or the company attributes a decline to enforcement, blocking or operator withdrawals.",
+        "where_to_see_it": "Interim reports, table of net revenues by players' IP addresses, and the CEO's comments; first the Q4 report on 2027-02-04."
+      },
+      {
+        "criterion": "Group revenue falls year on year in both Q4 2026 and Q1 2027, showing that the Q3 2026 return to growth did not last and that other regions do not offset Europe and Brazil.",
+        "where_to_see_it": "Summary table on page 1 of the Q4 report on 2027-02-04 and of the following Q1 report."
+      },
+      {
+        "criterion": "The reported operating margin for full-year 2026 and the first quarters of 2027 stays at or below the 56.6% of January-September 2026 without new one-off costs, so the 58% base margin has no support.",
+        "where_to_see_it": "Profitability section of the interim and year-end reports. Use operating margin, not only adjusted EBITDA margin, which excludes settlement and legal costs."
+      },
+      {
+        "criterion": "A regulator in a major licensed market suspends, restricts or places conditions on an Evolution licence, or requires it to stop supplying operators active in unregulated markets.",
+        "where_to_see_it": "Company press releases, regulator announcements, and the risk and other operating expenses sections of the reports."
+      },
+      {
+        "criterion": "Repurchases stop or slow sharply before the EUR 2 billion programme is completed, with no dividend in their place, or they are continued with new borrowing while operating cash flow declines.",
+        "where_to_see_it": "Sections on acquisitions of own shares and on cash, financing and financial position in the interim reports, and general meeting resolutions."
+      }
+    ]
+  }
+}

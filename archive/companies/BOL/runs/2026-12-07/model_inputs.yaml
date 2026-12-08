@@ -1,0 +1,159 @@
+# Written by src/analysis/full_run.py (claude-haiku-5-5, full-run-v1), 2026-12-07.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07
+    type: other
+    title: Boliden full run, 2026-12-07
+    tag: ASSUMPTION
+ticker: BOL
+analysis_date:
+  value: 2026-12-07
+  source: FULL-RUN-2026-12-07
+price:
+  value: 499.7
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.08
+  source: FULL-RUN-2026-12-07
+  note: config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07
+forecast_year: 2029
+shares_m:
+  value: 283.962452
+  unit: millions
+  source: BOL-Q3-2026
+  note: shares, p16
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: FULL-RUN-2026-12-07
+  note: config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.3
+  source: FULL-RUN-2026-12-07
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.1411
+  source: BOL-YE2025
+  note: FY2025
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: Metal prices revert toward FY2025 averages and Aitik and Garpenberg volumes stay below plan. Sales
+    growth 0.00 per year from the FY2025 base; EBIT margin 0.08, well below the FY2025 reported level; net financial cost
+    0.02 of sales as borrowing rises; exit P/E 8 on 2029 EPS; dividend falls 0.10 per year. Laver and Garpenberg legal outcomes
+    are not modelled separately. Probability 0.3 because Q3-2026 price levels sit well above FY2025 averages (ASSUMPTION).
+  net_sales_m:
+    value: 93509.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 93,509.0 (BOL-YE2025) x (1 + 0) ^ 4
+  ebit_margin:
+    value: 0.08
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 1870.18
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 8.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 9.9
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 8.91
+- name: base
+  probability:
+    value: 0.5
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: Sales growth 0.08 per year from the FY2025 base, blending the reported 2026 growth (partly acquisition-driven,
+    BOL-Q3-2026 p12) with metal-price normalisation over 2027-29 (ASSUMPTION). EBIT margin 0.14, near the FY2025 reported
+    level (BOL-YE2025 p17). Net financial cost 0.015 of sales, near FY2025 printed net financial items of -1,291 (BOL-YE2025
+    p12). Exit P/E 12 on 2029 EPS as a mid-range cyclical multiple (ASSUMPTION). Dividend growth 0.05 under the one-third
+    payout policy. Nexa excluded. Probability 0.5.
+  net_sales_m:
+    value: 127218.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 93,509.0 (BOL-YE2025) x (1 + 0.08) ^ 4
+  ebit_margin:
+    value: 0.14
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 1908.27
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 12.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 11.55
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 12.13
+- name: bull
+  probability:
+    value: 0.2
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  probability_rationale: Metal prices stay near Q3-2026 averages; Aitik recovers toward 42 Mt and Garpenberg regains its
+    ramp-up (BOL-Q3-2026 p3, p9). Sales growth 0.15 per year; EBIT margin 0.17, near the nine-month 2026 reported level
+    (BOL-Q3-2026 p16); net financial cost 0.012; exit P/E 14 on 2029 EPS; dividend growth 0.10. Laver and Nexa excluded.
+    Probability 0.2 because the price rally is cyclical (ASSUMPTION).
+  net_sales_m:
+    value: 163547.8
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+    note: FY2025 net sales 93,509.0 (BOL-YE2025) x (1 + 0.15) ^ 4
+  ebit_margin:
+    value: 0.17
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 1962.57
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 14.0
+    source: FULL-RUN-2026-12-07
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 12.1
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07
+    amount_per_share: 13.31

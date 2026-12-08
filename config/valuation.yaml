@@ -1,0 +1,5 @@
+# Valuation defaults for new runs. Set by the owner, 2026-12-07 (before: 10% and 20-30% per company; the first runs
+# of 2026-12-07 used 8%).
+# A company's model_inputs.yaml can override either value; finished runs keep the values written in theirs.
+required_return: 0.06       # nominal, per year
+margin_of_safety: 0.15      # flat, applied once to the weighted value

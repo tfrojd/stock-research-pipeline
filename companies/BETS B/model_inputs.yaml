@@ -1,0 +1,227 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/BETS B/.
+meta:
+  sources:
+  - source_id: BETS-RUN-2026-11-26
+    type: other
+    title: Betsson pipeline full run v1 (Claude, session), 2026-11-26
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: BETS B
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 98.6
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+report_currency: EUR
+eps_fx_rate:
+  value: 11.34
+  source: BETS-FX-IMPLIED
+  note: EUR/SEK implied by Börsdata's Q3 2026 figures vs the company's EUR figures (validation BETS-C1); not a market rate
+eps_fx_source: Börsdata-implied EUR/SEK, Q3 2026 (validation correction BETS-C1)
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: BETS-RUN-2026-11-26
+forecast_year: 2029
+shares_m:
+  value: 135.3
+  unit: millions
+  source: BETS-Q3-2026
+  note: shares less treasury shares, p14
+tax_rate:
+  value: 0.25
+  source: BETS-RUN-2026-11-26
+  tag: ASSUMPTION
+  note: Jan-Sep 2026 tax 31.2 on income before tax 115.3 (p16)
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.3
+  source: BETS-RUN-2026-11-26
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.133
+  source: BETS-Q3-2026
+  note: Jan-Sep 2026 EBIT margin, p1
+net_debt_m:
+  value: 173.8
+  unit: millions
+  source: BETS-Q3-2026
+  note: floating-rate bonds, p10; cash 284.7m earns interest too
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: BETS-RUN-2026-11-26
+    tag: ASSUMPTION
+  probability_rationale: 'Regulation keeps tightening: Brazil''s ban (2026-09-25), higher gaming taxes, a possible EU levy,
+    exits from point-of-supply markets, and the B2B licence customer keeps shrinking.'
+  net_sales_m:
+    value: 1150
+    unit: millions
+    source: BETS-RUN-2026-11-26
+    note: 2029 revenue, EUR m, below 2025
+  ebit_margin:
+    value: 0.11
+    source: BETS-RUN-2026-11-26
+  net_financial_cost_m:
+    value: 9
+    unit: millions
+    source: BETS-RUN-2026-11-26
+  minority_interest_m:
+    value: 5
+    unit: millions
+    source: BETS-RUN-2026-11-26
+  exit_metric: pe
+  exit_multiple:
+    value: 7.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 1.7
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2027-10-20
+    amount_per_share: 1.7
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2028-05-20
+    amount_per_share: 1.5
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2028-10-20
+    amount_per_share: 1.5
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  exit_multiple_before_cap:
+    value: 8
+    source: BETS-RUN-2026-11-26
+  exit_multiple_cap:
+    value: 7.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: BETS-RUN-2026-11-26
+    tag: ASSUMPTION
+  probability_rationale: Locally regulated markets and Latin America keep growing, gaming taxes stay at the 2026 level,
+    and the margin recovers part of the way from 13.3% as marketing in Latin America matures.
+  net_sales_m:
+    value: 1450
+    unit: millions
+    source: BETS-RUN-2026-11-26
+    note: 2029 revenue, EUR m, about 5% a year
+  ebit_margin:
+    value: 0.15
+    source: BETS-RUN-2026-11-26
+  net_financial_cost_m:
+    value: 6
+    unit: millions
+    source: BETS-RUN-2026-11-26
+  minority_interest_m:
+    value: 6
+    unit: millions
+    source: BETS-RUN-2026-11-26
+  exit_metric: pe
+  exit_multiple:
+    value: 7.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 2.6
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2027-10-20
+    amount_per_share: 2.6
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2028-05-20
+    amount_per_share: 3.1
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2028-10-20
+    amount_per_share: 3.1
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  exit_multiple_before_cap:
+    value: 10
+    source: BETS-RUN-2026-11-26
+  exit_multiple_cap:
+    value: 7.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: BETS-RUN-2026-11-26
+    tag: ASSUMPTION
+  probability_rationale: Revenue growth near the Q3 2026 organic rate of 8% continues, B2B licence revenue recovers with
+    the Rhino technology, and the margin returns toward the 2025 level of 21.1%.
+  net_sales_m:
+    value: 1600
+    unit: millions
+    source: BETS-RUN-2026-11-26
+    note: 2029 revenue, EUR m, about 8% a year
+  ebit_margin:
+    value: 0.19
+    source: BETS-RUN-2026-11-26
+  net_financial_cost_m:
+    value: 5
+    unit: millions
+    source: BETS-RUN-2026-11-26
+  minority_interest_m:
+    value: 7
+    unit: millions
+    source: BETS-RUN-2026-11-26
+  exit_metric: pe
+  exit_multiple:
+    value: 7.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-20
+    amount_per_share: 3.1
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2027-10-20
+    amount_per_share: 3.1
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2028-05-20
+    amount_per_share: 3.7
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  - date: 2028-10-20
+    amount_per_share: 3.7
+    tag: ASSUMPTION
+    source: BETS-RUN-2026-11-26
+  exit_multiple_before_cap:
+    value: 12
+    source: BETS-RUN-2026-11-26
+  exit_multiple_cap:
+    value: 7.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 284.7
+  debt_m: 173.8
+  customer_cash_m: 48.5
+  as_of: 2026-09-30
+  source: BETS-Q3-2026
+  note: p10; bonds 99.6 + 74.2; customer balances and jackpots 48.5

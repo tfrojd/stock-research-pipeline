@@ -1,0 +1,990 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "NREST-2026-12-07",
+  "instrument": {
+    "borsdata_ins_id": 2526,
+    "ticker": "NREST",
+    "name": "Nordrest",
+    "report_currency": "SEK",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-12-07",
+  "data_cutoff": "2026-12-07",
+  "price": {
+    "value": 270.0,
+    "currency": "SEK",
+    "date": "2026-12-04",
+    "source_id": "BORSDATA-PRICE"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Reason to test the market price: organic growth slowed to 11.8% in Q2 2026 from 26.7% a year earlier (NREST-Q2-2026 p2), after a Q4 2025 Defence-driven peak with 43.0% organic growth (NREST-YE2025 p1). The record does not show the price is wrong; it shows the growth the price may assume is uncertain."
+    },
+    "step2": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Drivers: Defence volumes tied to NSPA/MRE orders that vary between quarters (NREST-YE2025 p3; NREST-Q2-2026 p3); public contract wins and losses (Sjukhus & Äldreomsorg -8.9% in Q2 2026, NREST-Q2-2026 p2); customer-mix shift toward higher-margin groups (NREST-YE2025 p3); raw-material costs passed on through price adjustments (materials 1 177 342 in FY2025, NREST-YE2025 p8). Operating leverage looks limited: H1 2026 EBITA rose on volume with a kept margin (NREST-Q2-2026 p5). No binary outcome is visible in the record."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Printed R12 return on capital employed 79.3% and return on equity 99.6% at 2025-12-31 (NREST-YE2025 p16), on a small equity base. Contract foodservice EBITA margins are about 10 to 12 percent (NREST-Q2-2026 p1); working capital is heavy (inventory 193 220 and receivables 160 324 at 2026-06-30, NREST-Q2-2026 p9). The moat rests on contract access and natural guest flows (NREST-YE2025 p4); the record cannot show public contracts renew on current terms. Not a quality stop."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Disclosures are reconciled and explained, which supports trust, but: FY2025 net sales were restated from 2 545 186 to 2 575 561 (NREST-Q2-2026 p2); finance costs of 11.7 MSEK and earnout revaluation were moved to equity (NREST-YE2025 p7); a related-party property purchase from a vendor controlled by the CEO was approved at an extraordinary general meeting (NREST-YE2025 p6); no numeric guidance is printed. Not a management stop on the record."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "Net debt printed at -109 970 at 2026-06-30, i.e. net cash (NREST-Q2-2026 p2). Outside net debt: other provisions 124 491, which include the Orifo earnout (split not printed), and minority equity 115 580 (NREST-Q2-2026 p9); lease liabilities are not separately printed. Defence net sales 1 157 953 of 2 545 186 in FY2025 (NREST-YE2025 p2) show concentration. Loss of an NSPA-linked contract would hit earnings; the record shows no single event that would destroy the equity."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Three drivers: net sales growth, EBIT margin and exit P/E; net financial cost and dividend growth are secondary. Bear, base and bull inputs are ASSUMPTIONS with probabilities 0.3, 0.5 and 0.2. No private facts are inferred. Conditional acquisitions (Albisabores, Orifo options) are not modelled as separate steps in base; the bull case includes Albisabores only as part of growth."
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Incremental margin set at 0.10 (ASSUMPTION): H1 2026 EBITA rose on volume with a kept margin (NREST-Q2-2026 p5), so incremental margin sits near the average, not far above it. EBIT margin and exit P/E are the largest sensitivities; net cash is small against the market capitalisation, so operating and multiple inputs carry most of the spread. The model computes the option-style measures; this text does not state them."
+    },
+    "step8": {
+      "status": "conditional",
+      "date": "2026-12-07",
+      "reason": "FY2025 operating cash flow 209 505 was below EBIT 265 619 after a working-capital outflow of -60 758 and tax paid of -54 014 (NREST-YE2025 p8, p10). H1 2026 operating cash flow was 175 948 (NREST-Q2-2026 p10). R12 operating cash flow at 2025-12-31 is printed as 263 525 in the year-end report and 241 561 in the Q2 report (NREST-YE2025 p2; NREST-Q2-2026 p2). Goodwill fell from 185 785 to 165 278 in H1 2026 without explanation (NREST-Q2-2026 p9). EBITA excludes amortisation of acquired intangibles (32 842 in FY2025, NREST-YE2025 p8)."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-12-07",
+      "reason": "Weighted value SEK 289.59 and decision price SEK 246.00 after a 15% margin, against SEK 270.00.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Red team complete (separate call, fresh context): Against the business: organic growth was 11.8 percent in Q2 2026, down from 26.7 percent a year earlier. FY2025 was lifted by a Defence peak in Q4 2025 (Defence up 114.1 percent, about 91 points organic) tied to NSPA order timing that the company says varies between quarters. Defence is the largest customer group at 1 157 953 of 2 545 186. EBIT margin fell year to date (9.1 to 8.9), the public-sector group Sjukhus and Äldreomsorg fell 8.9 percent in Q2, and FY2025 operating cash flow was below EBIT after a working-capital outflow. H1 2026 cash flow was helped by lower receivables.\n\nAgainst the base scenario: its 10 percent EBIT margin sits above the printed H1 2026 EBIT margin of 8.9 percent. Its 8 percent annual sales growth reproduces only over a longer period than the stated horizon. Its exit P/E of 15 has no printed anchor. The 15 percent margin of safety is a flat default, although the record's own drivers describe wide uncertainty. Net cash is excluded, but the Orifo earnout, the Albisabores acquisition and minority equity are not priced in any scenario.",
+      "model": "claude-haiku-5-5"
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-12-07",
+      "reason": "Checks and triggers are listed under monitoring."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "probability_rationale": "ASSUMPTION. Flat net sales per year from the FY2025 base: Defence volumes normalise after the Q4 2025 peak and public contract losses continue (Q2 2026 organic 11.8 percent; Sjukhus and Äldreomsorg -8.9 percent). EBIT margin 8 percent, below printed H1 2026 EBIT margin 8.9 percent and FY2025 10.4 percent. Net financial cost 0.5 percent of sales. Exit P/E 11. Dividend growth -10 percent a year.",
+      "horizon_years": 2.0670773442847366,
+      "inputs": {
+        "net_sales_m": 2545.2,
+        "ebit_margin": 0.08,
+        "net_financial_cost_m": 12.73,
+        "cumulative_dividends_per_share": 14.54
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 11.0,
+      "outputs": {
+        "eps": 11.653417372972905,
+        "value_pv": 122.8864451525274,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "probability_rationale": "ASSUMPTION. Net sales growth 8 percent per year: below printed H1 2026 organic growth of 13.8 percent and above zero, with conditional acquisitions not added separately. EBIT margin 10 percent, between printed H1 2026 EBIT margin 8.9 percent and FY2025 10.4 percent. Net financial cost 0.3 percent of sales. Exit P/E 15. Dividend growth 5 percent a year.",
+      "horizon_years": 2.0670773442847366,
+      "inputs": {
+        "net_sales_m": 3462.7,
+        "ebit_margin": 0.1,
+        "net_financial_cost_m": 10.39,
+        "cumulative_dividends_per_share": 18.299999999999997
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 15.0,
+      "outputs": {
+        "eps": 20.50516972032595,
+        "value_pv": 279.3469791827943,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "probability_rationale": "ASSUMPTION. Net sales growth 15 percent per year: organic growth near the H1 2026 level plus contract wins named in Q2 2026 (La Girafe, Västerås Stadshus, SVT) and the conditional Albisabores deal if completed. EBIT margin 12 percent, above printed FY2025 EBIT margin 10.4 percent and near printed FY2025 EBITA margin 11.7 percent. Net financial cost 0.2 percent of sales. Exit P/E 20. Dividend growth 10 percent a year.",
+      "horizon_years": 2.0670773442847366,
+      "inputs": {
+        "net_sales_m": 4451.5,
+        "ebit_margin": 0.12,
+        "net_financial_cost_m": 8.9,
+        "cumulative_dividends_per_share": 19.64
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 20.0,
+      "outputs": {
+        "eps": 32.06786813949272,
+        "value_pv": 565.2644343202664,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.08,
+    "weighted_value": 289.59231000120866,
+    "margin_of_safety": {
+      "value": 0.15,
+      "drivers": {
+        "uncertainty": "Wide scenario spread: Defence volumes and order timing, margin mix, unexplained provision and goodwill movements, and the missing Q3 2026 balance sheet. Net cash depends on the 2026-06-30 balance sheet.",
+        "irreversibility": "Loss of public-sector contracts and any goodwill impairment are hard to reverse. Orifo earnout and option mechanics are fixed by contract. The 2025 and 2026 reclassifications permanently change comparability of reported sales and EPS.",
+        "information_asymmetry": "Management knows the NSPA/MRE order pipeline, contract renewal status and the Orifo and Albisabores terms. Outsiders see quarterly aggregates and customer-group sales only."
+      },
+      "rationale": "Flat 15%, the default in config/valuation.yaml."
+    },
+    "decision_price": 246.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "e9923b9df4116f1db481f1449d031b4b7e6bc14b",
+      "xlsx_path": "companies/NREST/runs/2026-12-07/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage: incremental margin 10.0% / current EBIT margin 10.4% (% change in EBIT per 1% change in sales)",
+      "value": 0.9578544061302682,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "Operating leverage at the base exit-year margin: incremental margin 10.0% / 10.0%",
+      "value": 1.0,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at -10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 0.9533898305084746,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "gamma",
+      "definition": "Operating leverage at +10% sales from the current EBIT margin: incremental margin / EBIT margin after the sales change",
+      "value": 0.9615384615384617,
+      "unit": "x"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.010309336667857716,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at the incremental margin",
+      "value": 0.009381420040258659,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.10309336667857583,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.0938142004025837,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 289.59)",
+      "value": 296.0651560565689,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.0182948354056941,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [
+    {
+      "variable": "Defence and NATO procurement timing (NSPA MRE orders)",
+      "type": "political",
+      "treatment": "Not a binary in the base case; order timing is covered by the sales-growth and margin ranges in bear and bull. No separate event is modelled."
+    },
+    {
+      "variable": "Public-sector and municipal food-service procurement and re-tenders",
+      "type": "regulatory",
+      "treatment": "Treated as contract-loss variability inside the sales-growth and margin ranges; not a separate event."
+    },
+    {
+      "variable": "Raw material and energy prices",
+      "type": "commodity",
+      "treatment": "Company states costs are passed on through price adjustments (NREST-YE2025 p7); modelled through the EBIT margin range, not as a forced base-case shock."
+    },
+    {
+      "variable": "Orifo earnout and option mechanics, EBIT-linked",
+      "type": "legal",
+      "treatment": "Contract terms; payments after 2027 are a liability outside net debt. Not in scenario inputs; flagged for owner review."
+    },
+    {
+      "variable": "Currency (DKK, EUR, SEK translation and purchases in foreign currency)",
+      "type": "other",
+      "treatment": "Foreign operations in Finland and Denmark; FX effects are not separately printed. Not forced into the base case."
+    }
+  ],
+  "risks": [
+    "Defence concentration: Defence net sales 1 157 953 of 2 545 186 in FY2025; NSPA-linked MRE volumes vary by quarter (NREST-YE2025 p2-3).",
+    "Growth deceleration: organic growth 11.8% in Q2 2026 against 26.7% a year earlier (NREST-Q2-2026 p2).",
+    "Accounting reclassifications (revenue basis, finance costs and earnout revaluation moved to equity) reduce comparability of reported sales and EPS (NREST-YE2025 p7; NREST-Q2-2026 p2).",
+    "Debt-like items outside net debt: other provisions 124 491 and minority equity 115 580 (NREST-Q2-2026 p9); lease liabilities not separately printed.",
+    "Working-capital swings: receivables 266 190 at 2025-12-31 and 160 324 at 2026-06-30; inventory 193 220 (NREST-Q2-2026 p9).",
+    "Related-party property acquisition from a CEO-controlled vendor (NREST-YE2025 p6).",
+    "Public-sector contract losses and re-tenders (Sjukhus & Äldreomsorg -8.9% in Q2 2026, NREST-Q2-2026 p2).",
+    "Dilution: authority to issue up to 20 percent of shares (NREST-YE2025 p1) and 280 000 LTIP warrants at 22.90 SEK (NREST-Q2-2026 p7)."
+  ],
+  "facts": [
+    {
+      "name": "shares_diluted",
+      "value": 13005926.0,
+      "unit": "units",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 2
+    },
+    {
+      "name": "cash",
+      "value": 181013.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "interest_bearing_debt_credit_institutions_noncurrent",
+      "value": 50531.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "interest_bearing_debt_credit_institutions_current",
+      "value": 11910.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "interest_bearing_debt_other_current",
+      "value": 8602.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "dividend_per_share",
+      "value": 8.5,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 1
+    },
+    {
+      "name": "net_sales",
+      "value": 2545186.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 2
+    },
+    {
+      "name": "net_sales_restated",
+      "value": 2575561.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-Q2-2026",
+      "page": 2
+    },
+    {
+      "name": "operating_income",
+      "value": 265619.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 8
+    },
+    {
+      "name": "total_income",
+      "value": 2596358.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 8
+    },
+    {
+      "name": "profit_to_equity_holders",
+      "value": 196076.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 8
+    },
+    {
+      "name": "earnings_per_share",
+      "value": 15.51,
+      "currency": "SEK",
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 2
+    },
+    {
+      "name": "weighted_average_shares",
+      "value": 12641036.0,
+      "unit": "units",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 2
+    },
+    {
+      "name": "operating_cash_flow",
+      "value": 209505.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 10
+    },
+    {
+      "name": "operating_cash_flow_before_wc",
+      "value": 270263.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 10
+    },
+    {
+      "name": "tax_paid",
+      "value": -54014.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 10
+    },
+    {
+      "name": "net_debt",
+      "value": -109970.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 2
+    },
+    {
+      "name": "defence_net_sales",
+      "value": 1157953.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 2
+    },
+    {
+      "name": "other_provisions",
+      "value": 124491.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "equity_noncontrolling_interest",
+      "value": 115580.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "equity_parent",
+      "value": 228824.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "goodwill",
+      "value": 165278.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "2026-06-30",
+      "source_id": "NREST-Q2-2026",
+      "page": 9
+    },
+    {
+      "name": "net_sales_q2",
+      "value": 723289.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q2-2026",
+      "source_id": "NREST-Q2-2026",
+      "page": 8
+    },
+    {
+      "name": "operating_income_q2",
+      "value": 68836.0,
+      "currency": "SEK",
+      "unit": "thousands",
+      "period": "Q2-2026",
+      "source_id": "NREST-Q2-2026",
+      "page": 8
+    },
+    {
+      "name": "reclassified_finance_costs",
+      "value": 11.7,
+      "currency": "SEK",
+      "unit": "millions",
+      "period": "FY2025",
+      "source_id": "NREST-YE2025",
+      "page": 7
+    }
+  ],
+  "monitoring_checks": [
+    {
+      "metric": "organic_sales_growth",
+      "source_field": "NREST-Q2-2026 p2: Organisk tillväxt, % Kv 2 2026 = 11,8%",
+      "operator": ">=",
+      "threshold": 10.0,
+      "unit": "percent",
+      "period": "quarter",
+      "status": "open"
+    },
+    {
+      "metric": "ebita_margin",
+      "source_field": "NREST-Q2-2026 p2: EBITA-marginal, % Kv 2 2026 = 11,2%",
+      "operator": ">=",
+      "threshold": 10.0,
+      "unit": "percent",
+      "period": "quarter",
+      "status": "open"
+    },
+    {
+      "metric": "net_debt",
+      "source_field": "NREST-Q2-2026 p2: Räntebärande nettoskuld 2026-06-30 = -109 970",
+      "operator": "<",
+      "threshold": 0.0,
+      "unit": "SEK thousands",
+      "period": "quarter",
+      "status": "open"
+    },
+    {
+      "metric": "operating_cash_flow",
+      "source_field": "NREST-YE2025 p10: Kassaflöde från den löpande verksamheten FY2025 = 209 505",
+      "operator": ">=",
+      "threshold": 0.0,
+      "unit": "SEK thousands",
+      "period": "year",
+      "status": "open"
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Growth broadens beyond Defence",
+      "confirms": "Q2 2026: Företag +39.5 percent and Resa +37.3 percent (NREST-Q2-2026 p2)",
+      "contradicts": "Defence growth slowed to +11.0 percent in Q2 2026 from +114.1 percent in Q4 2025 (NREST-Q2-2026 p2; NREST-YE2025 p2)",
+      "status": "open"
+    },
+    {
+      "check": "Margin holds as volume grows",
+      "confirms": "Q2 2026 EBITA margin 11.2 percent vs 10.8 percent (NREST-Q2-2026 p1)",
+      "contradicts": "H1 2026 EBIT margin 8.9 percent vs 9.1 percent a year earlier (NREST-Q2-2026 p2)",
+      "status": "open"
+    },
+    {
+      "check": "Management language on outlook",
+      "confirms": "Report says the group is in line with its financial targets in the medium term (NREST-Q2-2026 p3)",
+      "contradicts": "No numeric targets printed and FY2025 sales restated in 2026 (NREST-Q2-2026 p2)",
+      "status": "open"
+    },
+    {
+      "check": "Cash backs earnings",
+      "confirms": "H1 2026 operating cash flow 175 948 (NREST-Q2-2026 p10)",
+      "contradicts": "FY2025 operating cash flow 209 505 below EBIT 265 619 (NREST-YE2025 p8, p10)",
+      "status": "open"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "report",
+      "date": "2027-02-24"
+    },
+    {
+      "type": "rerun",
+      "date": "2027-02-24"
+    },
+    {
+      "type": "price_below",
+      "value": 246.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "BORSDATA-PRICE",
+      "type": "borsdata_api",
+      "title": "Börsdata daily price, Nordrest, close 2026-12-04",
+      "retrieved": "2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "FULL-RUN-2026-12-07",
+      "type": "other",
+      "title": "Nordrest full run (claude-haiku-5-5, full-run-v1), 2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "BORSDATA-REPORTS",
+      "type": "borsdata_api",
+      "title": "Börsdata fiscal years, Nordrest, after corrections",
+      "retrieved": "2026-12-07",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "NREST-YE2025",
+      "type": "company_pdf",
+      "title": "Nordrest Holding AB Bokslutskommuniké 2025",
+      "url": "https://storage.mfn.se/31126d2a-c404-44c9-aea6-2fc76ecf310d/bokslutskommunike-2025-nordrest-holding-ab.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "4c4bb45f734bfec2a7d895599fc74e2ebf4ed757dc4d1f95477942f4787c0be1",
+      "ai_generated_suspect": false
+    },
+    {
+      "source_id": "NREST-Q2-2026",
+      "type": "company_pdf",
+      "title": "Nordrest Holding AB Delårsrapport januari-juni 2026",
+      "url": "https://storage.mfn.se/a7f75966-225a-4499-9ac8-8a0c1f03aecf/delarsrapport-q2-2026-nordrest-holding-ab.pdf",
+      "retrieved": "2026-11-25",
+      "sha256": "e5d15d32c9fe432708b0c13c5e145b645f87d9a3dbfcd57bc171c3d2bfb3b206",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "The price is SEK 270 at the 2026-12-04 close.",
+      "tag": "FACT",
+      "source_ids": [
+        "BORSDATA-PRICE"
+      ]
+    },
+    {
+      "text": "Organic growth was 11.8% in Q2 2026 (Q2 2025: 26.7%) and 13.8% for H1 2026 (H1 2025: 17.9%).",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "Q4 2025 net sales rose 53.1%, of which organic 43.0%. The Defence customer group rose 114.1% in Q4 2025, with about 91 percentage points organic.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 3
+    },
+    {
+      "text": "The Defence customer group had net sales of 1 157 953 (thousands SEK) in FY2025 out of total net sales of 2 545 186.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 2
+    },
+    {
+      "text": "From Q2 2026 some income previously shown in other operating income is shown in net sales. Comparatives were restated; FY2025 net sales shown as 2 575 561.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "Finance costs of 8.8 MSEK (2024) and 11.7 MSEK (2025) were reclassified; transactions with minority owners, interest effects and earnout revaluation are now booked against equity. The report says EBITA, cash flow and the net equity effect are unaffected.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 7
+    },
+    {
+      "text": "The group acquired all shares of Nordrest Realestate Varberg AB (formerly TD Fastighet AB) from a vendor controlled by the CEO. It was approved at an extraordinary general meeting on 19 December 2025 on market terms.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 6
+    },
+    {
+      "text": "An extraordinary general meeting on 19 December 2025 authorised the board to issue securities for up to 20 percent of the shares.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 1
+    },
+    {
+      "text": "LTIP 2022/2027 has 280 000 warrants at 1:1, subscription price 22.90 SEK, ending 2027-03-31.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 7
+    },
+    {
+      "text": "Orifo: 40 percent acquired in May 2025 for a fixed price of 40 MDKK plus an earnout (40 percent of 4.5x average EBIT over 20 MDKK in 2025-2027) paid after 2027. Provision 16.8 MDKK at 30 June 2025. Options for a further 40 percent and the final 20 percent.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 13
+    },
+    {
+      "text": "The group signed a conditional agreement to acquire 51 percent of Albisabores, with 2025 sales of about 6.5 MEUR.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 1
+    },
+    {
+      "text": "The AGM on 12 May 2026 approved a dividend of 8.50 SEK per share for 2025; dividends paid in H1 2026 were -108 170 (thousands SEK).",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 10
+    },
+    {
+      "text": "Sjukhus and Äldreomsorg fell 8.9% in Q2 2026. The CEO comment says the group takes over operations at Universitetssjukhuset i Linköping in September. The explanation of the fall is cut in the extracted text.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 3
+    },
+    {
+      "text": "Shares are listed on Nasdaq First North Growth Market; the report footnote states the listing date as 23 May 2024, so the public financial history in the supplied reports is short.",
+      "tag": "FACT",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 14
+    },
+    {
+      "text": "Basic outstanding shares were 12 725 926 and diluted outstanding shares 13 005 926 at 2026-06-30. The gap of 280 000 matches the LTIP warrant count printed on page 7.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 2
+    },
+    {
+      "text": "The Q4 2025 peak and the Q2 2026 slowdown suggest FY2025 is not a safe run-rate for sales; the record does not establish the pattern of Defence orders.",
+      "tag": "INFERENCE",
+      "source_ids": []
+    },
+    {
+      "text": "FY2025 operating cash flow of 209 505 was below EBIT of 265 619 after a working-capital outflow of -60 758 and tax paid of -54 014. H1 2026 operating cash flow recovered to 175 948 with lower receivables.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "NREST-YE2025"
+      ],
+      "page": 10
+    },
+    {
+      "text": "Composition of other provisions (124 491 at 2026-06-30) is not printed; whether it includes the Orifo earnout is unknown.",
+      "tag": "UNKNOWN",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 9
+    },
+    {
+      "text": "The Q3 2026 interim report (scheduled 2026-11-12 per the Q2 calendar) was not supplied; the latest balance sheet in the record is 2026-06-30.",
+      "tag": "UNKNOWN",
+      "source_ids": [
+        "NREST-Q2-2026"
+      ],
+      "page": 17
+    },
+    {
+      "text": "Scenario inputs and probabilities are judgments by the analyst; no source states them.",
+      "tag": "ASSUMPTION",
+      "source_ids": []
+    },
+    {
+      "text": "Owner decision: whether to act at the current market price after reading the model decision price and the bear, base and bull spread. The record offers no view on this.",
+      "tag": "ASSUMPTION",
+      "source_ids": []
+    },
+    {
+      "text": "Net cash: not added. Leave out: cash is partly committed to the Orifo earnout (provision payable after 2027), the conditional 51 percent Albisabores acquisition and the Varberg property build-out (NREST-Q2-2026 p1, p5, p13); management presents net cash as funding for acquisitions (NREST-YE2025 p3).",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "FULL-RUN-2026-12-07"
+      ]
+    },
+    {
+      "text": "Scenario growth, margins, multiples, dividends and probabilities are the model's estimates.",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "FULL-RUN-2026-12-07"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Q3 2026 interim report (due 2026-11-12) not located; latest balance sheet is 2026-06-30.",
+      "how_to_find_out": "Obtain the Q3 2026 report from the company or MFN and update balance sheet facts."
+    },
+    {
+      "text": "Composition of other provisions 124 491: Orifo earnout share and other items are not split.",
+      "how_to_find_out": "Read the provisions note in the 2025 annual report and the Q3 2026 report."
+    },
+    {
+      "text": "Lease liabilities are not separately printed and are excluded from net debt.",
+      "how_to_find_out": "Read the lease note in the 2025 annual report."
+    },
+    {
+      "text": "Customer or restricted cash (customer_cash) is not printed.",
+      "how_to_find_out": "Read the cash note in the 2025 annual report and the Q3 2026 report."
+    },
+    {
+      "text": "Ownership and option terms behind minority equity 115 580 (Orifo and other subsidiaries) are not fully explained; the report says Orifo is consolidated at 100 percent while only 40 percent was acquired.",
+      "how_to_find_out": "Read the group structure and subsidiary notes in the 2025 annual report."
+    },
+    {
+      "text": "Goodwill fell from 185 785 (2025-12-31) to 165 278 (2026-06-30) with no explanation printed.",
+      "how_to_find_out": "Read the Q3 2026 report and the 2025 annual report goodwill and currency notes."
+    },
+    {
+      "text": "Public financial history before 2024 is not in the supplied documents; the company listed on 23 May 2024.",
+      "how_to_find_out": "Read the listing prospectus and the 2024 annual report."
+    },
+    {
+      "text": "Albisabores purchase price, closing conditions and timing are not printed.",
+      "how_to_find_out": "Read the company announcement on the conditional acquisition."
+    },
+    {
+      "text": "Financial targets referred to in the reports (finansiella mål) are not printed in the supplied pages.",
+      "how_to_find_out": "Read the company website and the 2025 annual report."
+    },
+    {
+      "text": "EPS effect of moving finance costs and earnout revaluation to equity is not quantified beyond the 11.7 MSEK figure; NSPA/MRE contract terms and duration are not printed.",
+      "how_to_find_out": "Use restated quarterly data and the 2025 annual report; read the Defence contract disclosures."
+    }
+  ],
+  "validation": {
+    "status": "warn",
+    "failed_checks": []
+  },
+  "red_team": {
+    "model": "claude-haiku-5-5",
+    "fresh_context": true,
+    "strongest_case": "Against the business: organic growth was 11.8 percent in Q2 2026, down from 26.7 percent a year earlier. FY2025 was lifted by a Defence peak in Q4 2025 (Defence up 114.1 percent, about 91 points organic) tied to NSPA order timing that the company says varies between quarters. Defence is the largest customer group at 1 157 953 of 2 545 186. EBIT margin fell year to date (9.1 to 8.9), the public-sector group Sjukhus and Äldreomsorg fell 8.9 percent in Q2, and FY2025 operating cash flow was below EBIT after a working-capital outflow. H1 2026 cash flow was helped by lower receivables.\n\nAgainst the base scenario: its 10 percent EBIT margin sits above the printed H1 2026 EBIT margin of 8.9 percent. Its 8 percent annual sales growth reproduces only over a longer period than the stated horizon. Its exit P/E of 15 has no printed anchor. The 15 percent margin of safety is a flat default, although the record's own drivers describe wide uncertainty. Net cash is excluded, but the Orifo earnout, the Albisabores acquisition and minority equity are not priced in any scenario.",
+    "changes_made": "None. The scenarios are as they were before this review.",
+    "backend": "cli",
+    "prompt_version": "red-team-v1",
+    "run_date": "2026-12-07",
+    "challenges": [
+      {
+        "text": "Scenario sales and dividends use different periods. Base and bull exit sales (3462.7 and 4451.5) equal the FY2025 base of 2545.2 compounded at 8 and 15 percent only over a period longer than horizon_years. Cumulative dividends (18.3 base, 19.64 bull, 14.54 bear) reproduce from the 8.50 dividend at the stated growth rates over a shorter period. The record states growth per year but not the number of compounding periods. If sales run only to the exit date, base and bull sales and EPS are overstated.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The base year mixes bases. The record uses FY2025 net sales of 2545.2 and a 10.4 percent EBIT margin from the year-end report. NREST-Q2-2026 p2 prints FY2025 net sales restated to 2 575 561, an EBIT margin of 10.3 and an EBITA margin of 11.6. The restatement moved some other operating income into net sales. The bull's EBITA reference of 11.7 is the superseded year-end figure.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The dividend claim misreads the cash-flow statement. The figure of -108 170 for H1 2026 dividends paid matches the Q2 quarter cash line. The H1 cash line is -124 896. The equity statement on the same page shows -108 170 for the parent and -16 726 for minority owners, a total of -124 896. Cash paid to minority owners is outside the record's narrative and matters for the net cash used in step 5.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026"
+        ],
+        "page": 10
+      },
+      {
+        "text": "Measures are mixed. Valuation uses EBIT margin, which is after amortisation of acquired intangibles. The bull's 12 percent EBIT margin is justified against the FY2025 EBITA margin of 11.7, a different measure. H1 2026 EBITA margin rose (10.0 to 10.6) while EBIT margin fell (9.1 to 8.9) as amortisation rose. A falling EBIT margin on higher sales means the incremental EBIT margin was below the prior-year margin, which is below the 10 percent incremental margin the model assumes. The monitoring check also uses EBITA margin, not EBIT.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Unpriced items. The 2025 restatement moved earnout revaluation and minority-related interest to equity, so future Orifo earnout changes will not reach reported EPS. The Orifo earnout (40 percent of 4.5x average EBIT over 20 MDKK, payable after 2027) and the option for a further 40 percent sit outside net debt. The bull includes conditional Albisabores sales within 15 percent growth, but its purchase price is not printed. The record does not say whether scenario EPS deducts the minority share of consolidated profit.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 13
+      },
+      {
+        "text": "The bear is harsh on dividends and partly on sales, though its margin is a fair test. The 2025 dividend of 8.50 SEK was raised from the prior year (NREST-YE2025 p1), yet the bear assumes dividend growth of -10 percent a year. Defence net sales rose 28.0 percent in H1 2026 (NREST-Q2-2026 p2), while Defence growth in Q2 was 11.0 percent. The bear's flat sales are not reconciled with H1 2026 group growth of 22.8 percent. Its 8 percent EBIT margin is close to the printed H1 2026 figure of 8.9 percent.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Several cited pages do not support the claims as worded. NREST-Q2-2026 p1 prints group EBITA margins of 11.2 and 10.6; it does not state the 10 to 12 percent contract foodservice margin cited in step 3. The claim that H1 EBITA rose on volume with a kept margin cites p5, which is not in the input; the kept-margin wording on p3 refers to the quarter, while H1 margin rose. The Varberg property build-out cited to p1, p5 and p13 is not on p1 or p13; the acquisition is on NREST-YE2025 p6. The Sjukhus decline is linked to contract losses, but its explanation is cut off on p3.",
+        "tag": "FACT",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "NREST-YE2025"
+        ],
+        "page": 1
+      },
+      {
+        "text": "The record's own calendar places the Q3 2026 report on 2026-11-12, before the 2026-12-07 analysis date, yet the valuation uses the 2026-06-30 balance sheet for net cash, provisions and goodwill. Whether Q3 was published is UNKNOWN; if it was, the net cash and EBIT base may be stale. The price of 270 (BORSDATA-PRICE) and the FULL-RUN net-cash rule have no saved extract in the input, so neither can be checked here. FULL-RUN is an earlier model run, not an independent document.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "NREST-Q2-2026",
+          "BORSDATA-PRICE",
+          "FULL-RUN-2026-12-07"
+        ],
+        "page": 17
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base exit P/E of 15 (bear 11, bull 20), applied to exit-year EPS, is a fair multiple to pay for the company at exit.",
+      "why_weak": "The record prints no historical trading multiple, no peer multiple, and no multiple implied by the SEK 270 price. The exit multiple scales every scenario's value, and the base carries the largest weight. The EPS it is applied to also depends on basis choices the record does not state: minority share, earnout revaluation after reclassification, and the financial cost basis.",
+      "how_to_test": "Pull the company's historical trading P/E range from the BORSDATA-REPORTS series and compute the multiple implied by the price. Rerun the valuation at exit multiples across that range and confirm the EPS basis against the restated FY2025 statements."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "base",
+        "bull"
+      ],
+      "reasoning": "Base and bull exit sales appear to compound over a longer period than horizon_years, which overstates EPS in both. The bull stacks sales, margin and multiple upside and carries acquisition revenue without its cost. The bear is harsh on dividend growth and flat sales, but its margin is close to the printed H1 2026 level. Weight should move from base and bull toward bear until the sales path and EPS basis are corrected."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Organic growth below the monitoring level of 10 percent and EBIT margin below the bear input of 8 percent in the same reported period, with Defence net sales down year on year.",
+        "where_to_see_it": "Quarterly key-figure table (NREST-Q2-2026 p2 layout) and Kundgrupper table in the next quarterly report; calendar on NREST-Q2-2026 p17."
+      },
+      {
+        "criterion": "Defence net sales fall year on year and the company attributes the fall to lost or delayed NSPA-linked orders.",
+        "where_to_see_it": "Kundgrupper table (NREST-Q2-2026 p2) and CEO comment (NREST-Q2-2026 p3); MRE order timing on NREST-YE2025 p3."
+      },
+      {
+        "criterion": "Full-year operating cash flow falls below EBIT again while receivables rise.",
+        "where_to_see_it": "Cash-flow statement and working-capital line (NREST-YE2025 p10 layout), and the next year-end report."
+      },
+      {
+        "criterion": "Goodwill or other intangibles written down, or a further unexplained fall in goodwill from the 2026-06-30 level.",
+        "where_to_see_it": "Balance sheet (NREST-Q2-2026 p9) and the next quarterly or year-end report."
+      },
+      {
+        "criterion": "Diluted outstanding shares rise above 13 005 926 through issues under the 20 percent authority or exercise of LTIP warrants.",
+        "where_to_see_it": "Key-figure table (NREST-Q2-2026 p2, diluted shares); authority on NREST-YE2025 p1; warrant terms on NREST-Q2-2026 p7."
+      }
+    ],
+    "numbers_not_in_input": [
+      "11.6",
+      "10.6",
+      "22.8"
+    ]
+  },
+  "run_meta": {
+    "models": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "decision": {
+    "question_for_owner": "Step 9 stopped: decision price SEK 246.00 against SEK 270.00 on 2026-12-04. Decide whether Nordrest goes on the watchlist with a price trigger and a rerun after the report on 2027-02-24."
+  }
+}

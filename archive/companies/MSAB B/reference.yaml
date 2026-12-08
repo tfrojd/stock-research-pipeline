@@ -1,0 +1,41 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: MSAB B
+borsdata_ins_id: 251
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: MSAB-YE2025
+    type: company_pdf
+    title: Micro Systemation AB (MSAB) Bokslutskommuniké 2025
+    url: https://mb.cision.com/Main/20675/4298028/3899018.pdf
+    retrieved: 2026-11-25
+    sha256: 659934356e9fe11fb1b59f5c9422f7f314575a1a75199cc525bf79eeeff1ec48
+  - source_id: MSAB-Q3-2026
+    type: company_pdf
+    title: Micro Systemation AB (MSAB) Interim report Q3 2026
+    url: https://storage.mfn.se/05d01c76-4b03-4004-9da9-3cdffb31f8ce/eng-msab-q3-2026.pdf
+    retrieved: 2026-11-25
+    sha256: 94897009df92c3bc7b279b2816453b4a08bff69876a059f6283450654b751121
+facts:
+  - {name: earnings_per_share, period: FY2025, value: 2.66, currency: SEK, unit: units, source_id: MSAB-YE2025, page: 7, note: "före/efter utspädning; the Q3 2026 report p7 prints basic 2.66, diluted 2.63 for full-year 2025"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 49.2, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 7}
+  - {name: revenues, period: FY2025, value: 461.8, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 7}
+  - {name: operating_income, period: FY2025, value: 67.8, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 7}
+  - {name: cash_and_equivalents, period: FY2025, value: 159.5, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 8}
+  - {name: lease_liabilities_noncurrent, period: FY2025, value: 14.8, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 8}
+  - {name: lease_liabilities_current, period: FY2025, value: 1.4, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 8}
+  - {name: earnings_per_share, period: Q4-2025, value: 1.69, currency: SEK, unit: units, source_id: MSAB-YE2025, page: 7}
+  - {name: profit_to_equity_holders, period: Q4-2025, value: 31.2, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 7}
+  - {name: revenues, period: Q4-2025, value: 140.6, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 7}
+  - {name: operating_income, period: Q4-2025, value: 40.6, currency: SEK, unit: millions, source_id: MSAB-YE2025, page: 7}
+  - {name: earnings_per_share, period: Q3-2026, value: 3.05, currency: SEK, unit: units, source_id: MSAB-Q3-2026, page: 7, note: "before dilution; diluted 2.96"}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 56.3, currency: SEK, unit: millions, source_id: MSAB-Q3-2026, page: 7}
+  - {name: revenues, period: Q3-2026, value: 175.0, currency: SEK, unit: millions, source_id: MSAB-Q3-2026, page: 7}
+  - {name: operating_income, period: Q3-2026, value: 72.0, currency: SEK, unit: millions, source_id: MSAB-Q3-2026, page: 7}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 146.9, currency: SEK, unit: millions, source_id: MSAB-Q3-2026, page: 8}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 61.3, currency: SEK, unit: millions, source_id: MSAB-Q3-2026, page: 8}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 9.1, currency: SEK, unit: millions, source_id: MSAB-Q3-2026, page: 8}
+unknowns:
+  - {fact: weighted_average_shares, period: all, note: "not printed in either report (only used in the EPS definition)"}
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "no borrowings line printed; only lease liabilities"}

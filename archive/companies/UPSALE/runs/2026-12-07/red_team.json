@@ -1,0 +1,122 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-haiku-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "ca8f81d9e47dcba77c5c87e8e3602a610e3e884bc1f8262d6d3104d598829b71",
+  "prompt_sha256": "72823b63bc6d15ab943164114a49243a4d72de0dbf7f563f4d15e1e36b2e15f6",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "UPSALE-2026-12-07",
+    "strongest_case": "Against the business: recurring growth is slowing. TTM ARR growth is 4.7% at Q3 2026 against 7.8% for 2025, and the Q3 ARR change of 578 KSEK compares with 1,047 KSEK a year earlier. Reported net sales growth of 10.9% rests on a mixed base: 1.6 MSEK of non-recurring partner income, services, a subscription share that fell to 92.4% from 95.9%, and Aira in the comparatives. Margin gains are partly seasonal (management's own word), are helped by capitalised development booked as income, and may be tied to the Aira deconsolidation. The proposed dividend of 0.75 SEK is below the 1.50 SEK prior-year figure, and FY2025 cash paid exceeded net income. Against the base scenario: it needs an exit EBIT margin of 0.20 against a printed 18.6%, sales growth of 0.04 a year on an unresolved sales base, and flat dividends. Management's expected acceleration is not visible. The weighted value of 21.61 is below the 25.4 price. Counter-case: Q3 is seasonally weak for ARR, ARR is above the prior-year figure, cash of 36,371 KSEK carries no borrowings, and the bear's sales decline sits oddly with positive ARR growth.",
+    "challenges": [
+      {
+        "text": "The record says model input history carries 2025 revenue of 169.39 MSEK. That equals total operating income of 169,390 KSEK, not net sales of 152,031 KSEK (UPSALE-YE2025 p8). The record says a sourced correction is needed before the sales base is used, but it does not show which base feeds the exit net_sales_m values of 140.2, 177.9 and 222.6. Those values cannot be traced to a stated base from the input, so the sales driver may sit on an unverified base.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025"
+        ],
+        "page": 8
+      },
+      {
+        "text": "Two monitoring checks already read below their limit on the latest printed figures: ARR growth TTM 4.7% against a limit of 5.0, and Q3 subscription share 92.4% against 93.0. Both are marked 'open' because they test annual periods, yet step 12 is marked pass. The CEO letter prints 'ARR-growth was 5% year over year' (Q3 p2), so the TTM check depends on rounding the record does not discuss. Several cited pages (Q3 p1, p9, p13, p16; YE p4, p9) are not in the input, so those claims cannot be checked.",
+        "tag": "FACT",
+        "source_ids": [
+          "UPSALE-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The margin rationale says headcount fell 'from 69 to 48' and cites YE p6. YE p6 prints 67 (70) at year-end 2025; 69 is the 30 September 2025 comparative in Q3 p4. Whether the 48 excludes Aira staff after the 22 May 2026 distribution is UNKNOWN in the input. The base EBIT margin of 0.20 is justified mainly by this fall, and it sits above the printed FY2025 margin of 18.6% (YE p12). The cost cause is weaker than the record states.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025",
+          "UPSALE-Q3-2026"
+        ],
+        "page": 6
+      },
+      {
+        "text": "The record sets 25,258 KSEK, labelled FY2025 dividend paid, against FY2025 net income of 22,455 KSEK. The same 25,258 appears in the Jan-Dec 2024 column (YE p11), when net income was 18,481 (YE p8). Which fiscal year each payment relates to is UNKNOWN in the input, so the test compares 2025 cash with 2025 profit. The proposed 0.75 SEK is below the 1.50 SEK prior-year figure cited to YE p4, which is not in the input. The base keeps dividends flat at 0.75. Jan-Sep 2026 shows 17,229 KSEK paid (Q3 p10), 23,144 KSEK in equity (Q3 p9, not in input) and a parent dividend of 26,513 KSEK (Q3 p14), unreconciled.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025",
+          "UPSALE-Q3-2026"
+        ],
+        "page": 11
+      },
+      {
+        "text": "The record treats the 10.9% Q3 net sales growth as contradicted by Aira in the comparatives but never states the direction of the bias. Aira is in the Jul-Sep 2025 comparative and out of Jul-Sep 2026 (Q3 p4). The sign of the distortion depends on Aira revenue, which is UNKNOWN. The record's own step-1 gate says FY2025 EPS includes Aira, so the monitoring limit on FY2026 net sales will move with the deconsolidation, not only with operations. The CEO letter makes EBITDAC the primary metric for 2027 (Q3 p2); the record cites p6 for that, which is a citation error, and no definition is printed.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-YE2025"
+        ],
+        "page": 4
+      },
+      {
+        "text": "Capitalised development of 17,057 KSEK is booked as operating income inside EBIT of 28,223 KSEK, and the spend sits in investing cash flow (YE p8, p11). Capitalising more therefore lifts both reported EBIT and operating cash flow. The monitoring pair (operating cash flow at least 35,205 KSEK; capitalised development at most 17,057 KSEK) can be met by capitalising more. The record flags Jan-Sep 2025 (8,202 vs 12,184 KSEK, Q3 p7, p10) as unexplained, but FY2024 also differs: 7,128 KSEK in the income statement vs 8,612 KSEK in investing (YE p8, p11). The mismatch is not a one-off.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-YE2025",
+          "UPSALE-Q3-2026"
+        ],
+        "page": 8
+      },
+      {
+        "text": "Net sales growth (10.8% in Q4 2025, YE p3; 10.9% in Q3 2026, Q3 p4 and p11) runs ahead of TTM ARR growth of 4.7%. Subscription share fell from 95.9% to 92.4% (Q3 p11). The year-end letter says services revenue contributed meaningfully in Q4 (YE p3), and Q3 includes 1.6 MSEK of non-recurring partner income (Q3 p2). The base's 0.04 sales growth sits between the two measures, so it leans on the more flattering one. ARR was 154,593 KSEK at 30 Sep 2026 against 153,009 at year-end 2025, and Q4 2025 supplied 5,291 of the 11,127 KSEK FY2025 ARR change. Counterpoint: management says Q3 is the slowest quarter for ARR (Q3 p2).",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026",
+          "UPSALE-YE2025"
+        ],
+        "page": 11
+      },
+      {
+        "text": "The bull's 18 exit P/E is justified by 're-accelerating ARR', which the input does not show: TTM ARR growth is 4.7% and the Q3 ARR change of 578 KSEK is below 1,047 KSEK a year earlier (Q3 p11). Per-share values use 16,838,375 shares (Q3 p7) and ignore four outstanding warrant programmes, which show no dilutive effect only because subscription prices exceed the average share price (Q3 p5); that dilution would rise in the bull case. Net cash of 36,371 KSEK, printed by the company (Q3 p11), is excluded on an unprinted customer-cash argument, which lowers value. The vega sensitivity shows that moving weight into the tails raises weighted value, so the bull's size matters.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "UPSALE-Q3-2026"
+        ],
+        "page": 5
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base-case exit EBIT margin of 0.20 is sustained on a sales base that is not yet verified and after the Aira distribution.",
+      "why_weak": "It sits above the printed FY2025 margin of 18.6% (YE p12) and below the Q3 2026 margin of 38.7%, which management calls seasonal (Q3 p2). Its main support is a headcount fall that the record dates to the wrong report and whose cause may be the Aira distribution. Capitalised development lifts EBIT by an amount the base does not separate, and the sales base is unresolved. This margin feeds EPS in all three scenarios.",
+      "how_to_test": "Bridge FY2025 EBIT to the 2026 run-rate, showing capitalised development, Aira and the 1.6 MSEK partner income separately. Ask the company (IR contact, Q3 p5) whether the 48 employees exclude Aira staff. Check the sensitivity units: values are labelled '% per step' and no exit-multiple sensitivity is printed."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "base",
+        "bull"
+      ],
+      "reasoning": "Base: margin 0.20 is above the printed FY2025 18.6% and rests on a headcount fall whose reference year is wrong and whose cause may be the Aira distribution; dividends are flat despite the cut already proposed. Bull: the 18 exit P/E is tied to re-accelerating ARR, which the input does not show (4.7% TTM, Q3 ARR change below prior year). Bear is not soft: a 0.12 margin against 18.6% and a shrinking sales path are real downside, so it stays. Its sales decline sits oddly with positive ARR, so it may be harsh on sales, but the input does not show it is overstated. Shift weight from base and bull toward bear; the size is for the owner."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Year-end 2026 report shows ARR growth below the 5.0 monitoring limit and a Q4 2026 ARR change at or below the Q4 2025 change of 5,291 KSEK, contradicting the year-end letter's acceleration claim.",
+        "where_to_see_it": "Year-end report 2026 (due 17 February 2027, Q3 p5), KPI summary ARR lines, same layout as YE p12."
+      },
+      {
+        "criterion": "Proposed FY2026 dividend below 0.75 SEK per share, or no dividend proposed.",
+        "where_to_see_it": "Year-end report 2026, proposed appropriation of profit (layout of YE p6) and financing cash flow lines (layout of YE p11)."
+      },
+      {
+        "criterion": "Full-year 2026 subscription revenue share printed below the 93.0 monitoring limit, showing the Q3 2026 reading of 92.4% is not seasonal.",
+        "where_to_see_it": "Year-end report 2026 KPI summary (layout of YE p12); Q3 2026 reading on Q3 p11."
+      },
+      {
+        "criterion": "A company answer on Aira revenue shows net sales excluding Aira growing at or below the 4.7% TTM ARR growth, so the 10.9% reported growth is not the recurring trend.",
+        "where_to_see_it": "Aira periods in Q3 p4; IR contact on Q3 p5; distribution circular (source not in input)."
+      },
+      {
+        "criterion": "Year-end 2026 EBIT margin, with capitalised development shown separately, falls below the base exit margin of 0.20 once Aira is out for the full year.",
+        "where_to_see_it": "Year-end report 2026 income statement (layout of YE p8) and EBIT margin line in the KPI summary (layout of YE p12)."
+      }
+    ]
+  }
+}

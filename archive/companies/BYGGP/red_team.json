@@ -1,0 +1,123 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "1d823390ea75cda5db4a290b4dedb72365612cc76358dd23753904be87e4a7ad",
+  "prompt_sha256": "788b5c14092f5bf3e2f856791394c1db054ba1ceb21a69ea07777545d6e634e1",
+  "numbers_not_in_input": [
+    "4.6"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "BYGGP-2026-12-01",
+    "strongest_case": "Earnings are at a record on a thin margin, and the base case treats that level as normal. Group EBITA margin of 4.4% in Q3 2026 is the highest so far, according to the CEO. Profit leans on one segment: ByggPartner earned 5.2%, against 3.7% at Åhlin & Ekeroth and 1.7% at Flodéns. The reports link ByggPartner's growth to data centre construction in Dalarna, and the year-end report names one customer, EcoDataCenter. The record never mentions this. If that work slows, the best-margin volume shrinks while the group starts many large projects in its weaker segments, with margins nobody outside can see. Cash flatters the picture too: operating cash flow over twelve months was 551 Mkr against EBITA of 242 Mkr, and the CEO says cash flow in contracting swings sharply between quarters. A slowdown could therefore hit volume, margin and net cash together. The base case still applies a P/E of 10.0, above today's roughly 9 times trailing earnings, plus much higher dividends. Base value is only slightly above the price even with those supports, so a small margin miss removes the case.",
+    "challenges": [
+      {
+        "text": "The record omits dependence on data centre work. The year-end report says expanding data centre production for EcoDataCenter contributes strongly to ByggPartner's growth, and the Q3 2026 report (page 2) says data centre building in Dalarna continues at a high level. This is the segment with the highest margin, and the bull case cites its 5.2%. Neither the risk list, the unknowns nor the monitoring checks cover customer or sector concentration.",
+        "tag": "FACT",
+        "source_ids": [
+          "BYGGP-YE2025",
+          "BYGGP-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The record calls the order book a fixed-price risk in the risk list, the bear rationale and gate step 2, but no supplied page gives the contract mix. The year-end report says the group prioritises partnering contracts (samverkansentreprenader) with early customer involvement. That could mean less pricing risk than the record assumes, though partnering does not by itself rule out a fixed or target price. The fixed-price label should be an assumption until the mix is known.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BYGGP-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The operating losses in 2022 and 2023 anchor the bear case, the margin of safety and gate step 5, but they are not among the facts and no supplied page shows them. The supplied income statements cover 2024 onwards. The size and cause of the losses, and which segment they came from, cannot be checked here. Without that, a repeat cannot be given a well-founded probability.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "BYGGP-YE2025"
+        ],
+        "page": 13
+      },
+      {
+        "text": "The bear case does not match its own story. Its rationale cites a repeat of years with operating losses, yet it uses a positive EBIT margin of 1.5% in the exit year, a P/E of 9.0 and a dividend. It also keeps the same -5.0 net financial cost as the base and bull cases, which the model treats as income. If projects fail and advances unwind, that income should shrink or reverse. The bear inputs describe a weak year, not project failure, and should move lower if that is the intended scenario.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BYGGP-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "Volume may be too cautious in the base and bull cases. Order intake over twelve months was 8 560 Mkr, above the exit-year sales of both the base case (7000) and the bull case (7800). The order book is 7 241 Mkr, with a further 3.5bn or so in phase 1 work. The counterpoint is that phase 1 volume was about 5bn at year-end 2025, so the early pipeline has shrunk as projects converted. The record uses neither phase 1 figure, though they are the best lead indicator of order intake on the supplied pages.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BYGGP-Q3-2026",
+          "BYGGP-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The base case relies on a higher multiple and higher dividends without evidence. It exits at a P/E of 10.0 while gate step 1 puts the price at about 9 times trailing earnings, and the record has no peer or historical multiples. Cumulative dividends of 2.7 per share in a horizon of about two years compare with 0.75 for FY2025, and no payout policy is cited. On the other side, a pure P/E exit gives no separate credit for net cash of 336 Mkr. The record should state how much of that cash is surplus rather than leave it implicit.",
+        "tag": "ASSUMPTION",
+        "source_ids": [
+          "BYGGP-RUN-2026-12-01",
+          "BYGGP-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The housing emphasis looks misplaced. The risk list, the bear case and the bull case all turn on residential building, but the Q3 2026 report names public-sector properties and industry as the largest market categories. Housing appears as a somewhat improved market with just over 500 new-build apartments in the order book. Municipal budgets and industrial investment, including data centres, look like the more relevant demand drivers, and the record tracks neither.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "BYGGP-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The bull rationale that all three segments keep improving leaves out context. The Q3 2026 report says Åhlin & Ekeroth reached 3.7% after two quarters of somewhat lower profitability, and the year-end report shows 4.0% for Q4 2025. Flodéns is at 1.7%, still in a transition period with many newly started projects and cautious profit recognition. That caution could release profit later, but the evidence does not show steady improvement in every segment.",
+        "tag": "FACT",
+        "source_ids": [
+          "BYGGP-Q3-2026",
+          "BYGGP-YE2025"
+        ],
+        "page": 2
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case EBIT margin of 3.5% in the exit year, applied to 7000 Mkr of sales that will come largely from projects now starting or not yet signed.",
+      "why_weak": "The record's own sensitivity shows that 1 pt of margin moves weighted value by about 28%, far more than sales or the required return. Support is short: the LTM margin of about 3.7% is a record period, and the FY2025 and FY2024 operating results on the year-end income statement imply lower margins than 3.5%. The record lists margins on the large projects as unknown. The assumption could also be too low, since Q3 2026 EBITA margin was 4.4% and the company aims for 5% over time. The evidence does not settle which way it errs.",
+      "how_to_test": "Track EBITA margin by segment each quarter as the large Flodéns and Åhlin & Ekeroth projects move into production. Look for project write-downs and for how much profit comes from project close-outs. Ask the company for the split between partnering and fixed-price contracts, the data centre share of ByggPartner's sales, and the causes of the 2022 and 2023 losses."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_spread",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "A 0.5 weight on the base case is too confident when gate step 2 says project outcomes cannot be judged from outside and the key margins are listed as unknown. Both tails have support. On the downside: record margins, unexamined data centre dependence and many project starts in the weaker segments. On the upside: order intake over twelve months above even the bull case sales, and a Q3 EBITA margin of 4.4%. The record's own test shows that moving weight evenly to the tails barely changes weighted value, so the gain is an honest range rather than a new central value. The bear inputs matter more than its weight: a true project-failure case would be worse than the one modelled."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "EBIT margin over twelve months falls below 3.5% while sales are still growing, showing that the new order book was won at weaker margins. The record's current contradiction level of 2.0% is too lenient, because the base case fails well before that.",
+        "where_to_see_it": "Group income statement, R12 column, in each quarterly report, starting with the year-end report on 2027-02-11."
+      },
+      {
+        "criterion": "The company reports material write-downs on one or more large projects, or Flodéns returns to a loss as its newly started projects progress.",
+        "where_to_see_it": "CEO comment and segment sections of the quarterly reports."
+      },
+      {
+        "criterion": "EcoDataCenter or other data centre work in Dalarna is paused, completed without follow-on orders or cut back, and ByggPartner's EBITA margin falls below the 4.6% reported for full-year 2025.",
+        "where_to_see_it": "ByggPartner segment commentary, order announcements and segment margin in the quarterly reports."
+      },
+      {
+        "criterion": "Net cash of 336 Mkr turns back into net debt without an acquisition or an extra dividend to explain it, showing that the cash was mostly customer advances and project timing.",
+        "where_to_see_it": "Key figures table, cash flow statement and contract liabilities in the quarterly and annual reports."
+      },
+      {
+        "criterion": "Order intake stays below net sales for several quarters in a row while phase 1 volume keeps falling from about SEK 3.5bn, so the order book drops below SEK 6bn with no early-stage work to refill it.",
+        "where_to_see_it": "Order intake and order book in the key figures table, and phase 1 volume in the CEO comment."
+      }
+    ]
+  }
+}

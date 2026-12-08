@@ -1,0 +1,31 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: EVO
+borsdata_ins_id: 750
+price_currency: SEK
+report_currency: EUR
+sources:
+  - source_id: EVO-Q3-2026
+    type: company_pdf
+    title: Evolution AB (publ) Interim report January-September 2026
+    url: https://storage.mfn.se/396d6c9e-e7ca-4ecd-928c-bfc2b7a5416b/evo-q3-2026-eng-2026-10-23-final.pdf
+    retrieved: 2026-11-25
+    sha256: acaa26087bde15ff6e3a177fa26947ba483468a27104fd6a7641571a3e6f2bc5
+facts:
+  # FY2025 = the Jan-Dec 2025 column of the Q3 2026 report (p8). The year-end report 2025 was not found on MFN.
+  - {name: earnings_per_share, period: FY2025, value: 5.24, currency: EUR, unit: units, source_id: EVO-Q3-2026, page: 8, note: "basic"}
+  - {name: profit_to_equity_holders, period: FY2025, value: 1062096, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 8}
+  - {name: weighted_average_shares, period: FY2025, value: 202786174, basis: basic, currency: null, unit: units, source_id: EVO-Q3-2026, page: 8}
+  - {name: revenues, period: FY2025, value: 2118207, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 8, note: "total operating revenues"}
+  - {name: operating_income, period: FY2025, value: 1257306, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 8}
+  - {name: earnings_per_share, period: Q3-2026, value: 1.31, currency: EUR, unit: units, source_id: EVO-Q3-2026, page: 8, note: "basic"}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 243299, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 8}
+  - {name: weighted_average_shares, period: Q3-2026, value: 186003875, basis: basic, currency: null, unit: units, source_id: EVO-Q3-2026, page: 8}
+  - {name: revenues, period: Q3-2026, value: 526125, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 8}
+  - {name: operating_income, period: Q3-2026, value: 290264, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 8}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 656408, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 9, note: "including restricted cash for jackpot liabilities 12 297"}
+  - {name: lease_liabilities_noncurrent, period: Q3-2026, value: 89024, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 9}
+  - {name: lease_liabilities_current, period: Q3-2026, value: 20282, currency: EUR, unit: thousands, source_id: EVO-Q3-2026, page: 9}
+unknowns:
+  - {fact: Q4-2025, period: Q4-2025, note: "year-end report 2025 not found on MFN"}
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "no borrowings line printed; only lease liabilities"}

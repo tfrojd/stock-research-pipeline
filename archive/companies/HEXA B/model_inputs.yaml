@@ -1,0 +1,72 @@
+# Hexagon scenario model inputs, pipeline full run v1 (2026-12-01). Scenario inputs are Claude's estimates
+# (ASSUMPTION). Report currency EUR, price SEK. Continuing operations after the separation of Octave on
+# 2026-05-22. Company facts used (HEXA-Q3-2026): net sales FY2025 continuing 3,999.3 MEUR and Q1-Q3 2026
+# 3,062.8 MEUR (p16); organic growth 13% in Q3 2026 (p5); EBIT1 margin 26.5% (p6); net debt 488.7 MEUR (p9);
+# 2,684,378 thousand shares (p16). Dividends below are an assumption in SEK (amount not read from the reports).
+meta:
+  sources:
+    - source_id: HEXA-RUN-2026-12-01
+      type: other
+      title: Hexagon pipeline full run v1 (Claude, session), 2026-12-01
+      tag: ASSUMPTION
+ticker: HEXA B
+analysis_date: {value: 2026-12-01, source: HEXA-RUN-2026-12-01}
+price: {value: 108.55, unit: SEK, source: BORSDATA-PRICE, note: "Börsdata close 2026-11-30"}
+currency: SEK
+report_currency: EUR
+eps_fx_rate: {value: 11.34, source: HEXA-FX-IMPLIED, note: "EUR/SEK implied by Börsdata's Q3 2026 SEK values (correction HEXA-C1); not a market rate"}
+eps_fx_source: Börsdata-implied EUR/SEK, Q3 2026 (validation correction HEXA-C1)
+required_return: {value: 0.10, source: HEXA-RUN-2026-12-01}
+exit_date: {value: 2028-12-31, source: HEXA-RUN-2026-12-01}
+forecast_year: 2029
+shares_m: {value: 2684, unit: millions, source: HEXA-Q3-2026, note: "2,684,378 thousand, p16"}
+tax_rate: {value: 0.20, source: HEXA-RUN-2026-12-01, tag: ASSUMPTION}
+margin_of_safety: {value: 0.25, source: HEXA-RUN-2026-12-01}
+rounding_step: 1
+base_scenario: base
+incremental_margin: {value: 0.40, source: HEXA-RUN-2026-12-01, tag: ASSUMPTION}
+current_ebit_margin: {value: 0.25, source: HEXA-RUN-2026-12-01, tag: ASSUMPTION, note: "EBIT1 26.5% less amortisation of surplus values and some recurring adjustments"}
+net_debt_m: {value: 488.7, unit: millions, source: HEXA-Q3-2026, note: "p9"}
+floating_rate_share: 0.5
+vega_shift: 0.10
+theta: null
+scenarios:
+  - name: bear
+    probability: {value: 0.30, source: HEXA-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Software growth stays low (recurring revenue +3% organically in Q3 2026), defence-related sensor demand
+      fades, and margins fall with robotics investment.
+    net_sales_m: {value: 4200, unit: millions, source: HEXA-RUN-2026-12-01, note: "2029 net sales, EUR m"}
+    ebit_margin: {value: 0.22, source: HEXA-RUN-2026-12-01}
+    net_financial_cost_m: {value: 80, unit: millions, source: HEXA-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 16, source: HEXA-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.4, tag: ASSUMPTION, source: HEXA-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.4, tag: ASSUMPTION, source: HEXA-RUN-2026-12-01}
+  - name: base
+    probability: {value: 0.50, source: HEXA-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Organic growth averages about 5-6% after the strong 2026 sensor year, margins stay near 25%, and the
+      simpler group after the Octave separation keeps its multiple.
+    net_sales_m: {value: 5000, unit: millions, source: HEXA-RUN-2026-12-01}
+    ebit_margin: {value: 0.25, source: HEXA-RUN-2026-12-01}
+    net_financial_cost_m: {value: 70, unit: millions, source: HEXA-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 22, source: HEXA-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.6, tag: ASSUMPTION, source: HEXA-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 1.7, tag: ASSUMPTION, source: HEXA-RUN-2026-12-01}
+  - name: bull
+    probability: {value: 0.20, source: HEXA-RUN-2026-12-01, tag: ASSUMPTION}
+    probability_rationale: >-
+      Autonomous solutions, aerospace and defence and Asian electronics keep double-digit organic growth and
+      margins rise to 27%.
+    net_sales_m: {value: 5600, unit: millions, source: HEXA-RUN-2026-12-01}
+    ebit_margin: {value: 0.27, source: HEXA-RUN-2026-12-01}
+    net_financial_cost_m: {value: 60, unit: millions, source: HEXA-RUN-2026-12-01}
+    exit_metric: pe
+    exit_multiple: {value: 26, source: HEXA-RUN-2026-12-01}
+    dividends:
+      - {date: 2027-05-15, amount_per_share: 1.8, tag: ASSUMPTION, source: HEXA-RUN-2026-12-01}
+      - {date: 2028-05-15, amount_per_share: 2.0, tag: ASSUMPTION, source: HEXA-RUN-2026-12-01}

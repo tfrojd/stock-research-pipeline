@@ -1,0 +1,26 @@
+# Sourced corrections to Börsdata data for Avtech (applied in memory to the corrected run).
+corrections:
+  - id: AVT-C1
+    type: override_value
+    scope: {report_type: quarter, period: Q3-2026, field: earnings_per_share, value: 0.06, currency: SEK, unit: units}
+    reason: >-
+      Börsdata's Q3-2026 EPS is 0.05; Avtech prints basic EPS of SEK 0.06 for July-September 2026
+      (delårsrapport Q3 2026 p10). Parent profit (3.1 MSEK) matches exactly, so raw V1 fails at a
+      ratio of 0.83 on EPS rounding alone.
+    source_id: AVT-Q3-2026
+    page: 10
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)
+
+  - id: AVT-C2
+    type: downgrade_to_warning
+    scope: {check: V3, periods: [Q3-2026]}
+    reason: >-
+      Avtech's own Q3-2026 figures disagree by rounding: printed EPS 0.06 x 56,480 thousand average
+      shares = 3.4 MSEK, against printed profit of 3.1 MSEK, which is 0.055 per share (delårsrapport
+      Q3 2026 p10). Börsdata's 0.05 misses in the other direction. EPS on figures this small cannot
+      settle the share basis; kept visible as a warning.
+    source_id: AVT-Q3-2026
+    page: 10
+    added: 2026-11-25
+    added_by: owner (implemented by Claude)

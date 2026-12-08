@@ -1,0 +1,133 @@
+# Avtech record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: Avtech
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 264
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Avtech B, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: AVT-RUN-2026-12-01
+    type: other
+    title: Avtech pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/AVT B/model_inputs.yaml
+  - source_id: AVT-YE2025
+    type: company_pdf
+    title: Avtech Sweden AB (publ) Bokslutskommuniké januari-december 2025
+    url: https://storage.mfn.se/0f66de5d-5be4-455d-8fcc-2e0ea8dd7507/avtech-bokslutskommunike-kvartal-4-2025.pdf
+    retrieved: 2026-11-25
+    sha256: 540beaec9b228ad15ec108dd605002aee8556fc31a749879e5956ead24136081
+  - source_id: AVT-Q3-2026
+    type: company_pdf
+    title: Avtech Sweden AB (publ) Delårsrapport januari-september 2026
+    url: https://storage.mfn.se/fb7d335c-95fd-484b-8a02-d17f8869dec6/avtech-delarsrapport-kvartal-3-2026-sv.pdf
+    retrieved: 2026-11-25
+    sha256: bd5a23618f277b0985d4bd1617837914661a1fba1afb6bce172b1790c5a87115
+gates:
+- [1, Pass, "At SEK 3.145 the market value is about SEK 178m with SEK 42.8m cash, about 12 times trailing earnings; the triage implied growth is 0.0117."]
+- [2, Conditional, "Drivers are few (airline subscriptions to flight-optimisation services), but one larger customer's usage moves results and new-customer timing is unpredictable."]
+- [3, Conditional, "Technically validated products (Aventus used in an aircraft maker's FMS test campaign) and EU research projects, but a very small company with a concentrated customer base."]
+- [4, Pass, "Candid about the larger customer's lower usage and the cost of new hires; reports ARR."]
+- [5, Conditional, "No debt and cash of SEK 42.8m, but ARR fell from 51.2 to 43.2 MSEK in 2026 and staff rose from 16 to 28."]
+- [6, Pass, "Base case EPS about SEK 0.22 in 2029 on SEK 60m net sales at a 25% margin."]
+- [7, Conditional, "High operating leverage on a small revenue base; one customer win or loss swings profit."]
+- [8, Pass, "Operating cash flow SEK 14.5m in Q1-Q3 2026 includes a SEK 3.2m EU project advance that is not revenue."]
+- [9, Stop, "Weighted value about SEK 3.29 and decision price SEK 2.30 after a 30% margin, against SEK 3.145.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): falling ARR while costs nearly double is the classic pattern before losses; the conversion of trials is unproven."]
+- [12, Set up, "The year-end report on 2027-02-05 shows ARR and whether any trial converted."]
+margin_of_safety:
+  rationale: >-
+    One 30% margin on final value. Net cash limits ruin risk, but the company is very small, revenue depends on a
+    few airlines, and ARR is falling while costs rise.
+  drivers:
+    uncertainty: High; ARR fell 16% in 2026.
+    irreversibility: Low; no debt.
+    information_asymmetry: Moderate; customer names and contract values are not disclosed.
+macro_binary_flags: []
+risks:
+  - Customer concentration (a larger customer cut usage in 2026).
+  - Cost base expanded (28 employees vs 16).
+  - Slow, unpredictable airline sales cycles.
+  - Very small size and low share liquidity.
+facts:
+  - {name: net_sales, value: 10.3, currency: SEK, unit: millions, period: Q3-2026, source_id: AVT-Q3-2026, page: 2}
+  - {name: net_sales, value: 34.7, currency: SEK, unit: millions, period: Q1-Q3 2026, source_id: AVT-Q3-2026, page: 2}
+  - {name: net_result, value: 11.0, currency: SEK, unit: millions, period: Q1-Q3 2026, source_id: AVT-Q3-2026, page: 2}
+  - {name: arr, value: 43.2, currency: SEK, unit: millions, period: "2026-09-30", source_id: AVT-Q3-2026, page: 2}
+  - {name: arr, value: 51.2, currency: SEK, unit: millions, period: "2025-12-31", source_id: AVT-YE2025, page: 11}
+  - {name: cash, value: 42.8, currency: SEK, unit: millions, period: "2026-09-30", source_id: AVT-Q3-2026, page: 2}
+  - {name: employees, value: 28, unit: units, period: "2026-09-30", source_id: AVT-Q3-2026, page: 2}
+  - {name: shares_thousands, value: 56480, unit: thousands, period: Q3-2026, source_id: AVT-Q3-2026, page: 10}
+claims:
+  - text: The price is SEK 3.145 at the 2026-11-30 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: The Q3 2026 sales decline is mainly explained by lower use of Avtech's services at one larger customer.
+    tag: FACT
+    source_ids: [AVT-Q3-2026]
+    page: 2
+  - text: Avtech is in qualified dialogues with about 40 airlines, and a larger aircraft manufacturer chose Aventus Full-Flight Winds for an 18-month flight-test campaign.
+    tag: FACT
+    source_ids: [AVT-Q3-2026]
+    page: 3
+  - text: Revenue depends heavily on a few customers.
+    tag: INFERENCE
+    source_ids: [AVT-Q3-2026]
+  - text: Scenario sales, margins, multiples, excess cash and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [AVT-RUN-2026-12-01]
+unknowns:
+  - text: Revenue share of the largest customer.
+    how_to_find_out: Annual report; ask investor relations.
+  - text: Outcome of the international airline evaluation in Q3 2026.
+    how_to_find_out: Q4 2026 report on 2027-02-05.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    ARR is falling and the cost base has nearly doubled in a year. Avtech has described promising dialogues for
+    years; if they do not convert soon, profit turns into losses and the cash funds the gap.
+  changes_made: Set the bear case at 35%. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: ARR
+  source_field: company report (ARR)
+  operator: '>='
+  threshold: 43.2
+  contradicts_below: 40
+  unit: SEK m
+  period: quarter
+  note: 'ARR at Q3 2026 was 43.2 MSEK; Börsdata has no ARR field.'
+qualitative_checks:
+- check: Customer wins
+  confirms: A new airline contract is signed
+  contradicts: No conversion by mid-2027
+  source_id: AVT-Q3-2026
+- check: Largest customer
+  confirms: Usage stabilises
+  contradicts: Further decline or loss of the customer
+  source_id: AVT-Q3-2026
+- check: Costs
+  confirms: Profit stays positive with the larger team
+  contradicts: Losses
+  source_id: AVT-Q3-2026
+monitoring_note: >-
+  The year-end report on 2027-02-05 shows ARR and whether the 2026 investments start to bring customers.
+triggers:
+- type: report
+  date: 2027-02-05
+- type: rerun
+  date: 2027-02-05
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 2.30 against SEK 3.145 on 2026-11-30. Decide whether Avtech goes on the
+    watchlist with a price trigger at SEK 2.30 and a rerun after the year-end report on 2027-02-05.

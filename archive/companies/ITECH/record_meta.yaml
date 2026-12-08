@@ -1,0 +1,150 @@
+# I-Tech record metadata, pipeline full run v1 (2026-12-01), written in a Claude Code session.
+instrument:
+  name: I-Tech
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 1697
+price_date: 2026-11-30
+data_cutoff: 2026-12-01
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, I-Tech, close 2026-11-30 (snapshot 2026-12-01)
+  retrieved: 2026-12-01
+extra_sources:
+  - source_id: ITECH-RUN-2026-12-01
+    type: other
+    title: I-Tech pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/ITECH/model_inputs.yaml
+  - source_id: ITECH-YE2025
+    type: company_pdf
+    title: I-Tech AB (publ) Year-end report 2025
+    url: https://storage.mfn.se/2da14c01-f4b5-4b8c-9e1e-71188678920f/i-tech-year-end-report-2025.pdf
+    retrieved: 2026-11-25
+    sha256: d9c9dc31e7644d77c2a134043ddbd77559f956ddb635645f75338e150058e805
+  - source_id: ITECH-Q3-2026
+    type: company_pdf
+    title: I-Tech AB (publ) Interim report Q3 2026
+    url: https://storage.mfn.se/962742b3-cf68-44e8-ae7d-5380e6f99e2c/i-tech-interim-report-q3-2026.pdf
+    retrieved: 2026-11-25
+    sha256: e776dbdecc5162158bb9944ad1cf9dad477434f4c7108490513a78e6736651fa
+  - source_id: WEB-BORSVARLDEN-ITECH
+    type: web
+    title: 'Börsvärlden (Finwire): I-tech: EU votes for non-renewal of Selektope - ABG'
+    url: https://borsvarlden.com/artiklar/i-tech-eu-votes-for-non-renewal-of-selektope-abg
+    retrieved: 2026-12-01
+gates:
+- [1, Pass, "At SEK 63.3 the price is about 15 times LTM earnings with SEK 177m net cash (about SEK 14.8 a share); the triage implied growth is 0.0089 against 19% sales growth in Q3 2026."]
+- [2, Conditional, "One product (Selektope) sold to a few large paint makers; drivers are adoption, shipping activity and regulation. The EU non-renewal vote is a known event, not an unassessable binary, because the EU is about 4% of sales."]
+- [3, Conditional, "Patented, approved active substance with about 60% gross margin and few competitors; but nine paint companies dominate the market and regulation decides where it can be sold."]
+- [4, Pass, "Clear reporting on the regulatory process and customers; prepared to challenge the EU decision legally; dividend paid from cash."]
+- [5, Conditional, "Net cash, but customer concentration and regulatory approval are single points of failure."]
+- [6, Pass, "Base case EPS about SEK 5.4 in 2029 on SEK 260m net sales at a 30% margin."]
+- [7, Pass, "Operating leverage about 1.5x; growth in adoption is the main driver."]
+- [8, Pass, "Operating cash flow SEK 46.0m against net result 44.5m in Q1-Q3 2026; no borrowings."]
+- [9, Stop, "Weighted value about SEK 76.7 and decision price SEK 53.5 after a 30% margin, against SEK 63.3.", valuation]
+- [10, Complete, "Red team (same session, not a fresh context): an EU finding of endocrine-disrupting properties can spread to other regulators and to paint makers' choices, which would hit far more than 4% of sales."]
+- [12, Set up, "The year-end report on 2027-02-04 and the formal EU decision are the next tests."]
+margin_of_safety:
+  rationale: >-
+    One 30% margin on final value. Net cash protects the company, but one product, a handful of customers and a
+    negative EU regulatory decision make the outcome uncertain.
+  drivers:
+    uncertainty: Moderate to high; regulatory spill-over is hard to judge.
+    irreversibility: Moderate; lost approvals take years to regain.
+    information_asymmetry: Moderate; sales by customer and region are only partly disclosed.
+macro_binary_flags:
+  - variable: Approval of medetomidine (Selektope) under biocide regulation outside the EU
+    type: regulatory
+    treatment: Covered by the bear case; the EU decision itself is about 4% of sales.
+risks:
+  - EU non-renewal of medetomidine and possible spill-over to other regulators.
+  - Customer concentration among large marine paint makers.
+  - Shipping and newbuilding cycle.
+  - USD/SEK exchange rate.
+facts:
+  - {name: net_sales, value: 160156, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ITECH-Q3-2026, page: 2}
+  - {name: operating_result, value: 53311, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ITECH-Q3-2026, page: 2}
+  - {name: net_result, value: 44465, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ITECH-Q3-2026, page: 2}
+  - {name: net_sales_growth_pct, value: 19, unit: units, period: Q3-2026, source_id: ITECH-Q3-2026, page: 2}
+  - {name: cash, value: 177216, currency: SEK, unit: thousands, period: "2026-09-30", source_id: ITECH-Q3-2026, page: 2}
+  - {name: operating_cash_flow, value: 46048, currency: SEK, unit: thousands, period: Q1-Q3 2026, source_id: ITECH-Q3-2026, page: 2}
+  - {name: shares, value: 11997777, unit: units, period: "2026-09-30", source_id: ITECH-Q3-2026, page: 11}
+  - {name: dividend_per_share, value: 1.25, currency: SEK, unit: units, period: FY2025, source_id: ITECH-YE2025, page: 2}
+claims:
+  - text: The price is SEK 63.3 at the 2026-11-30 close.
+    tag: FACT
+    source_ids: [BORSDATA-PRICE]
+  - text: The European Commission's December 2025 draft proposed not to renew the approval of medetomidine; member states voted by written procedure between 7 and 21 October 2026.
+    tag: FACT
+    source_ids: [ITECH-Q3-2026]
+    page: 3
+  - text: EU member states voted for the proposal not to renew; a transition of about 180 days is expected, the EU is about 4% of I-Tech's sales, and about 95% of the global fleet can continue to use Selektope.
+    tag: FACT
+    source_ids: [WEB-BORSVARLDEN-ITECH]
+  - text: Year-to-date 2026 organic sales growth was 15% with CMP, 18% with Jotun and 63% with PPG.
+    tag: FACT
+    source_ids: [ITECH-Q3-2026]
+    page: 3
+  - text: The EU finding of endocrine-disrupting properties may influence regulators and paint makers elsewhere.
+    tag: INFERENCE
+    source_ids: [WEB-BORSVARLDEN-ITECH]
+  - text: Excess net cash of SEK 10 a share is added at exit in every scenario.
+    tag: ASSUMPTION
+    source_ids: [ITECH-RUN-2026-12-01]
+  - text: Scenario sales, margins, multiples and dividends are Claude's estimates.
+    tag: ASSUMPTION
+    source_ids: [ITECH-RUN-2026-12-01]
+unknowns:
+  - text: Formal date of the EU decision and whether I-Tech's legal challenge proceeds.
+    how_to_find_out: EU Official Journal; I-Tech press releases.
+  - text: Sales by customer and region.
+    how_to_find_out: Annual report; ask investor relations.
+red_team:
+  model: claude-opus-5-5
+  fresh_context: false
+  strongest_case: >-
+    I-Tech sells one molecule. The EU has now ruled it an endocrine disruptor. Even if only 4% of sales are in
+    the EU, paint makers serving global fleets may avoid a substance banned in Europe, and other regulators
+    often follow EU findings.
+  changes_made: Set the bear case at 30% and the margin of safety at 30%. The red team ran in the same session.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models: [claude-opus-5-5]
+monitoring_checks:
+- metric: operating margin
+  source_field: operating_income / revenues
+  operator: '>='
+  threshold: 27
+  contradicts_below: 22
+  unit: '%'
+  period: r12
+  note: 'Q3 2026 operating margin was 27%.'
+qualitative_checks:
+- check: Regulation outside the EU
+  confirms: No other regulator moves against medetomidine
+  contradicts: Another major regulator restricts it
+  source_id: WEB-BORSVARLDEN-ITECH
+- check: Customer adoption
+  confirms: Paint makers keep growing Selektope volumes after the EU vote
+  contradicts: A large paint maker reduces use
+  source_id: ITECH-Q3-2026
+- check: Growth
+  confirms: Sales growth above 10% in 2027
+  contradicts: Sales fall
+  source_id: ITECH-Q3-2026
+monitoring_note: >-
+  The year-end report on 2027-02-04 is the first after the EU vote; watch customer volumes and any regulatory
+  spill-over.
+triggers:
+- type: report
+  date: 2027-02-04
+- type: rerun
+  date: 2027-02-04
+- type: news
+decision:
+  question_for_owner: >-
+    Step 9 stopped: decision price SEK 53.5 against SEK 63.3 on 2026-11-30. Decide whether I-Tech goes on the
+    watchlist with a price trigger at SEK 53.5 and a rerun after the year-end report on 2027-02-04.

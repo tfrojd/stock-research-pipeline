@@ -1,0 +1,111 @@
+# Record metadata transcribed from docs/manual-runs/RUG.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: RugVista
+  report_currency: SEK
+  price_currency: SEK
+  country: SE
+price_date: 2026-11-03
+source:
+  source_id: RUG-RUN
+  type: other
+  title: RUG manual 12-step run doc (Claude Docs), run 2026-11-04; verbatim extract in docs/manual-runs/RUG.md
+  url: https://claude.ai/artifact/M8jRPp6jQdXW2r1XQwb6TY
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Pass
+  - A 10% return needs about 14% EBIT margin and 10% annual EPS growth.
+- - 2
+  - Pass
+  - Profit depends on gross margin and marketing efficiency.
+- - 3
+  - Conditional
+  - Pricing is improving, but customer signals are mixed.
+- - 4
+  - Conditional
+  - Candid reporting, with a recent CFO change.
+- - 5
+  - Pass, with monitoring
+  - Net cash helps, but marketing dependence and thin liquidity remain.
+- - 6
+  - Pass
+  - Base case EPS reaches about SEK 5.77 in 2029.
+- - 7
+  - Caution
+  - Each gross margin point changes EBIT by about 8%.
+- - 8
+  - Pass
+  - Cash conversion is good, and the balance sheet is clean.
+- - 9
+  - Stop
+  - No margin of safety at the pre-report price.
+- - 10
+  - Complete
+  - Q3 may be a peak-margin quarter.
+- - 12
+  - Set up
+  - Next report is February 9, 2027.
+margin_of_safety:
+  rationale: 'One 25% margin on final value: a contested moat, advertising dependence, thin liquidity and uncertainty about
+    peak margins. Net cash lowers ruin risk, so the margin does not need to be extreme.'
+  drivers:
+    uncertainty: peak margins, contested moat
+    irreversibility: advertising dependence, thin liquidity
+triggers:
+- type: report
+  date: 2027-02-09
+unknowns:
+- text: Dividend timing (totals only; modelled as equal May 2027 and May 2028 payments).
+  how_to_find_out: Company dividend policy and AGM notices.
+decision:
+  question_for_owner: 'Step 9 stopped: model decision price SEK 50 vs SEK 70.9 (pre-report close). Decide whether RugVista
+    stays on the watchlist for the report on 2027-02-09.'
+qualitative_checks:
+- check: Gross margin
+  confirms: Stays near or above 65% through Q4 and Q1
+  contradicts: Falls back toward 63%
+  source_id: RUG-RUN
+- check: Marketing share
+  confirms: Stays near 29–30%, with growth intact
+  contradicts: Rises to defend orders
+  source_id: RUG-RUN
+- check: Orders
+  confirms: Growth improves toward revenue growth
+  contradicts: Falls while AOV stays high
+  source_id: RUG-RUN
+- check: Conversion
+  confirms: Orders per visit stabilizes
+  contradicts: Declines again
+  source_id: RUG-RUN
+- check: Repeat orders
+  confirms: Non-first-time orders stabilize, or the company explains the drop
+  contradicts: Keep falling
+  source_id: RUG-RUN
+- check: Trustpilot
+  confirms: Recovers to 4.6 or higher
+  contradicts: Falls below 4.5
+  source_id: RUG-RUN
+- check: AI and search
+  confirms: Traffic remains efficient and diversified
+  contradicts: Paid share rises, or organic traffic falls
+  source_id: RUG-RUN
+- check: New CFO
+  confirms: Clear margin bridge and consistent reporting
+  contradicts: Target or disclosure changes without explanation
+  source_id: RUG-RUN
+- check: Dividend
+  confirms: Payout reflects cash generation
+  contradicts: Paid from cash while profit weakens
+  source_id: RUG-RUN
+monitoring_checks:
+- metric: gross margin
+  source_field: gross_income / revenues
+  operator: '>='
+  threshold: 65
+  contradicts_below: 63
+  unit: '%'
+  period: quarter
+  note: 'Step 12: ''Stays near or above 65% through Q4 and Q1'' / ''Falls back toward 63%'''
+monitoring_note: The February 9, 2027 report is the first test of whether Q3's gross margin survives the supplier cost lag.
+  Review any miss against gross margin and contribution after marketing, not headline revenue.

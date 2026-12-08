@@ -1,0 +1,118 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "1e866d9cba9ac49338ca7663abbfb6679c2f027325118db3638c14d2eb3c14c6",
+  "prompt_sha256": "9703c783bf33ae0d623863ba6cdf71d7c7e52e09d4738fd39eed28b5a5a253c1",
+  "numbers_not_in_input": [],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "HEXA B-2026-12-01",
+    "strongest_case": "The base scenario extrapolates from a peak-looking year. Q3 organic growth of 13% was the highest in five years and came from sensors and robotics at +20%, while recurring revenue grew only 3%. Part of the surge is tied to Ukraine-related defence demand and a rebound from destocking in China, neither of which is clearly durable. Quality is weaker than the headline: gross margin fell to 61.6% from 63.7%, EBIT1 margin fell to 26.5% from 27.1%, and EBIT1 benefits from capitalising more R&D (77.5 MEUR) than is amortised (51.5 MEUR). With all R&D expensed and Robotics included, the margin is 24.0%, below the base case's 25%. Base net sales of 5,000 MEUR therefore need growth to continue from a high point while the capitalisation benefit shrinks. The case against the record itself is different: its valuation stop rests on exit multiples with no cited evidence, and several inputs (financial cost, omitted equity investments) lean too harsh. The conclusion may be right, but it is less well supported than the record implies.",
+    "challenges": [
+      {
+        "text": "Step 8 says cash conversion was 60% in Q3 2026 by Hexagon's definition. The report states 82% (85) for the quarter and 107% for nine months, measured on EBITAC including Robotics. On the cited pages, 60% appears only as a chart axis label. The conditional status on earnings quality therefore leans on a figure the source contradicts, and the error makes cash generation look worse than reported.",
+        "tag": "FACT",
+        "source_ids": [
+          "HEXA-Q3-2026"
+        ],
+        "page": 9
+      },
+      {
+        "text": "The base rationale says the group 'keeps its multiple', but step 1 puts the price at about 30 times adjusted earnings and the base exit multiple is 22. That is a large contraction, not a stable multiple. Even the bull case, with double-digit growth and a 27% margin, uses 26. Every scenario builds in de-rating, and the record gives no peer, historical or return-based evidence for any of the three multiples.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEXA-RUN-2026-12-01"
+        ]
+      },
+      {
+        "text": "The sensitivities use a 40% incremental margin. The company's own Q3 bridge shows organic growth of 122 MEUR adding 37 MEUR to EBITAC, a 30% drop-through, and that measure excludes Robotics costs. EBITAC is not the same as EBIT, so the comparison is imperfect, but it is the only drop-through evidence on the cited pages. It suggests the 1.6x operating leverage is overstated and that growth adds less profit than the record implies.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEXA-Q3-2026"
+        ],
+        "page": 6
+      },
+      {
+        "text": "The record tracks EBIT1 margin (26.5%) without saying that it fell from 27.1% or that it is lifted by capitalised R&D. The report shows 77.5 MEUR capitalised against 51.5 MEUR amortised, and says the narrowing gap was an 80 basis point headwind in the quarter. EBITAC margin including Robotics was 24.0%. Share-based programme costs of 9.7 MEUR are also excluded from adjusted earnings. The base margin of 25% is less cautious than it looks beside 26.5%.",
+        "tag": "FACT",
+        "source_ids": [
+          "HEXA-Q3-2026"
+        ],
+        "page": 6
+      },
+      {
+        "text": "Net financial cost of 70 MEUR in the base case and 60 MEUR in the bull case looks too high. After the separation, the Q3 financial net was -7.4 MEUR, net interest paid was -2.1 MEUR and net debt was 488.7 MEUR. The record gives no reason, such as planned acquisitions or added debt, for financial cost to rise so far above the current run rate. This input should move down, which would raise EPS in every scenario.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEXA-Q3-2026"
+        ],
+        "page": 6
+      },
+      {
+        "text": "Step 4 describes the 1,812.6 MEUR of adjustments as mainly gains on the separation and divestments. Page 16 shows a 1,603.8 MEUR capital gain on shares in group companies and a separate 264.5 MEUR fair value gain on equity investments. Discontinued operations lost 1,475.6 MEUR, outside those adjustments, leaving group net earnings of 794.6 MEUR. The record mentions neither the fair value gain nor the discontinued loss, so its account of the one-off items is incomplete.",
+        "tag": "FACT",
+        "source_ids": [
+          "HEXA-Q3-2026"
+        ],
+        "page": 16
+      },
+      {
+        "text": "The size and nature of the equity investments behind the 264.5 MEUR fair value gain are not in the record or the extracts. A P/E on adjusted operating earnings gives them no value, and nothing shows that they are counted in net debt. If they are material, all three scenario values are too low. The balance sheet note should be read before the weighted value is relied on.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "HEXA-Q3-2026"
+        ],
+        "page": 16
+      },
+      {
+        "text": "The base year and exit year are unclear. Step 6 dates base EPS to 2029, while the scenario horizon is only slightly more than two years from the analysis date. The FY2025 sales fact of 3,999.3 MEUR also includes the divested Design & Engineering business, which the report says remains in the 2025 comparatives. The record does not show how 5-6% average organic growth reaches 5,000 MEUR, from which base and by which year. If the exit year is earlier than 2029, base sales look too high.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "HEXA-Q3-2026",
+          "HEXA-RUN-2026-12-01"
+        ],
+        "page": 2
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base exit multiple of 22 times earnings, together with the 16 and 26 used in the bear and bull cases.",
+      "why_weak": "The record itself calls the exit multiple the main sensitivity, yet it tags the multiples as Claude's estimates and cites no peer set, trading history or link to growth and returns. The base rationale says the multiple is kept, although the share trades at about 30 times adjusted earnings. The sensitivity table tests sales, margin, probabilities, required return and interest rate, but not the multiple. The valuation stop and the decision price of SEK 53 therefore rest mostly on an untested input. It could be wrong either way: reported return on average capital employed is only 11.9%, which does not obviously support a high multiple.",
+      "how_to_test": "Compare the multiples with those of listed measurement, automation and industrial software peers and with the continuing group's own trading since 22 May 2026. Derive a justified multiple from growth, return on capital and cash conversion. Add an exit multiple sensitivity to the record, and check whether the stop survives if the base case truly keeps the current multiple."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_spread",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "A 50% weight on the base case is too confident for a group with no full year of reporting in its current form, an unclear base year and unsupported multiples. The bear case assumes sales of 4,200 MEUR, close to the current pace given 3,063.1 MEUR in nine months, so it describes stagnation and not a real fall in cyclical sensor demand. The bull margin of 27% is roughly what was reported in Q3 2025 (27.1%), so on margin it is not a stretch. Both tails deserve more weight. The effect on value is small, since the record's own test moves the weighted value only from 71.09 to about 71.00. Correcting the scenario inputs matters more than shifting the weights."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Group organic growth turns negative in a quarter as sensors and robotics demand reverses, showing that 2026 was a cyclical peak and not a base to grow from.",
+        "where_to_see_it": "Net sales section and product type table in the quarterly reports, starting with the Q4 report on 2027-01-28."
+      },
+      {
+        "criterion": "EBIT1 margin falls below 24% while organic growth is still positive, showing that mix, Robotics costs and lower net R&D capitalisation outweigh operating leverage.",
+        "where_to_see_it": "Adjusted key figures table and the earnings section with the sales and operating profit bridge in the quarterly reports."
+      },
+      {
+        "criterion": "Recurring revenue organic growth stays at 3% or lower through 2027, which would undercut the software-attached quality argument behind a high multiple.",
+        "where_to_see_it": "Sales by product type table, recurring revenue line, in each quarterly report."
+      },
+      {
+        "criterion": "Large adjustments continue after 2026, with new restructuring or impairment items, so that reported and adjusted earnings do not converge.",
+        "where_to_see_it": "Adjustments line under the condensed income statement and the items affecting comparability text in the 2027 reports."
+      },
+      {
+        "criterion": "In the other direction, the record's cautious valuation fails if organic growth stays in double digits through 2027 and EBITAC margin including Robotics rises clearly above 24.0%, since base sales and margin would then be too low.",
+        "where_to_see_it": "Adjusted key figures and cash flow tables in the 2027 quarterly reports."
+      }
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "e1d57a9757817083e33a73bdb7e59d3430016fa5a17257c6dd4d7b08ddc92188",
+  "prompt_sha256": "954a7e52da863fa7a65594c29b2cd76429231432dd66e539c8b02f5a7b3c2b09",
+  "numbers_not_in_input": [
+    "14.5",
+    "1.07",
+    "1.12",
+    "11.1",
+    "2028",
+    "985000",
+    "7.5",
+    "14.2"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "VPAB B-2026-11-26",
+    "strongest_case": "Growth has stopped turning into profit. In Q3 2026 net sales rose 10.2% but operating profit was 28,239 kkr against 28,196 kkr, the margin fell from 14.5% to 13.2%, and EPS before dilution fell from 1.07 from 1.12 a year earlier (VPAB-Q3-2026 p.2). The CEO names higher employer fees, a private segment below expectations and declining craft services (p.3). Much of the growth came from business customers, which is staffing work exposed to the economic cycle, yet the record's risk list has no cyclical risk. FY2025, the anchor for the 11% base margin, may itself be flattered by customers rushing orders into autumn 2025 before the ROT cut. Q4 2026 must be measured against that same period. The base scenario still assumes sales of SEK 880m with no margin loss, and dividends that average more than the SEK 3.20 just paid, which already exceeded FY2025 EPS of 2.90. Below the parent sits a thin franchise layer: average franchisee operating profit was SEK 342,000 in 2025 (VPAB-AR2025 p.2). If franchisees are squeezed by the same fees and weak private demand, the parent may have to give up margin to keep the network intact.",
+    "challenges": [
+      {
+        "text": "The sensitivities assume a 15.0% incremental margin, so extra sales should lift the margin. The latest quarter shows the opposite: sales grew 10.2% while operating profit was almost unchanged (28,239 against 28,196 kkr) and the margin fell from 14.5% to 13.2%. The nine-month margin also slipped, from 11.1% to 11.0%. The record lists the Q3 margin of 13.2% as a fact but omits the 14.5% comparison, which changes its meaning. The incremental margin input should move down or be justified.",
+        "tag": "FACT",
+        "source_ids": [
+          "VPAB-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The risk list and the bear rationale are almost wholly political. Yet the Q3 report says large parts of growth came from deliveries to companies, and the annual report names the business cycle (konjunktur) among the most significant risks. A downturn in demand for short-term staffing is missing from the risk list and appears only as a qualitative check. The bear case also keeps sales at SEK 720m, above FY2025 sales of 654,632 kkr, so it does not test a cyclical fall combined with a tax change.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "VPAB-AR2025",
+          "VPAB-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The claim that political tax rules are the largest swing factor for private demand is not shown. The only measured exposure is about 15% of activity in ROT. The record itself lists the private and business split as unknown, and the RUT share is not given. The RUT terms rest on a property-portal article with no saved document, so they cannot be checked here. The treatment of RUT, ROT and fees by the new government is also left open, although the record calls the 2027 budget the main political test.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "WEB-HEMNET-ROTRUT",
+          "VPAB-AR2025"
+        ],
+        "page": 3
+      },
+      {
+        "text": "The bull share count looks too harsh. It uses 21.8m shares against 20,967,974 outstanding, which appears to add the 2026/2030 warrants. Those have a strike of SEK 83.26, above the bull present value of 64.28, and can be exercised only in the two weeks after the 2029 year-end report, which falls after a horizon of just over two years. Net strike may also apply, which would limit new shares. Unless another issue is planned, the bull share count should move down and the bull value up.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "VPAB-Q3-2026"
+        ],
+        "page": 9
+      },
+      {
+        "text": "The exit year is unclear. Gate step 6 places the base EPS of about SEK 3.7 in 2029, but horizon_years is just over two from the analysis date, which ends around the turn of 2028 to 2029. If the inputs are 2029 figures, the multiple is applied to earnings not yet made at exit. If they are 2028 figures, the growth needed to reach SEK 880m and SEK 990m is steeper than the gate text suggests, and the bull rationale of growth near 10-14% may not be enough. The record should state one year and use it throughout.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "VPAB-RUN-2026-11-26"
+        ]
+      },
+      {
+        "text": "The cash quality gate passes on FY2025 alone and leaves out 2026. Nine-month operating cash flow fell to 35,842 from 38,896 kkr although profit rose, because working capital absorbed 18,713 kkr. The 'net cash' of 95,313 kkr also needs context: current liabilities are 127,978 kkr, and the year's cash inflows include 36,917 kkr from warrant exercise and 4,222 kkr from new warrants. Seasonality explains part of this, but the cash should not be read as surplus.",
+        "tag": "FACT",
+        "source_ids": [
+          "VPAB-Q3-2026"
+        ],
+        "page": 15
+      },
+      {
+        "text": "The '83% profitable offices' fact is worded more strongly than its first description in the source. The page says 83% of local offices reached a business volume that made profitability possible. It also shows a skewed network: average franchisee operating profit was SEK 342,000, against SEK 985,000 for the top 10. The record omits these figures. The bull case leans on more offices becoming profitable, but the page attributes part of the gap to offices being split into smaller units, a policy that may continue.",
+        "tag": "FACT",
+        "source_ids": [
+          "VPAB-AR2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The record may overstate private weakness and understate the Swedish margin. The CEO says the private segment missed expectations and that craft services declined; he does not say total private sales fell, yet the checks speak of demand that 'keeps falling'. International efforts cost about SEK 5m in nine months of 2026 and about SEK 7.5m in 2025, so the group margin is after start-up losses. Seniorstyrken's sales were about SEK 15m in nine months against about SEK 12m in all of 2025. If those losses fade, the base margin has some upside.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "VPAB-Q3-2026",
+          "VPAB-AR2025"
+        ],
+        "page": 3
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base exit multiple of 14.0 times earnings, with 11.0 in the bear case and 16.0 in the bull case. With base EPS of about SEK 3.7, this input largely decides whether the base value of 48.62 lands below or above the price of 53.3, and so whether the valuation stop at step 9 stands.",
+      "why_weak": "The record gives no peer multiple, no history of the company's own multiple and no return-based argument. The only support is a line saying multiples are Claude's estimates. The multiple is also absent from the key drivers and from the sensitivities, so the reader cannot see how much value rests on it. The error could run either way. A debt-free, capital-light company with 14.2% nine-month growth may merit more; a small company reliant on tax rules, with flat Q3 profit, may merit less. The base case assumes a lower multiple than the current price implies on FY2025 EPS of 2.90, without saying why.",
+      "how_to_test": "Have the pipeline compute a sensitivity of weighted value to the exit multiple and the multiple at which base value equals the price. Then compare the 11.0, 14.0 and 16.0 inputs with the company's own multiple history and with listed staffing and home-service companies, and record the source for each."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "bull"
+      ],
+      "reasoning": "The 25/50/25 split is symmetric, but the evidence is not. The bull case needs growth near 10-14% and a 12% margin, a level no full-year or nine-month period in the record shows. Q3 was at the low end of that growth range with a falling margin and flat profit. The bear triggers are partly visible already: higher employer fees, private demand below expectations and an unresolved 2027 budget. A cyclical fall in business staffing is a further path to the bear case that the rationale ignores. Some weight should move from bull to bear. Two limits apply: the nine-month margin was nearly stable at 11.0%, so the base case remains plausible, and the bull value itself looks understated because of its share count. The exit multiple deserves attention before the weights."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "The RUT deduction is cut from 50%, or full employer fees are extended to more age groups of working pensioners, without price increases that protect the margin.",
+        "where_to_see_it": "The 2027 budget bill and any spring amendment budget; then the CEO comments and personnel costs in the next interim reports."
+      },
+      {
+        "criterion": "Rolling twelve-month operating margin falls below 9.5%, the record's own contradiction level, which would put the company near the 9% bear margin rather than the 11% base.",
+        "where_to_see_it": "Income statement in the year-end report on 2027-02-25 and in later interim reports."
+      },
+      {
+        "criterion": "Net sales keep growing but operating profit falls year on year in both the Q4 2026 and Q1 2027 reports, showing that the flat Q3 profit was not a one-off and that growth no longer adds earnings.",
+        "where_to_see_it": "Quarterly operating profit and margin against the prior-year quarter in the two reports."
+      },
+      {
+        "criterion": "Deliveries to business customers stop growing while the private segment is still below expectations, removing the source of most recent growth.",
+        "where_to_see_it": "CEO comments on business and private customers in each report; ask investor relations for the sales split, which is not disclosed in the input."
+      },
+      {
+        "criterion": "The share of local offices at a profitable volume falls back to the 2024 level of 79% or lower, or average franchisee operating profit drops below SEK 342,000.",
+        "where_to_see_it": "Directors' report in the 2026 annual report, the section on the organisation and local offices."
+      },
+      {
+        "criterion": "In the other direction, the valuation stop is wrong if the rolling margin reaches the bull level of 12% with private sales growing and tax rules unchanged, since the base inputs would then be too low.",
+        "where_to_see_it": "Year-end report on 2027-02-25, later interim reports and the 2027 budget bill."
+      }
+    ]
+  }
+}

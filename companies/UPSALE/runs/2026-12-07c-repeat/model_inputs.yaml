@@ -1,0 +1,210 @@
+# Written by src/analysis/full_run.py (claude-haiku-5-5, full-run-v3), 2026-12-07.
+meta:
+  sources:
+  - source_id: FULL-RUN-2026-12-07c-repeat
+    type: other
+    title: Upsales full run, 2026-12-07
+    tag: ASSUMPTION
+ticker: UPSALE
+analysis_date:
+  value: 2026-12-07
+  source: FULL-RUN-2026-12-07c-repeat
+price:
+  value: 25.4
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: FULL-RUN-2026-12-07c-repeat
+  note: config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: FULL-RUN-2026-12-07c-repeat
+forecast_year: 2029
+shares_m:
+  value: 16.838375
+  unit: millions
+  source: UPSALE-Q3-2026
+  note: shares, p7
+tax_rate:
+  value: 0.206
+  source: FULL-RUN-2026-12-07c-repeat
+  tag: ASSUMPTION
+  note: Swedish corporate rate
+margin_of_safety:
+  value: 0.15
+  source: FULL-RUN-2026-12-07c-repeat
+  note: config/valuation.yaml
+rounding_step: 0.1
+base_scenario: base
+incremental_margin:
+  value: 0.5
+  source: FULL-RUN-2026-12-07c-repeat
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.2156
+  source: UPSALE-AIRA-2026
+  note: FY2025, continuing business
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  probability_rationale: 'Bear: sales growth in the low single digits a year, EBIT margin below the Q2 2026 pro forma level,
+    no net financial cost in EPS, and an exit multiple well below the current trailing level. ARR growth stays near its
+    recent rate, the Q3 seasonal margin does not repeat, and some reinvestment in sales keeps the margin below the Q2 pro
+    forma level. Probability: Slow ARR growth, a falling subscription share and a seasonal Q3 margin together make a slowdown
+    plausible, since management itself says the market is still hesitant. It is not clearly more likely than the base case,
+    because the cost base was reset and the balance sheet carries no debt. Drivers: Slow ARR growth in Q3 (more likely,
+    UPSALE-Q3-2026 p1); Seasonal Q3 margin (more likely, UPSALE-Q3-2026 p2); Hesitant market (more likely, UPSALE-Q3-2026
+    p2); Falling subscription share (more likely, UPSALE-Q3-2026 p11). Exit P/E 11, below its own range of 27.1 to 41.9:
+    The anchor''s next-year median is 35.6 and its p25 is 27.1, both from 2021 to 2025 when growth was higher. Current trailing
+    is 15.7. In this case ARR growth is slow and the margin is partly seasonal, so the multiple sits well below both the
+    history and the current trailing level.'
+  net_sales_m:
+    value: 171.1
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.03) ^ 4
+  ebit_margin:
+    value: 0.19
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 11.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c-repeat
+    amount_per_share: 0.0
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c-repeat
+    amount_per_share: 0.0
+  exit_multiple_before_cap:
+    value: 11.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 15.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.45
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  probability_rationale: 'Base: sales growth in the high single digits a year, EBIT margin between the FY2025 level excluding
+    Aira and the Q2 2026 pro forma level, no net financial cost in EPS, and an exit multiple just below the current trailing
+    level. Sales growth stays between the ARR trend and the nine-month rate, with services and the reorganisation run-rate
+    supporting it, while the company adds some sales headcount. Probability: Nine-month sales growth, the reorganisation
+    run-rate and services demand support a continued higher growth rate than ARR. This is the most likely path, but ARR
+    growth is still slow, so the bear case keeps a substantial weight and the base is not assigned a clear majority. Drivers:
+    Nine-month sales growth (more likely, UPSALE-Q3-2026 p1); Reorganisation run-rate (more likely, UPSALE-Q2-2026 p2);
+    Services demand (more likely, UPSALE-Q2-2026 p2). Exit P/E 15, below its own range of 27.1 to 41.9: The anchor''s next-year
+    median is 35.6 and its trailing median is 26.0; both come from the 2021 to 2025 high-growth period, and the next-year
+    p25 is 27.1. Current trailing is 15.7. Base growth is in line with recent ARR and sales trends rather than the earlier
+    period, so the multiple is set just below the current trailing level and not raised toward the history.'
+  net_sales_m:
+    value: 206.8
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.08) ^ 4
+  ebit_margin:
+    value: 0.27
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 15.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c-repeat
+    amount_per_share: 0.0
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c-repeat
+    amount_per_share: 0.0
+  exit_multiple_before_cap:
+    value: 15.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 15.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  probability_rationale: 'Bull: sales growth in the low double digits a year, EBIT margin near the Q2 2026 pro forma level,
+    no net financial cost in EPS, and an exit multiple above the current trailing level. ARR growth recovers as churn falls
+    and the Q4 product release and sales investment work, so new sales lift growth; margins stay near the Q2 pro forma level
+    after seasonal effects. Probability: The Q4 product release, lower churn and a strong LTV/CAC ratio support faster growth.
+    The long payback on sales investment, which management says can take 12 to 18 months, makes an acceleration within the
+    forecast horizon less likely than the base case. Drivers: Q4 product release (more likely, UPSALE-Q3-2026 p2); Lower
+    churn (more likely, UPSALE-YE2025 p3); Strong LTV/CAC (more likely, UPSALE-Q3-2026 p3); Long sales payback (less likely,
+    UPSALE-Q3-2026 p3). Exit P/E 18, below its own range of 27.1 to 41.9: The anchor''s next-year p25 is 27.1 and median
+    35.6; current trailing is 15.7. Bull assumes ARR growth recovers toward the company''s stated direction, which would
+    justify a multiple above today''s trailing level, but it stays below the history''s lower quartile. The pipeline cap
+    limits the multiple to the current trailing level. The model uses the cap of 15.7 instead.'
+  net_sales_m:
+    value: 247.9
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+    note: FY2025 net sales 152.0 (UPSALE-YE2025) x (1 + 0.13) ^ 4
+  ebit_margin:
+    value: 0.33
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  net_financial_cost_m:
+    value: 0.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  exit_metric: pe
+  exit_multiple:
+    value: 15.7
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  dividends:
+  - date: 2027-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c-repeat
+    amount_per_share: 0.0
+  - date: 2028-05-20
+    tag: ASSUMPTION
+    source: FULL-RUN-2026-12-07c-repeat
+    amount_per_share: 0.0
+  exit_multiple_before_cap:
+    value: 18.0
+    source: FULL-RUN-2026-12-07c-repeat
+    tag: ASSUMPTION
+  exit_multiple_cap:
+    value: 15.7
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 36.371
+  debt_m: 0
+  customer_cash_m: 0
+  as_of: 2026-09-30
+  source: UPSALE-Q3-2026
+  note: cash p8

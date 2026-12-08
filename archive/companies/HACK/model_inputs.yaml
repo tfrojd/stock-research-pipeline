@@ -1,0 +1,157 @@
+# HACK model inputs (src/models). Every value is Claude's estimate from the manual run
+# (Claude Docs run doc https://claude.ai/artifact/YLKd8Le2d3N8ShyWoBzFU4, run 2026-11-03), transcribed in docs/manual-runs/HACK.md.
+# These are not company-reported facts. Anything the doc does not state is tagged ASSUMPTION.
+meta:
+  sources:
+  - source_id: HACK-RUN
+    type: other
+    title: HACK manual 12-step run (Claude), 2026-11-03
+    url: https://claude.ai/artifact/YLKd8Le2d3N8ShyWoBzFU4
+    extract: docs/manual-runs/HACK.md
+    tag: ESTIMATE
+model: pe
+ticker: HACK
+analysis_date:
+  value: 2026-11-03
+  source: HACK-RUN
+price:
+  value: 57.7
+  source: HACK-RUN
+  unit: SEK
+currency: SEK
+required_return:
+  value: 0.1
+  source: HACK-RUN
+  note: project default, 10% nominal
+exit_date:
+  value: 2028-12-31
+  source: HACK-RUN
+  note: '''End-2028'' exit'
+forecast_year: 2029
+shares_m:
+  value: 285
+  source: HACK-RUN
+  unit: millions
+tax_rate:
+  value: 0.08
+  source: HACK-RUN
+margin_of_safety:
+  value: 0.3
+  source: HACK-RUN
+rounding_step: 1.0
+base_scenario: base
+report_currency: EUR
+eps_fx_rate:
+  value: 11.34
+  source: HACK-RUN
+  note: EUR/SEK implied by Börsdata's Q3 figures (Börsdata-implied, not a market rate)
+eps_fx_source: Börsdata-implied EUR/SEK from Q3 figures, per the run doc
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: HACK-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 170
+    source: HACK-RUN
+  ebit_margin:
+    value: 0.72
+    source: HACK-RUN
+  net_financial_cost_m:
+    value: -3
+    source: HACK-RUN
+  tax_rate:
+    value: 0.15
+    source: HACK-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 7
+    source: HACK-RUN
+  cumulative_dividends_per_share:
+    value: 8.5
+    source: HACK-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 4.25
+    tag: ASSUMPTION
+    source: HACK-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 4.25
+    tag: ASSUMPTION
+    source: HACK-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: base
+  probability:
+    value: 0.5
+    source: HACK-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 290
+    source: HACK-RUN
+  ebit_margin:
+    value: 0.8
+    source: HACK-RUN
+  net_financial_cost_m:
+    value: -3
+    source: HACK-RUN
+  tax_rate:
+    value: 0.08
+    source: HACK-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 10
+    source: HACK-RUN
+  cumulative_dividends_per_share:
+    value: 11.9
+    source: HACK-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 5.95
+    tag: ASSUMPTION
+    source: HACK-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 5.95
+    tag: ASSUMPTION
+    source: HACK-RUN
+    note: doc gives the total only; equal May AGM payments
+- name: bull
+  probability:
+    value: 0.2
+    source: HACK-RUN
+    tag: ASSUMPTION
+  net_sales_m:
+    value: 400
+    source: HACK-RUN
+  ebit_margin:
+    value: 0.82
+    source: HACK-RUN
+  net_financial_cost_m:
+    value: -3
+    source: HACK-RUN
+  tax_rate:
+    value: 0.08
+    source: HACK-RUN
+  exit_metric: pe
+  exit_multiple:
+    value: 13
+    source: HACK-RUN
+  cumulative_dividends_per_share:
+    value: 14.2
+    source: HACK-RUN
+    note: total from the run doc
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 7.1
+    tag: ASSUMPTION
+    source: HACK-RUN
+    note: doc gives the total only; equal May AGM payments
+  - date: 2028-05-15
+    amount_per_share: 7.1
+    tag: ASSUMPTION
+    source: HACK-RUN
+    note: doc gives the total only; equal May AGM payments

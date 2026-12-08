@@ -1,0 +1,32 @@
+# Company-reported reference facts (V1, V3, V4). Copied as printed; units as reported.
+# Extracted 2026-11-25 by Claude; the owner to spot-check.
+ticker: VPAB B
+borsdata_ins_id: 1663
+price_currency: SEK
+report_currency: SEK
+sources:
+  - source_id: VPAB-Q3-2026
+    type: company_pdf
+    title: Veteranpoolen AB (publ) Delårsrapport januari-september 2026
+    url: https://mb.cision.com/Main/16740/4427025/4381836.pdf
+    retrieved: 2026-11-25
+    sha256: 9d2e4dc97ad84136948541ece93436cad57358121db54add74e25433e58fdb91
+facts:
+  # FY2025 figures are the Jan-Dec 2025 comparative column of the Q3 2026 report (p12-13).
+  # No year-end report for 2025 was listed on MFN; the annual report 2025 exists (not downloaded).
+  - {name: earnings_per_share, period: FY2025, value: 2.90, currency: SEK, unit: units, source_id: VPAB-Q3-2026, page: 12}
+  - {name: profit_to_equity_holders, period: FY2025, value: 57983, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 12, note: "periodens resultat; no non-controlling interest line"}
+  - {name: weighted_average_shares, period: FY2025, value: 20018, basis: basic, currency: null, unit: thousands, source_id: VPAB-Q3-2026, page: 12, note: "tusental"}
+  - {name: revenues, period: FY2025, value: 654632, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 12}
+  - {name: operating_income, period: FY2025, value: 72470, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 12}
+  - {name: cash_and_equivalents, period: FY2025, value: 85702, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 13, note: "kassa och bank, 2025-12-31"}
+  - {name: earnings_per_share, period: Q3-2026, value: 1.07, currency: SEK, unit: units, source_id: VPAB-Q3-2026, page: 12}
+  - {name: profit_to_equity_holders, period: Q3-2026, value: 22488, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 12}
+  - {name: weighted_average_shares, period: Q3-2026, value: 20968, basis: basic, currency: null, unit: thousands, source_id: VPAB-Q3-2026, page: 12, note: "tusental"}
+  - {name: revenues, period: Q3-2026, value: 214264, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 12}
+  - {name: operating_income, period: Q3-2026, value: 28239, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 12}
+  - {name: cash_and_equivalents, period: Q3-2026, value: 95313, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 13}
+  - {name: total_assets, period: Q3-2026, value: 229120, currency: SEK, unit: thousands, source_id: VPAB-Q3-2026, page: 13}
+unknowns:
+  - {fact: interest_bearing_debt, period: Q3-2026, note: "no interest-bearing liability lines appear in the balance sheet (p13); not printed as a figure"}
+  - {fact: Q4-2025, period: Q4-2025, note: "no year-end report found on MFN; Q4-2025 figures not extracted"}

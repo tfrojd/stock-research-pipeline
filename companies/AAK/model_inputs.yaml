@@ -1,0 +1,196 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/AAK/.
+meta:
+  sources:
+  - source_id: AAK-RUN-2026-12-01
+    type: other
+    title: AAK pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: AAK
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 176.9
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: AAK-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 244
+  unit: millions
+  source: AAK-RUN-2026-12-01
+  note: 259.7m less the SEK 1bn/yr buyback to 2028 (ASSUMPTION)
+tax_rate:
+  value: 0.24
+  source: AAK-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: Q3-2026 report states an average tax rate of 24 percent
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.15
+  source: AAK-RUN-2026-12-01
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.104
+  source: AAK-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: LTM EBIT 4,777 on net sales 45,976, from the reported FY2025 and nine-month figures
+net_debt_m:
+  value: 3134
+  unit: millions
+  source: AAK-Q3-2026
+  note: p20, includes leases 465
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: AAK-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Chocolate consumption keeps falling, the Chocolate & Confectionery Fats margin normalises further
+    and Food Ingredients price pressure persists; operating profit per kilo falls to about SEK 2.0 on about 2,000 kMT.
+  net_sales_m:
+    value: 44000
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  ebit_margin:
+    value: 0.091
+    source: AAK-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 220
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  minority_interest_m:
+    value: 10
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  shares_m:
+    value: 247
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 12
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 5.5
+    tag: ASSUMPTION
+    source: AAK-RUN-2026-12-01
+  - date: 2028-05-15
+    amount_per_share: 5.5
+    tag: ASSUMPTION
+    source: AAK-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 12
+    source: AAK-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 13.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.5
+    source: AAK-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Volumes grow about 1.5% a year to about 2,100 kMT and operating profit per kilo recovers slightly
+    to about SEK 2.4; EBIT grows slowly, far below the 10% a year target.
+  net_sales_m:
+    value: 47000
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  ebit_margin:
+    value: 0.107
+    source: AAK-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 200
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  minority_interest_m:
+    value: 10
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 13.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 5.75
+    tag: ASSUMPTION
+    source: AAK-RUN-2026-12-01
+  - date: 2028-05-15
+    amount_per_share: 6.0
+    tag: ASSUMPTION
+    source: AAK-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 16
+    source: AAK-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 13.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: AAK-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Specialty fats and plant-based solutions grow, volumes reach about 2,250 kMT and operating profit
+    per kilo approaches SEK 2.8 on the path to the SEK 3+ 2030 aspiration.
+  net_sales_m:
+    value: 51000
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  ebit_margin:
+    value: 0.1235
+    source: AAK-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 180
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  minority_interest_m:
+    value: 10
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  shares_m:
+    value: 242
+    unit: millions
+    source: AAK-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 13.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-15
+    amount_per_share: 6.0
+    tag: ASSUMPTION
+    source: AAK-RUN-2026-12-01
+  - date: 2028-05-15
+    amount_per_share: 6.5
+    tag: ASSUMPTION
+    source: AAK-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 20
+    source: AAK-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 13.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history

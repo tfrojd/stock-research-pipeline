@@ -1,0 +1,16 @@
+# Sourced corrections to Börsdata data for Lundin Gold. Raw data is never changed;
+# these apply in memory to the corrected validation run (src/validate/corrections.py).
+# Every source_id must exist in reference.yaml.
+corrections:
+  - id: LUG-C1
+    type: relabel_currency
+    scope: {from: USD, to: SEK, report_types: [year, r12, quarter], periods: all}
+    reason: >-
+      Börsdata labels Lundin Gold's report values USD, but they are SEK: raw V1 finds
+      Börsdata/company ratios of 9.23 SEK per USD for FY2025 on both EPS (30.36 vs 3.29)
+      and net income (7,309 vs 792.2m), equal to Börsdata's own currency_ratio for that
+      period (9.2268). Lundin Gold reports in USD. Verified against company figures for
+      FY2025 (and Q3-2026); older periods rely on Börsdata's currency_ratio.
+    source_id: LUG-FY2025
+    added: 2026-11-19
+    added_by: owner (implemented by Claude)

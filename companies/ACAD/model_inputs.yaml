@@ -1,0 +1,201 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/ACAD/runs/2026-12-01/.
+meta:
+  sources:
+  - source_id: ACAD-RUN-2026-12-01
+    type: other
+    title: AcadeMedia pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: ACAD
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 139.4
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: ACAD-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 93
+  unit: millions
+  source: ACAD-RUN-2026-12-01
+  note: 95.9m less part of the redemption program (ASSUMPTION)
+tax_rate:
+  value: 0.22
+  source: ACAD-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: R12 tax 283 on 1,283
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.12
+  source: ACAD-RUN-2026-12-01
+  tag: ASSUMPTION
+current_ebit_margin:
+  value: 0.095
+  source: ACAD-Q1-2627
+  note: EBIT margin R12 9.5%, p2
+net_debt_m:
+  value: 2102
+  unit: millions
+  source: ACAD-Q1-2627
+  note: excluding IFRS 16 leases, p6; 14,605 including
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.35
+    source: ACAD-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: A left-leaning majority (176 of 349 seats after the September 2026 election) legislates a profit
+    ban or cap for Swedish compulsory and upper-secondary schools. Swedish school profit is lost to shareholders; the schools
+    are sold at a low price (about SEK 20 a share, as in the Phase 1 run); preschool, adult education and international
+    units remain.
+  net_sales_m:
+    value: 23000
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  ebit_margin:
+    value: 0.06
+    source: ACAD-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 850
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  shares_m:
+    value: 95.9
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  extra_value_per_share:
+    value: 20
+    source: ACAD-RUN-2026-12-01
+    note: sale of Swedish schools, Phase 1 estimate
+  exit_metric: pe
+  exit_multiple:
+    value: 8.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2026-12-09
+    amount_per_share: 2.8
+    tag: COMPANY_PROPOSAL
+    source: ACAD-AGM2026
+  - date: 2027-12-09
+    amount_per_share: 1.4
+    tag: ASSUMPTION
+    source: ACAD-RUN-2026-12-01
+  - date: 2028-12-09
+    amount_per_share: 1.4
+    tag: ASSUMPTION
+    source: ACAD-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 10
+    source: ACAD-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 8.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.4
+    source: ACAD-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Regulation tightens (funding, value transfers) without a full profit ban; growth of about 5% a
+    year from organic growth, Poland, the UK and add-on acquisitions; EBIT margin near the R12 level.
+  net_sales_m:
+    value: 24500
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  ebit_margin:
+    value: 0.097
+    source: ACAD-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 850
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 8.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2026-12-09
+    amount_per_share: 2.8
+    tag: COMPANY_PROPOSAL
+    source: ACAD-AGM2026
+  - date: 2027-12-09
+    amount_per_share: 3.0
+    tag: ASSUMPTION
+    source: ACAD-RUN-2026-12-01
+  - date: 2028-12-09
+    amount_per_share: 3.2
+    tag: ASSUMPTION
+    source: ACAD-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 11
+    source: ACAD-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 8.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.25
+    source: ACAD-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: No new restriction on profits; international and adult-education growth continues and the margin
+    rises towards 10.5%.
+  net_sales_m:
+    value: 26000
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  ebit_margin:
+    value: 0.105
+    source: ACAD-RUN-2026-12-01
+  net_financial_cost_m:
+    value: 820
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  shares_m:
+    value: 92
+    unit: millions
+    source: ACAD-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 8.8
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2026-12-09
+    amount_per_share: 2.8
+    tag: COMPANY_PROPOSAL
+    source: ACAD-AGM2026
+  - date: 2027-12-09
+    amount_per_share: 3.2
+    tag: ASSUMPTION
+    source: ACAD-RUN-2026-12-01
+  - date: 2028-12-09
+    amount_per_share: 3.6
+    tag: ASSUMPTION
+    source: ACAD-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 13
+    source: ACAD-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 8.8
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history

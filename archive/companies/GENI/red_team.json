@@ -1,0 +1,142 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "cf49c87f8aebcbd001de75a679d333a98733e2c0729f090e965152246c89826a",
+  "prompt_sha256": "4ea234dcf5cdd7df716b876ad29b35cbad34de8c8b47b5afe7ae9a5c91024042",
+  "numbers_not_in_input": [
+    "15.8",
+    "40.9",
+    "44.1",
+    "44.3",
+    "7.1",
+    "18.2",
+    "27.1",
+    "24.4",
+    "6.7",
+    "0.8",
+    "0.3",
+    "1.4",
+    "60.3",
+    "62.4",
+    "2.22",
+    "48.30",
+    "18.9"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "GENI-2026-11-26",
+    "strongest_case": "The profit step-up the base case extrapolates may already be over. In 2025 EBIT rose 15.8% on 4.1% sales growth because gross margin went from 40.9% to 44.1%. In Q1-Q3 2026 gross margin barely moved (44.3% to 44.6%), sales grew 7.1% and EBIT only 5.0%, so costs outran sales. EBIT margin fell year on year in Q4 2025, Q1 2026 and Q2 2026. Only Q3 2026 improved, in a quarter when reported personnel costs were lower and the CCO left. Management says it will keep strengthening the commercial organisation, which adds cost before revenue. Cash tells a weaker story than the record: operating cash flow fell to 18.2 MSEK from 27.1 MSEK and did not cover the 21.5 MSEK dividend in the period. The largest area, messaging, grew 3.8% in Q3, and some SMS flows will be replaced by RCS on economics the record does not describe. Against that, the base case wants a 21.5% margin, above FY2025's 21.0%, on net sales of SEK 215m under an almost entirely new management team. The base value of about SEK 35.8 is close to the SEK 35.1 price, so it leaves little room if growth stays low and the margin slips toward the 19.0% to 20.0% seen in the first half of 2026.",
+    "challenges": [
+      {
+        "text": "The cash quality gate (step 8) passes on FY2025 alone: operating cash flow 39.7m against profit 31.0m. It leaves out that 6,954 TSEK of the 2025 figure came from working capital, and that this reversed to -6,127 TSEK in Q1-Q3 2026. Operating cash flow was then 18,215 TSEK against profit of 24,201 TSEK and dividends of 21,511 TSEK. The step 4 statement that dividends are paid from cash flow is not true for this period; cash fell from 58,236 to 53,124 TSEK. Timing may explain it, as page 9 says, but the record should show the 2026 figure beside the 2025 one.",
+        "tag": "FACT",
+        "source_ids": [
+          "GENI-Q3-2026"
+        ],
+        "page": 13
+      },
+      {
+        "text": "The sensitivities assume a 40.0% incremental margin and operating leverage of about 1.9x. The latest period shows the opposite: net sales up 7.1%, EBIT up 5.0% in Q1-Q3 2026, with other external costs up 24.4% and personnel costs up 6.7%. One-off items of 0.8 MSEK and 0.3 MSEK explain part of this, not all. The 2025 EBIT jump came with a gross margin rise from 40.9% to 44.1%, which is mix or pricing and not leverage on a fixed cost base. The bull case relies on the same leverage claim.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "GENI-Q3-2026",
+          "GENI-YE2025"
+        ],
+        "page": 8
+      },
+      {
+        "text": "The record tags the holiday explanation for weak Q3 growth as FACT. The page supports only that the CEO gives it as the main reason. The 2.4% is a year-on-year figure, and Q3 2025 also contained a holiday period, so ordinary seasonality should largely cancel out. The page does not say why this summer was worse. Growth was also only 3.0% in Q4 2025, outside the summer. The claim should read as management's attribution, and a slower underlying trend should stay open.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "GENI-Q3-2026"
+        ],
+        "page": 4
+      },
+      {
+        "text": "The record may be too negative on Minicall. It stores only the -8.6% Q3 figure for operator solutions and infers structural decline. The same table shows Q1-Q3 2026 at 27,057 TSEK against 27,044 TSEK, growth of 0.0%, and FY2025 at -1.4%. The monitoring check speaks of declines of more than 5% a year that 'continue', but no annual decline of that size appears on the pages. The line also includes the modem pool, so it is not a clean Minicall measure. One weak quarter does not yet establish the trend.",
+        "tag": "FACT",
+        "source_ids": [
+          "GENI-Q3-2026"
+        ],
+        "page": 18
+      },
+      {
+        "text": "Step 4 calls the reporting plain, but the Q3 report contradicts itself. Pages 8-9 say Q3 personnel costs were 0.2 MSEK higher than last year; the income statement on page 11 shows them lower, 7,449 against 7,679 TSEK. The prior-period EBIT margin is 22.0% on page 2 and 21.5% on pages 9 and 17. The prior-year equity ratio is 60.3% on page 9 and 62.4% on page 17. FY2025 EPS is 2.22 on page 17 but 2.52 in the year-end report. With a CFO new since January 2026, this is a control signal the record misses.",
+        "tag": "FACT",
+        "source_ids": [
+          "GENI-Q3-2026",
+          "GENI-YE2025"
+        ],
+        "page": 11
+      },
+      {
+        "text": "The treatment of cash may make the valuation too low. The scenarios value the company as a P/E multiple on EPS plus dividends, with no visible credit for the 53,124 TSEK of cash or for earnings retained before exit. Base EPS includes only a small financial income of 0.6m, so the multiple gives the cash little value. If the 11.0, 13.0 and 15.0 multiples are meant to include surplus cash, the record should say so. If not, all three values should move up, the bear case most in relative terms.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "GENI-Q3-2026",
+          "GENI-RUN-2026-11-26"
+        ],
+        "page": 12
+      },
+      {
+        "text": "The exit year is unclear. Step 6 places base EPS of about SEK 3.0 in 2029, but the horizon counted from 2026-11-26 ends before any 2029 result could be reported. The multiple is therefore applied to forward earnings, or the year label is wrong. If 2029 earnings are used with a multiple meant for trailing earnings, all scenario values are too high. If the exit year is earlier, the SEK 215m sales input needs faster growth than the rationale implies. The model input file is not among the extracts, so this cannot be settled here.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "GENI-RUN-2026-11-26"
+        ]
+      },
+      {
+        "text": "Two balance sheet and capital items are missing from the record. Other provisions of 6,743 TSEK are not explained on the supplied pages; whether they relate to network obligations, pensions or something else is unknown. The 2026 annual meeting also authorised the board to issue new shares up to 10% of those outstanding, which matters for a model with a fixed share count and a new team whose capital allocation is untested. Page 8 supports the authorisation; nothing supplied shows an intention to use it.",
+        "tag": "UNKNOWN",
+        "source_ids": [
+          "GENI-Q3-2026"
+        ],
+        "page": 12
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case exit multiple of 13.0 times earnings, applied to an EPS of about SEK 3.0. Together with the 11.0 and 15.0 multiples in the other scenarios, it determines most of the weighted value.",
+      "why_weak": "The probability rationales discuss sales and margins but never justify a multiple. The record has no history of the company's own multiple, no peer comparison and no link to growth or cash. It is tagged only as Claude's estimate. The share price has moved from SEK 48.30 a year before the Q3 close to SEK 39.35 at that close and SEK 35.1 now, while EPS rose, so the market has been lowering the multiple. The record does not ask why or whether it continues. It also does not say whether the multiple includes the cash, which could make it too low instead of too high.",
+      "how_to_test": "Compare the 13.0 with the company's own multiple range over several years and with small messaging and telecom service companies, on the same trailing or forward basis. Redo the valuation on operating earnings with cash added separately and see whether the result agrees. State the exit year and earnings basis explicitly in the model inputs."
+    },
+    "probabilities": {
+      "should_change": false,
+      "direction": "none",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "The weights are less of a problem than the inputs. Moving 10% from the base case to the tails leaves the weighted value almost unchanged (34.83 against 34.87), so the 0.55 base weight is not driving the result. The tails are demanding on both sides. The bear case needs sales of SEK 175m, below FY2025, and a 17% margin, below the 18.9% of 2024, though every quarter shown had positive growth. The bull case needs a full-year 24% margin, a level reached only in Q3 2026 among the quarters shown, plus growth of about 8% a year. The evidence does not clearly favour one tail. The base margin should move down toward reported levels, and the multiple and cash treatment should be justified, before anyone revisits the weights."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Net sales growth stays at or below 2.4% in both Q4 2026 and Q1 2027. That would rule out the holiday explanation and undercut the base case sales of SEK 215m.",
+        "where_to_see_it": "Year-end report on 2027-02-11 and the Q1 2027 interim report, net sales growth in the quarterly overview."
+      },
+      {
+        "criterion": "Rolling twelve-month EBIT margin falls below 19.0% while personnel and other external costs grow faster than net sales. That would show the fixed cost base argument has failed.",
+        "where_to_see_it": "Income statement and quarterly overview in each interim report, starting with the year-end report on 2027-02-11."
+      },
+      {
+        "criterion": "Messaging solutions revenue falls year on year for two quarters in a row, or group gross margin drops back toward the 40.9% of 2024. Either would indicate SMS price pressure or RCS replacing SMS on worse terms.",
+        "where_to_see_it": "Note 1 net sales split and the gross margin line in the key figures table of the interim reports."
+      },
+      {
+        "criterion": "Operator solutions revenue falls by more than 5% over a full year, not just one quarter, without digitalisation solutions growth making up the lost gross profit.",
+        "where_to_see_it": "Note 1 net sales split in the year-end reports; gross profit in the income statement."
+      },
+      {
+        "criterion": "Full-year operating cash flow fails to cover the dividend paid, or the dividend is set below SEK 1.75 without a clear use for the cash. Either would break the cash conversion argument.",
+        "where_to_see_it": "Cash flow statement and dividend proposal in the year-end report on 2027-02-11."
+      },
+      {
+        "criterion": "The CEO or CFO leaves, or the new CCO does not start or leaves early, while growth remains weak.",
+        "where_to_see_it": "Company press releases and the significant events section of the interim reports; the CCO start date is 2027-01-11."
+      }
+    ]
+  }
+}

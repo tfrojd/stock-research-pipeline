@@ -1,0 +1,26 @@
+# Sourced corrections to Börsdata data for Hexagon (applied in memory to the corrected run).
+corrections:
+  - id: HEXA-C1
+    type: relabel_currency
+    scope: {from: EUR, to: SEK, report_types: [year, r12, quarter], periods: all}
+    reason: >-
+      Börsdata labels Hexagon's report values EUR, but they are SEK: raw V1 finds Börsdata/company
+      ratios of 10.83 SEK per EUR for FY2025 on both EPS and profit attributable to the parent, and
+      11.34 on Q3-2026 profit. Hexagon reports in EUR (annual report 2025 p177; interim report Q3 2026 p16).
+    source_id: HEXA-AR2025
+    page: 177
+    also_sources: [HEXA-Q3-2026]
+    added: 2026-12-01
+    added_by: owner (implemented by Claude)
+
+  - id: HEXA-C2
+    type: override_value
+    scope: {report_type: quarter, period: Q3-2026, field: earnings_per_share, value: 0.166, currency: EUR, unit: units}
+    reason: >-
+      Börsdata's Q3-2026 EPS (1.9284, SEK after HEXA-C1) divided into its profit (5,059.2) implies about
+      2,624m shares; Hexagon's basic EPS is 16.6 euro cent on 2,684,378 thousand average shares
+      (interim report Q3 2026 p16). Converted to SEK with the raw V1 implied Q3-2026 rate.
+    source_id: HEXA-Q3-2026
+    page: 16
+    added: 2026-12-01
+    added_by: owner (implemented by Claude)

@@ -1,0 +1,297 @@
+# Record metadata for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/HACK/runs/2026-12-01/.
+instrument:
+  name: Hacksaw
+  report_currency: EUR
+  price_currency: SEK
+  country: SE
+  borsdata_ins_id: 2585
+price_date: 2026-12-04
+data_cutoff: &id001 2026-12-08
+fx:
+  pair: EUR/SEK
+  rate: 11.34
+  date: 2026-09-30
+  source_id: HACK-FX-IMPLIED
+source:
+  source_id: BORSDATA-PRICE
+  type: borsdata_api
+  title: Börsdata daily price, Hacksaw, close 2026-12-04 (snapshot 2026-12-08)
+  retrieved: *id001
+extra_sources:
+- source_id: HACK-RUN-2026-12-01
+  type: other
+  title: Hacksaw pipeline full run v1 (Claude, session), 2026-12-01; inputs in companies/HACK/runs/2026-12-01/model_inputs.yaml
+- source_id: HACK-FX-IMPLIED
+  type: borsdata_api
+  title: EUR/SEK implied by Börsdata's Q3 2026 SEK values against Hacksaw's EUR figures (correction HACK-C1); not a market
+    rate
+  retrieved: 2026-12-01
+- source_id: HACK-Q3-2026
+  type: company_pdf
+  title: Hacksaw Interim Report January-September 2026
+  url: https://storage.mfn.se/665c9999-1fa5-4619-a32a-bafec7dae1f4/interim-report-q3-2026.pdf
+  retrieved: 2026-11-19
+  sha256: fdc973c9e31de8d3d985e510e7ba0842cf1eef182f17a75c285f3334dea1b1f2
+- source_id: HACK-YE2025
+  type: company_pdf
+  title: Hacksaw Year-end Report January-December 2025
+  url: https://storage.mfn.se/5f2ab360-2cd6-4347-b7c0-5977a8e27580/year-end-report-2025.pdf
+  retrieved: 2026-11-18
+  sha256: e13533b054f340ea81465d468e4191e25f8de3ae852429457c721f6d4b9d4b04
+- source_id: HACK-RUN-2026-11-03
+  type: other
+  title: Hacksaw manual 12-step run, 2026-11-03 (docs/manual-runs/HACK.md)
+  url: https://claude.ai/artifact/YLKd8Le2d3N8ShyWoBzFU4
+- source_id: RERUN-2026-12-08
+  type: other
+  title: Hacksaw rerun with new valuation defaults, 2026-12-08 (config/valuation.yaml, src/models/rerun.py)
+gates:
+- - 1
+  - Pass
+  - At SEK 60.05 the price is about 8.5 times LTM EPS of EUR 0.620 at the implied rate; the triage implied growth is -0.0122,
+    so the price assumes slow decline. (Written 2026-12-01, at SEK 60.05 and a 10% required return.)
+- - 2
+  - Conditional
+  - Economics are clear (B2B game royalties at about 82% EBIT margin), but which games become hits and which markets stay
+    open cannot be predicted from outside.
+- - 3
+  - Conditional
+  - Exceptional returns and cash conversion, an in-house platform (OpenRGS) and growing licensed-market reach; durability
+    is unproven with only two years of public history.
+- - 4
+  - Conditional
+  - New CEO appointed in Q3 2026 after the former CEO left; candid that the 2026 game-mix change underperformed; LTIP replaced
+    within a year.
+- - 5
+  - Conditional
+  - No debt and EUR 148m cash, but top 10 games give 52% of revenue and a market closure (Brazil, October 2026) can remove
+    revenue at once.
+- - 6
+  - Pass
+  - Base case EPS about EUR 0.76 in 2029 on EUR 290m revenue at an 80% margin.
+- - 7
+  - Pass
+  - Low operating leverage on revenue (about 1.1x); the swing factor is revenue itself, not margin.
+- - 8
+  - Pass
+  - Operating cash flow EUR 140.9m against profit 136.9m in Jan-Sep 2026; capitalised development EUR 3.3m in Q3.
+- - 9
+  - Pass
+  - Weighted value about SEK 77.51 and decision price SEK 66.00 after a 15% margin, against SEK 61.70.
+- - 10
+  - Not run
+  - 'Not repeated for this valuation. The red team reviewed the 2026-12-01 analysis, with the same growth, margins and probabilities.
+    Its case against: Growth has stalled, and the record does not say so. It leads with 12% year-over-year growth, but page
+    16 shows quarterly revenue of EUR 57,610 thousand, 59,294 thousand and 58,105 thousand through 2026, so Q3 fell against
+    Q2. A year earlier Q3 rose strongly on Q2, which gives no sign that Q3 is a seasonally weak quarter. The stall came
+    while output surged: 19 (12) in-house and 26 (15) third-party games were launched and the portfolio reached 399 (268)
+    titles. More games and 19% more rounds produced less revenue than the quarter before. The top 10 games'' share of GGR
+    rose to 52% from 45%, so newer titles are not replacing the hits. Q3 also came before Brazil''s regulated market closed
+    in early October, and management warns that the current mix may affect short-term performance. Against this, the base
+    case needs EUR 290m of revenue, an 80% margin and an exit multiple of 10, while the record puts the current price at
+    about 8.5 times LTM EPS. It therefore needs renewed growth and a higher multiple together, supported mainly by a newly
+    appointed CEO''s view that the problem is temporary. If revenue only stays flat, neither the base nor the bull case
+    describes the business.'
+- - 12
+  - Set up
+  - The Q4 report on 2027-02-16 tests whether revenue growth returns toward rounds growth.
+margin_of_safety:
+  rationale: Flat 15%, the default the owner set on 2026-12-07. The run of 2026-12-01 used 30%.
+  drivers:
+    uncertainty: High; growth slowed to 12% in Q3 2026 with revenue per game falling.
+    irreversibility: Moderate; a market closure removes revenue at once.
+    information_asymmetry: High; customer and market concentration are not disclosed.
+macro_binary_flags:
+- variable: Gaming regulation (market closures such as Brazil, licensing changes)
+  type: regulatory
+  treatment: Covered by the bear case and qualitative Step 12 checks; not forced into the base case.
+risks:
+- Top 10 games contributed 52% of revenue in Q3 2026.
+- Revenue per game falling while rounds grow.
+- Market closures (Brazil closed its regulated market in October 2026).
+- Leadership change (new Group CEO in Q3 2026).
+- Tax rate (5.5% in Q3 2026) may rise.
+facts:
+- name: revenue_ltm
+  value: 230106
+  currency: EUR
+  unit: thousands
+  period: LTM Oct-Sep 2026
+  source_id: HACK-Q3-2026
+  page: 1
+- name: adjusted_ebit_ltm
+  value: 189156
+  currency: EUR
+  unit: thousands
+  period: LTM Oct-Sep 2026
+  source_id: HACK-Q3-2026
+  page: 1
+- name: eps_basic_ltm
+  value: 0.62
+  currency: EUR
+  unit: units
+  period: LTM Oct-Sep 2026
+  source_id: HACK-Q3-2026
+  page: 1
+- name: revenue
+  value: 58105
+  currency: EUR
+  unit: thousands
+  period: Q3-2026
+  source_id: HACK-Q3-2026
+  page: 1
+- name: revenue_growth_pct
+  value: 12
+  unit: units
+  period: Q3-2026
+  source_id: HACK-Q3-2026
+  page: 1
+- name: game_rounds_growth_pct
+  value: 19
+  unit: units
+  period: Q3-2026
+  source_id: HACK-Q3-2026
+  page: 2
+- name: top10_games_share_pct
+  value: 52
+  unit: units
+  period: Q3-2026
+  source_id: HACK-Q3-2026
+  page: 3
+- name: effective_tax_rate_pct
+  value: 5.5
+  unit: units
+  period: Q3-2026
+  source_id: HACK-Q3-2026
+  page: 3
+- name: cash
+  value: 148192
+  currency: EUR
+  unit: thousands
+  period: '2026-09-30'
+  source_id: HACK-Q3-2026
+  page: 9
+- name: dividends_paid
+  value: 115678
+  currency: EUR
+  unit: thousands
+  period: Jan-Sep 2026
+  source_id: HACK-Q3-2026
+  page: 11
+- name: operating_cash_flow
+  value: 140939
+  currency: EUR
+  unit: thousands
+  period: Jan-Sep 2026
+  source_id: HACK-Q3-2026
+  page: 1
+- name: shares
+  value: 289195987
+  unit: units
+  period: '2026-09-30'
+  source_id: HACK-Q3-2026
+  page: 16
+claims:
+- text: The price is SEK 61.7 at the 2026-12-04 close.
+  tag: FACT
+  source_ids:
+  - BORSDATA-PRICE
+- text: Game rounds rose 19% in Q3 2026 while revenue rose 12%; management attributes the gap to game and operator mix after
+    a roadmap change it calls a temporary headwind.
+  tag: FACT
+  source_ids:
+  - HACK-Q3-2026
+  page: 2
+- text: Brazil withdrew the authorisation of all licensed operators at the end of September 2026 and the regulated market
+    closed in early October.
+  tag: FACT
+  source_ids:
+  - HACK-Q3-2026
+  page: 2
+- text: The Board started a share buyback of up to EUR 20m over at most three months after Q3 2026.
+  tag: FACT
+  source_ids:
+  - HACK-Q3-2026
+  page: 15
+- text: The 2026-11-03 manual run reached a weighted value of SEK 78 and a 30% decision price of SEK 55.
+  tag: FACT
+  source_ids:
+  - HACK-RUN-2026-11-03
+- text: Falling revenue per game may be structural rather than temporary.
+  tag: INFERENCE
+  source_ids:
+  - HACK-Q3-2026
+- text: Scenario revenue, margins, tax, multiples and dividends are Claude's estimates; EUR/SEK 11.34 is used for conversion.
+  tag: ASSUMPTION
+  source_ids:
+  - HACK-RUN-2026-12-01
+  - HACK-FX-IMPLIED
+- text: 'Net cash of SEK 5.88 a share is added to each scenario''s present value: cash 148.2m less debt 0.0m and cash owed
+    to others 0.0m (EUR, 2026-09-30).'
+  tag: INFERENCE
+  source_ids:
+  - HACK-Q3-2026
+- text: No exit P/E above 9 is used. The current P/E is 9.0, and its own history is too short for a median.
+  tag: INFERENCE
+  source_ids:
+  - BORSDATA-PRICE
+- text: Scenario sales, margins, dividends and probabilities are those of the 2026-12-01 run, and so are multiples below
+    the cap.
+  tag: ASSUMPTION
+  source_ids:
+  - RERUN-2026-12-08
+unknowns:
+- text: Short history; only 2 fiscal years of reported figures (2024 and 2025) in Börsdata.
+  how_to_find_out: Read the IPO prospectus for earlier years; follow more quarters.
+- text: Revenue share of the largest customers and of each market, including Brazil.
+  how_to_find_out: Ask investor relations; check the annual report notes.
+- text: How the new LTIP 2026/2029:2 affects dilution.
+  how_to_find_out: Read the EGM documents of 21 August 2026.
+validation:
+  status: warn
+  failed_checks: []
+run_meta:
+  models:
+  - claude-opus-5-5
+monitoring_checks:
+- metric: Q4 revenue
+  source_field: revenues
+  operator: '>'
+  threshold: 58.1
+  unit: EUR m
+  period: quarter
+  note: Q4 2026 revenue clearly above Q3 2026 (58.1). Börsdata revenue is SEK labelled EUR (HACK-C1); compare the company
+    figure.
+qualitative_checks:
+- check: Revenue versus rounds
+  confirms: Revenue growth moves back toward rounds growth
+  contradicts: Rounds keep growing while revenue lags
+  source_id: HACK-Q3-2026
+- check: Hit concentration
+  confirms: Top 10 share falls below 50% with new hits
+  contradicts: Share keeps rising
+  source_id: HACK-Q3-2026
+- check: Licensed markets
+  confirms: More locally licensed markets and disclosed shares
+  contradicts: Further closures with revenue exposure
+  source_id: HACK-Q3-2026
+- check: Capital return
+  confirms: Buyback executed and dividends covered by cash flow
+  contradicts: Cash funds speculative verticals without returns
+  source_id: HACK-Q3-2026
+- check: Leadership
+  confirms: The new CEO keeps the roadmap stable
+  contradicts: More senior departures
+  source_id: HACK-Q3-2026
+monitoring_note: The Q4 report on 2027-02-16 shows whether revenue growth returns after the game-mix correction and how
+  much Brazil cost.
+triggers:
+- type: report
+  date: 2027-02-16
+- type: rerun
+  date: 2027-02-16
+- type: news
+decision:
+  question_for_owner: The price of SEK 61.70 on 2026-12-04 is at or below the decision price of SEK 66.00. Read the red
+    team's challenges, then decide what further checks Hacksaw needs before the report on 2027-02-16.
+carried_from: 2026-12-01

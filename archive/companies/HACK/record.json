@@ -1,0 +1,380 @@
+{
+  "schema_version": "0.5.0",
+  "record_id": "HACK-2026-11-03",
+  "instrument": {
+    "borsdata_ins_id": 2585,
+    "ticker": "HACK",
+    "name": "Hacksaw",
+    "country": "SE",
+    "report_currency": "EUR",
+    "price_currency": "SEK"
+  },
+  "analysis_date": "2026-11-03",
+  "data_cutoff": "2026-11-03",
+  "price": {
+    "value": 57.7,
+    "currency": "SEK",
+    "date": "2026-11-03",
+    "source_id": "HACK-RUN"
+  },
+  "fx": {
+    "pair": "EUR/SEK",
+    "rate": 11.34,
+    "date": "2026-11-03",
+    "source_id": "HACK-RUN"
+  },
+  "gates": {
+    "step1": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "A 10% return needs 2031 EPS below today's level."
+    },
+    "step2": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Economics are clear, but game hits are hard to predict."
+    },
+    "step3": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Excellent returns, unproven durability."
+    },
+    "step4": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Candid on the roadmap error, but the 30% target looks detached."
+    },
+    "step5": {
+      "status": "conditional",
+      "date": "2026-11-03",
+      "reason": "Net cash protects the company, not its revenue."
+    },
+    "step6": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Base case EPS reaches about EUR 0.76 in 2029."
+    },
+    "step7": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "A 5% sales miss cuts EBIT only about 6%."
+    },
+    "step8": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "Cash conversion is strong, with a few items to monitor."
+    },
+    "step9": {
+      "status": "stop",
+      "date": "2026-11-03",
+      "reason": "Attractive multiples, but the margin required is not quite met.",
+      "stop_type": "valuation"
+    },
+    "step10": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "The core risk is decay plus regulation, not the Q3 miss."
+    },
+    "step12": {
+      "status": "pass",
+      "date": "2026-11-03",
+      "reason": "The main test is Q4 and Q1 sequential revenue."
+    }
+  },
+  "key_drivers": [
+    {
+      "id": "net_sales_m",
+      "name": "Net sales, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "ebit_margin",
+      "name": "EBIT margin, exit year",
+      "unit": "decimal"
+    },
+    {
+      "id": "net_financial_cost_m",
+      "name": "Net financial cost, exit year",
+      "unit": "millions"
+    },
+    {
+      "id": "cumulative_dividends_per_share",
+      "name": "Cumulative dividends per share to exit",
+      "unit": "per share"
+    },
+    {
+      "id": "tax_rate",
+      "name": "Tax rate (scenario-specific)",
+      "unit": "decimal"
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "bear",
+      "probability": 0.3,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 170.0,
+        "ebit_margin": 0.72,
+        "net_financial_cost_m": -3.0,
+        "cumulative_dividends_per_share": 8.5,
+        "tax_rate": 0.15
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 7.0,
+      "outputs": {
+        "eps": 4.241159999999999,
+        "value_pv": 31.878351414806055,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "base",
+      "probability": 0.5,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 290.0,
+        "ebit_margin": 0.8,
+        "net_financial_cost_m": -3.0,
+        "cumulative_dividends_per_share": 11.9,
+        "tax_rate": 0.08
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 10.0,
+      "outputs": {
+        "eps": 8.602484210526317,
+        "value_pv": 80.81804830785744,
+        "currency": "SEK"
+      }
+    },
+    {
+      "name": "bull",
+      "probability": 0.2,
+      "horizon_years": 2.1601642710472277,
+      "inputs": {
+        "net_sales_m": 400.0,
+        "ebit_margin": 0.82,
+        "net_financial_cost_m": -3.0,
+        "cumulative_dividends_per_share": 14.2,
+        "tax_rate": 0.08
+      },
+      "exit_metric": "pe",
+      "exit_multiple": 13.0,
+      "outputs": {
+        "eps": 12.11669052631579,
+        "value_pv": 141.0947958511721,
+        "currency": "SEK"
+      }
+    }
+  ],
+  "valuation": {
+    "required_return": 0.1,
+    "weighted_value": 78.19148874860495,
+    "margin_of_safety": {
+      "value": 0.3,
+      "drivers": {
+        "uncertainty": "opaque revenue, short history",
+        "irreversibility": "jump risk",
+        "information_asymmetry": "opaque revenue"
+      },
+      "rationale": "One 30% margin on final value. Low debt justifies less margin than Duni on ruin risk, but opaque revenue, short history and jump risk justify more on irreversibility and information asymmetry."
+    },
+    "decision_price": 55.0,
+    "rounding_step": 1.0,
+    "currency": "SEK",
+    "model": {
+      "module": "src.models.scenario",
+      "git_commit": "db72ce918dc7cc494e087b160d36d8201c593a73",
+      "xlsx_path": "companies/HACK/model.xlsx"
+    }
+  },
+  "sensitivities": [
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.009872340425531867,
+      "unit": "% per step"
+    },
+    {
+      "driver": "net_sales",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1% sales in every scenario, EBIT at a constant EBIT margin",
+      "value": 0.008574693475239759,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in base EPS for +1 pt EBIT margin in every scenario",
+      "value": 0.012340425531914834,
+      "unit": "% per step"
+    },
+    {
+      "driver": "ebit_margin",
+      "metric": "delta",
+      "definition": "% change in weighted value for +1 pt EBIT margin in every scenario",
+      "value": 0.01074497819024689,
+      "unit": "% per step"
+    },
+    {
+      "driver": "scenario_probabilities",
+      "metric": "vega",
+      "definition": "Weighted value with 10% probability moved from the middle scenario(s) to the tails, half each (base 78.19)",
+      "value": 78.75834128111812,
+      "unit": "SEK"
+    },
+    {
+      "driver": "required_return",
+      "metric": "rho",
+      "definition": "% change in weighted value for +100 bp required return",
+      "value": -0.01800211718392164,
+      "unit": "% per 100 bp"
+    },
+    {
+      "driver": "time",
+      "metric": "theta",
+      "definition": "Stated input, not computed: % change in weighted value per year the thesis takes longer to play out (exit one year later, same exit values)",
+      "unit": "% per year"
+    }
+  ],
+  "macro_binary_flags": [],
+  "risks": [],
+  "facts": [],
+  "monitoring_checks": [
+    {
+      "metric": "Q4 revenue",
+      "source_field": "revenues",
+      "operator": ">",
+      "threshold": 58.1,
+      "unit": "EUR m",
+      "period": "quarter",
+      "status": "open",
+      "note": "Step 12: 'Q4 clearly above EUR 58.1m, and Q1 holds it'. Börsdata revenue is SEK labelled EUR (correction HACK-C1): convert at the period's rate before comparing."
+    }
+  ],
+  "qualitative_checks": [
+    {
+      "check": "Sequential revenue",
+      "confirms": "Q4 clearly above EUR 58.1m, and Q1 holds it",
+      "contradicts": "Flat or lower despite seasonality",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Revenue versus rounds",
+      "confirms": "Revenue grows in line with rounds",
+      "contradicts": "Rounds grow while revenue lags again",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Revenue per game",
+      "confirms": "Decline stabilizes",
+      "contradicts": "Falls further as releases rise",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Hit concentration",
+      "confirms": "Top 10 share falls below 50% with new hits",
+      "contradicts": "Share keeps rising",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Customers",
+      "confirms": "Current concentration disclosed, and largest customer share falling",
+      "contradicts": "No disclosure, or loss of a top account",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Licensed markets",
+      "confirms": "Current share disclosed and rising",
+      "contradicts": "Revenue depends on markets without local licensing",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Margin",
+      "confirms": "Stays near 80% without capitalization flattering it",
+      "contradicts": "Falls because of take rates or competition",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Leadership",
+      "confirms": "Gaming roadmap stabilizes under the new structure",
+      "contradicts": "More key departures",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Capital return",
+      "confirms": "Buyback executed at scale, with shares canceled or clearly justified",
+      "contradicts": "Cash accumulates or funds speculative verticals",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    },
+    {
+      "check": "Targets",
+      "confirms": "Realistic medium-term guidance replaces the unchanged 30% message",
+      "contradicts": "Target remains unrelated to results",
+      "status": "open",
+      "source_id": "HACK-RUN"
+    }
+  ],
+  "monitoring_note": "The next reports should show whether revenue resumes growth from the Q3 level. Q4 is usually seasonally stronger, and comparison is EUR 55.1m in Q4 2025. Regulatory news needs its own review. A market closure matters only with evidence of revenue exposure, so ask for the size before reacting.",
+  "triggers": [
+    {
+      "type": "report"
+    },
+    {
+      "type": "price_below",
+      "value": 55.0,
+      "currency": "SEK"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "HACK-RUN",
+      "type": "other",
+      "title": "HACK manual 12-step run doc (Claude Docs), run 2026-11-03; verbatim extract in docs/manual-runs/HACK.md",
+      "url": "https://claude.ai/artifact/YLKd8Le2d3N8ShyWoBzFU4",
+      "retrieved": "2026-11-18",
+      "ai_generated_suspect": false
+    }
+  ],
+  "claims": [
+    {
+      "text": "EPS is converted to SEK at EUR/SEK 11.34, the rate implied by Börsdata's Q3 figures (Börsdata-implied, not a market rate).",
+      "tag": "ASSUMPTION",
+      "source_ids": [
+        "HACK-RUN"
+      ]
+    },
+    {
+      "text": "Record scenario EPS is shown in SEK (EUR EPS x 11.34) to match the value currency.",
+      "tag": "INFERENCE",
+      "source_ids": [
+        "HACK-RUN"
+      ]
+    }
+  ],
+  "unknowns": [
+    {
+      "text": "Dividend timing (totals only in the doc; modelled as equal May 2027 and May 2028 payments).",
+      "how_to_find_out": "Hacksaw dividend policy and AGM notices."
+    }
+  ],
+  "validation": {
+    "failed_checks": []
+  },
+  "run_meta": {
+    "models": []
+  },
+  "decision": {
+    "question_for_owner": "Step 9 was a narrow stop: model decision price SEK 55 at a 30% margin vs SEK 57.7 at the run. Decide whether to keep Hacksaw on the watchlist for the Q4 report."
+  }
+}

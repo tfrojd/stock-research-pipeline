@@ -1,0 +1,109 @@
+# Record metadata transcribed from docs/manual-runs/FDX.md (verbatim run-doc extract).
+# Numbers in the record come from the model (src/models), not from this file.
+instrument:
+  name: flatexDEGIRO
+  report_currency: EUR
+  price_currency: EUR
+  country: DE
+price_date: 2026-11-03
+source:
+  source_id: FDX-RUN
+  type: other
+  title: FDX manual 12-step run doc (Claude Docs), run 2026-11-03; verbatim extract in docs/manual-runs/FDX.md
+  url: https://claude.ai/artifact/2zeFQY5QyUetvca7XjiUJM
+  retrieved: 2026-11-18
+gates:
+- - 1
+  - Pass
+  - The share is 44% below its high, but a 10% return still needs 8% annual EPS growth.
+- - 2
+  - Pass
+  - Profit depends on activity, rates and customer growth.
+- - 3
+  - Conditional
+  - Scale and profitability are strong, but the moat is contested.
+- - 4
+  - Conditional
+  - Strong delivery, with recurring compliance fines.
+- - 5
+  - Pass
+  - Capital ratios are well above requirements.
+- - 6
+  - Pass
+  - Base case EPS reaches about EUR 2.54 in 2029.
+- - 7
+  - Caution
+  - Rates are the largest visible exposure.
+- - 8
+  - Conditional
+  - Bank accounts need special care, and the stated margin needs explaining.
+- - 9
+  - Stop
+  - No margin of safety at the current price.
+- - 10
+  - Complete
+  - Record profits may be near a cyclical high.
+- - 12
+  - Set up
+  - The next test is new mid-term targets on February 24, 2027.
+margin_of_safety:
+  rationale: One 20% margin on final value. Strong capital and diversified customers reduce ruin risk, but cyclical earnings
+    and rate exposure argue against a smaller margin.
+  drivers:
+    uncertainty: cyclical earnings and rate exposure
+triggers:
+- type: report
+  date: 2027-02-24
+claims:
+- text: Net income is modelled as 71% of operating profit (29% tax, no financial cost), as the doc states it matches the nine-month
+    relationship.
+  tag: ASSUMPTION
+  source_ids:
+  - FDX-RUN
+unknowns:
+- text: Dividend timing (totals only; modelled as equal May 2027 and May 2028 payments).
+  how_to_find_out: Company dividend policy and AGM notices.
+decision:
+  question_for_owner: 'Step 9 stopped: model decision price EUR 20.6 vs EUR 24.04 at the run. Decide whether flatexDEGIRO
+    stays on the watchlist for the mid-term targets on 2027-02-24.'
+qualitative_checks:
+- check: Customer growth
+  confirms: About 100,000 net additions in Q4
+  contradicts: Clear miss against the 10% target
+  source_id: FDX-RUN
+- check: Acquisition economics
+  confirms: CAC stabilizes as new accounts improve
+  contradicts: Costs rise while additions fall
+  source_id: FDX-RUN
+- check: Commission per trade
+  confirms: Stabilizes near EUR 4.42 or above
+  contradicts: Keeps declining without higher volume
+  source_id: FDX-RUN
+- check: Interest income
+  confirms: Disclosed rate sensitivity is manageable
+  contradicts: Margins fall as cash offers rise
+  source_id: FDX-RUN
+- check: Assets
+  confirms: Inflows and reinvestment stay strong
+  contradicts: Inflows weaken in a soft market
+  source_id: FDX-RUN
+- check: Retirement accounts
+  confirms: Fast uptake with sound economics
+  contradicts: Slow take-up or heavy subsidy
+  source_id: FDX-RUN
+- check: Capital return
+  confirms: BaFin approves, and buyback proceeds at attractive prices
+  contradicts: Approval is delayed or scaled back
+  source_id: FDX-RUN
+- check: Compliance
+  confirms: No new material fines
+  contradicts: More breaches, especially in core controls
+  source_id: FDX-RUN
+- check: Margin reporting
+  confirms: Clear bridge between 47% and 54%
+  contradicts: No explanation
+  source_id: FDX-RUN
+monitoring_checks: []
+monitoring_note: The next major test is the full-year report and new mid-term targets on February 24, 2027. During a market
+  shock, re-underwrite quickly. The method warns that stock pickers can react too late to violent moves, and this business has
+  several exposures to the same shock.

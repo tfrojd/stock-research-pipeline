@@ -1,0 +1,202 @@
+# Model inputs for the 2026-12-08 rerun, written by src/models/rerun.py from archive/companies/HACK/runs/2026-12-01/.
+meta:
+  sources:
+  - source_id: HACK-RUN-2026-12-01
+    type: other
+    title: Hacksaw pipeline full run v1 (Claude, session), 2026-12-01
+    tag: ASSUMPTION
+  - source_id: RERUN-2026-12-08
+    type: other
+    title: Rerun with new defaults, 2026-12-08
+ticker: HACK
+analysis_date:
+  value: 2026-12-08
+  source: RERUN-2026-12-08
+price:
+  value: 61.7
+  unit: SEK
+  source: BORSDATA-PRICE
+  note: Börsdata close 2026-12-04
+currency: SEK
+report_currency: EUR
+eps_fx_rate:
+  value: 11.34
+  source: HACK-FX-IMPLIED
+  note: EUR/SEK implied by Börsdata's Q3 2026 SEK values (correction HACK-C1); not a market rate
+eps_fx_source: Börsdata-implied EUR/SEK, Q3 2026 (validation correction HACK-C1)
+required_return:
+  value: 0.06
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+exit_date:
+  value: 2028-12-31
+  source: HACK-RUN-2026-12-01
+forecast_year: 2029
+shares_m:
+  value: 286
+  unit: millions
+  source: HACK-RUN-2026-12-01
+  note: 289.2m less the EUR 20m buyback (ASSUMPTION)
+tax_rate:
+  value: 0.08
+  source: HACK-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: effective rate 5.5% in Q3 2026 (p3); may rise
+margin_of_safety:
+  value: 0.15
+  source: RERUN-2026-12-08
+  note: default in config/valuation.yaml
+rounding_step: 1
+base_scenario: base
+incremental_margin:
+  value: 0.9
+  source: HACK-RUN-2026-12-01
+  tag: ASSUMPTION
+  note: almost all extra revenue reaches EBIT
+current_ebit_margin:
+  value: 0.82
+  source: HACK-Q3-2026
+  note: LTM adjusted EBIT margin, p1
+net_debt_m:
+  value: 0
+  unit: millions
+  source: HACK-Q3-2026
+  note: no interest-bearing debt, p4
+floating_rate_share: 1.0
+vega_shift: 0.1
+theta: null
+scenarios:
+- name: bear
+  probability:
+    value: 0.3
+    source: HACK-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: Revenue per game keeps falling as the game mix and market mix shift (Q3 2026 growth 12% on rounds
+    +19%), hits decay, and regulation closes markets as Brazil did in October 2026.
+  net_sales_m:
+    value: 190
+    unit: millions
+    source: HACK-RUN-2026-12-01
+    note: 2029 revenue, EUR m, below LTM 230.1
+  ebit_margin:
+    value: 0.74
+    source: HACK-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -3
+    unit: millions
+    source: HACK-RUN-2026-12-01
+    note: interest income
+  shares_m:
+    value: 287
+    unit: millions
+    source: HACK-RUN-2026-12-01
+  tax_rate:
+    value: 0.12
+    source: HACK-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 7
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-25
+    amount_per_share: 4.0
+    tag: ASSUMPTION
+    source: HACK-RUN-2026-12-01
+  - date: 2028-05-25
+    amount_per_share: 3.7
+    tag: ASSUMPTION
+    source: HACK-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 7
+    source: HACK-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 9.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: base
+  probability:
+    value: 0.5
+    source: HACK-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: The game mix normalises as management says, locally licensed markets keep growing, and growth slows
+    to about 8% a year with margins near 80%.
+  net_sales_m:
+    value: 290
+    unit: millions
+    source: HACK-RUN-2026-12-01
+    note: 2029 revenue, EUR m
+  ebit_margin:
+    value: 0.8
+    source: HACK-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -3
+    unit: millions
+    source: HACK-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 9.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-25
+    amount_per_share: 5.4
+    tag: ASSUMPTION
+    source: HACK-RUN-2026-12-01
+  - date: 2028-05-25
+    amount_per_share: 6.6
+    tag: ASSUMPTION
+    source: HACK-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 10
+    source: HACK-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 9.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+- name: bull
+  probability:
+    value: 0.2
+    source: HACK-RUN-2026-12-01
+    tag: ASSUMPTION
+  probability_rationale: New verticals (crash games, OpenRGS third-party studios, prediction markets) and US state launches
+    add growth near the 2025-2026 pace of 23%.
+  net_sales_m:
+    value: 380
+    unit: millions
+    source: HACK-RUN-2026-12-01
+    note: 2029 revenue, EUR m
+  ebit_margin:
+    value: 0.82
+    source: HACK-RUN-2026-12-01
+  net_financial_cost_m:
+    value: -4
+    unit: millions
+    source: HACK-RUN-2026-12-01
+  shares_m:
+    value: 285
+    unit: millions
+    source: HACK-RUN-2026-12-01
+  exit_metric: pe
+  exit_multiple:
+    value: 9.0
+    source: RERUN-2026-12-08
+  dividends:
+  - date: 2027-05-25
+    amount_per_share: 6.2
+    tag: ASSUMPTION
+    source: HACK-RUN-2026-12-01
+  - date: 2028-05-25
+    amount_per_share: 8.2
+    tag: ASSUMPTION
+    source: HACK-RUN-2026-12-01
+  exit_multiple_before_cap:
+    value: 13
+    source: HACK-RUN-2026-12-01
+  exit_multiple_cap:
+    value: 9.0
+    source: BORSDATA-PRICE
+    note: lower of the current P/E and the median of its own history
+net_cash:
+  cash_m: 148.192
+  as_of: 2026-09-30
+  source: HACK-Q3-2026
+  note: p9; no interest-bearing debt, p4

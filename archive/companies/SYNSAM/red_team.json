@@ -1,0 +1,122 @@
+{
+  "prompt_version": "red-team-v1",
+  "model": "claude-opus-5-5",
+  "backend": "cli",
+  "effort": "high",
+  "run_date": "2026-12-07",
+  "record_sha256": "932045ed80a1074e408ac2a0ac72e64a7d4f7629976deaab3cf945d9ba0d1d56",
+  "prompt_sha256": "14a6909f46d0499fc8bd510f15a5e70a5077cc7ed910dd7698cb95c108cb94bf",
+  "numbers_not_in_input": [
+    "2028"
+  ],
+  "reply": {
+    "prompt_version": "red-team-v1",
+    "record_id": "SYNSAM-2026-12-01",
+    "strongest_case": "Operating growth is not reliably reaching the owners. In Q3 2026 EBIT rose 11.7%, but profit after tax fell 30.6% and EPS fell 29.1%, because net financial items went to -116 from -42. Operating cash flow fell 19.7%. The record shows the EBIT and organic growth of that quarter and leaves all of this out. Growth is also slowing: organic growth was 7.6% against 12.4% a year earlier, like-for-like growth was 5.9%, the 2024-2026 store programme is ending, and Danish sales were helped by a change in how Lifestyle returns are handled. The base case still needs net sales of SEK 9,000m, an EBIT margin of 12.5% that is above the reported LTM 12.1%, financing costs no higher than 280 and a multiple of 15, all together. FY2025 shows the opposite of the operating leverage the record assumes: net sales grew 9.8%, EBIT only 5.3%, and the margin fell to 12.0% from 12.6%. With net debt of SEK 3,205m, small misses in margin or financing cost hit EPS hard. The weighted value of about SEK 61.1 is only slightly above the SEK 58.8 price, so a modest cut to the base inputs would remove that gap.",
+    "challenges": [
+      {
+        "text": "The record omits the Q3 2026 drop in profit after tax (91 against 130) and the jump in net financial items to -116, after -90 in Q2 and -22 in Q1. It lists only FY2025 financial income and expenses. The bear case uses a net financial cost of 300, which is milder than the actual FY2024 figure of 326. A bear case for a company whose main stated fragility is leverage should not assume lower financing costs than a recent real year. The cause of the quarterly swings is not in the extracts and is UNKNOWN.",
+        "tag": "FACT",
+        "source_ids": [
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 29
+      },
+      {
+        "text": "The FY2025 dividend of SEK 2.6 per share is cited to page 2 of the year-end report, but the extract of that page shows no dividend. It also conflicts with the record itself: step 4 says the dividend is about 53% of profit, while 2.6 against EPS of 3.14 is clearly a much larger share. At least one of the two is wrong. If the payout ratio is right, the dividend is lower than stated and the base case cumulative dividend of 5.8 looks too high.",
+        "tag": "FACT",
+        "source_ids": [
+          "SYNSAM-YE2025"
+        ],
+        "page": 2
+      },
+      {
+        "text": "Step 7 claims operating leverage of about 2x, built on a 25.0% incremental margin with no cited source. The reported figures for FY2025 contradict it: net sales rose 9.8% but EBIT rose only 5.3%, and the EBIT margin fell to 12.0% from 12.6%. Q3 2026 was better, with EBIT up 11.7% on net sales up 9.9%, but that is still far from 2x. The incremental margin should move down unless evidence is added.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SYNSAM-YE2025",
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 2
+      },
+      {
+        "text": "The step 1 multiple of about 16 times trailing earnings rests on LTM EPS of 3.77, which is flattered by tax. In Q2 2026 income tax was only 8 on profit before tax of 200, while Q3 2026 shows 24 on 114. With a normal tax charge, trailing earnings would be lower and the multiple higher. The record does not mention this, and the tax rate used in the scenarios is not shown.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 29
+      },
+      {
+        "text": "Growth quality is weaker than the claims suggest. The CEO text says Danish sales were positively impacted in all three quarters of 2026 by changes to the handling of returns in Lifestyle. Lifestyle net sales rose 14.2% while spectacle subscription customers rose 7.1%, and the record does not explain the gap. If part of it comes from the returns change, it should fade once comparisons catch up. Step 1 compares implied growth with the 7.6% organic figure and ignores both this and the slowdown from 12.4%.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 3
+      },
+      {
+        "text": "Step 4 says management delivered the 90-store plan. The page says 85 stores were opened, two to four more are planned in Q4, and the goal is 'essentially' achieved. The plan was not complete at the report date, and even the top of the range falls just short. The record also leaves out that Norway's EBIT margin declined, partly due to higher depreciation from new stores and upgrades. That is direct evidence for the store-maturity risk, yet the monitoring checks cover only Denmark and Finland.",
+        "tag": "FACT",
+        "source_ids": [
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 4
+      },
+      {
+        "text": "The base case cannot be checked from the record. Step 6 places the EPS of about 4.8 in 2029, but the horizon is only a little over two years from December 2026, so the exit falls around the end of 2028. If the earnings are for 2029, the multiple of 15 is a forward multiple and is not comparable with the trailing 16. If they are for 2028, SEK 9,000m of net sales requires faster growth. The base share count is null, and the financing sensitivity uses net debt of 2712m while the reported figure is 3,205m.",
+        "tag": "FACT",
+        "source_ids": [
+          "SYNSAM-RUN-2026-12-01",
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 29
+      },
+      {
+        "text": "In the other direction, the bear margin of 9.5% is harsh against the evidence. The full-year margins shown are 12.6% and 12.0%, and even the seasonally weak first quarters were 11.1%, 10.0% and 10.4%. EBIT, gross margin and organic growth were all positive in Q3 despite a shrinking Swedish market. The bear case is therefore severe on operations but mild on financing. A more likely disappointment, with margins near today's level and higher financing costs, is not modelled at all.",
+        "tag": "INFERENCE",
+        "source_ids": [
+          "SYNSAM-Q3-2026"
+        ],
+        "page": 29
+      }
+    ],
+    "weakest_assumption": {
+      "assumption": "The base case EBIT margin of 12.5% on SEK 9,000m of net sales, described in the record as staying near the LTM level.",
+      "why_weak": "The record's own sensitivities show that one point of margin moves base EPS and weighted value more than any other listed step. Yet the company reports 12.1% for the LTM, 12.0% for FY2025 and 12.0% for Q3 2026, down from 12.6% in FY2024. The record's 12.3% appears to divide by net sales, not the company's basis, so the 12.5% base and the 12.0% quoted beside it in the monitoring note are not like for like. The margin fell in FY2025 while sales grew strongly, and other external expenses rose to 233 from 188 in Q3 2026. The only stated support is that new stores mature, and no store-level data is cited.",
+      "how_to_test": "Put all margins on one definition, then compare full-year 2026 EBIT growth with net sales growth in the Q4 report on 2027-02-18. Check the EBIT margin by country, especially Norway, and look for disclosure on the profitability of stores opened since 2024. If EBIT does not grow clearly faster than sales as openings slow, the base margin should move down."
+    },
+    "probabilities": {
+      "should_change": true,
+      "direction": "more_bear",
+      "scenarios": [
+        "bear",
+        "base",
+        "bull"
+      ],
+      "reasoning": "A 0.55 weight on the base case is too confident because it needs higher sales, a margin above the reported level, flat financing costs and a dividend path with doubtful support at the same time. The bull case at 0.2 needs a 14% margin, which no full year in the extracts reaches, plus lower financing costs just after they rose. The bear EPS of about 2.47 is close to the actual FY2024 EPS of 2.48, so that level of earnings is recent history and not a remote outcome. The counterpoint is that the bear margin is harsh and current operations are improving, so the shift should be moderate. Adding a scenario between bear and base would be more honest than only moving weight."
+    },
+    "kill_criteria": [
+      {
+        "criterion": "Full-year EBIT grows more slowly than net sales again, as in FY2025, and the reported EBIT margin falls below 12.0% even though store openings are slowing.",
+        "where_to_see_it": "Q4 2026 report on 2027-02-18, financial performance measures table."
+      },
+      {
+        "criterion": "Net financial items over a rolling year exceed the FY2024 level of 326, so that EBIT growth no longer leads to EPS growth.",
+        "where_to_see_it": "Quarterly data table in the interim reports, net financial items row."
+      },
+      {
+        "criterion": "The total number of subscription customers stops growing or falls below the 945,000 reported on 30 September 2026.",
+        "where_to_see_it": "CEO comment in each quarterly report."
+      },
+      {
+        "criterion": "Net debt / adjusted EBITDA rises above 2x while operating cash flow continues to fall year on year.",
+        "where_to_see_it": "Performance measures table, capital structure and cash flow rows, in the quarterly reports."
+      },
+      {
+        "criterion": "Organic growth drops clearly below the current 5.9% like-for-like rate once the store programme ends and the Lifestyle returns change is in the comparison figures.",
+        "where_to_see_it": "CEO comment and organic growth row in the 2027 interim reports."
+      }
+    ]
+  }
+}
